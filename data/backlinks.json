@@ -7,7 +7,7 @@
     "public_page_verification_required": true,
     "credential_policy": "no private tokens or cookies stored; public URLs only"
   },
-  "updated_at": "2026-12-27T12:45:39+08:00",
+  "updated_at": "2026-12-28T00:03:30+08:00",
   "entries": [
     {
       "date": "2026-12-27",
@@ -80,19 +80,67 @@
       "verified_at": "",
       "error": "RuntimeError: develif HTTP 422: {\"error\":\"Only the website's primary domain may be submitted.\"}",
       "kind": "directory_one_time"
+    },
+    {
+      "date": "2026-12-27",
+      "platform": "meweblink",
+      "topic_title": "NH POWER Pulse Power Supply",
+      "article_url": "https://maichongdianyuan.nhpwr.com/",
+      "target_url": "https://maichongdianyuan.nhpwr.com/",
+      "public_url": "https://meweblink.com/submission-success/",
+      "status": "submitted_unverified",
+      "link_verified": false,
+      "rel": "",
+      "http_status": 200,
+      "verified_at": "2026-12-27T23:45:59+08:00",
+      "error": "submitted; listing page not yet public: Website submitted | MeWebLink {\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebSite\",\"@id\":\"https://meweblink.com/#website\",\"name\":\"MeWebLink\",\"url\":\"htt",
+      "kind": "directory_one_time"
+    },
+    {
+      "date": "2026-12-27",
+      "platform": "chipjourney",
+      "topic_title": "NH POWER Pulse Power Supply",
+      "article_url": "https://maichongdianyuan.nhpwr.com/",
+      "target_url": "https://maichongdianyuan.nhpwr.com/",
+      "public_url": "https://chipjourney.com/directory/submit/?received=1",
+      "status": "submitted_unverified",
+      "link_verified": false,
+      "rel": "",
+      "http_status": 200,
+      "verified_at": "2026-12-27T23:46:05+08:00",
+      "error": "submitted; pending editorial review: Submit Your Website for Free | ChipJourney Directory {\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"Submit Your Website for Free | ChipJourney Direc",
+      "kind": "directory_one_time"
+    },
+    {
+      "date": "2026-12-27",
+      "platform": "zearches",
+      "topic_title": "NH POWER Pulse Power Supply",
+      "article_url": "https://maichongdianyuan.nhpwr.com/",
+      "target_url": "https://maichongdianyuan.nhpwr.com/",
+      "public_url": "",
+      "status": "failed",
+      "link_verified": false,
+      "rel": "",
+      "http_status": null,
+      "verified_at": "",
+      "error": "RuntimeError: zearches rejected: rate_limited: Submit Your Website Free — No Account Needed | Zearches {\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://zearches.com/#organiza",
+      "kind": "directory_one_time"
     }
   ],
   "summary": {
-    "total": 5,
+    "total": 8,
     "published": 4,
-    "submitted_unverified": 0,
-    "failed": 1,
+    "submitted_unverified": 2,
+    "failed": 2,
     "platforms": [
+      "chipjourney",
       "develif",
       "markdown.page",
+      "meweblink",
       "rentry.org",
       "terralink",
-      "yeet.md"
+      "yeet.md",
+      "zearches"
     ]
   }
 }

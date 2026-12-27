@@ -179,6 +179,7 @@ CHANNELS = [('yeet.md', publish_yeet), ('rentry.org', publish_rentry), ('markdow
 
 
 # ---------------------------------------------------------------- 免登录目录站（每站一次性提交，提交后核验收录）
+# 通道沿用用户口径：TerraLink / MeWebLink / ChipJourney / Zearches / DevElif（全部免登录、免费）
 DIR_SHORT_DESC = {
     'maichongdianyuan': 'Pulse power supply manufacturer: high voltage, bipolar, programmable and plating pulse power supplies for industrial processes.',
     'gaoyamaichong': 'High voltage pulse power supply manufacturer for plasma, electrostatic precipitation, food processing and research applications.',
@@ -190,6 +191,91 @@ DIR_NAME = {
     'maichongdiandu': 'NH POWER Pulse Plating Power Supply',
 }
 DIR_EMAIL = '18766446695@163.com'
+
+# MeWebLink / ChipJourney / Zearches 三站共用一套富表单字段（英文；字段长度按表单限制校验）
+DIR_RICH = {
+    'maichongdianyuan': dict(
+        title='NH POWER Pulse Power Supply',
+        desc='Jinan Nenghua (NH POWER) makes pulse power supplies from 1 kV to 150 kV: high voltage, high power, high frequency, nanosecond, bipolar and programmable units for plating, plasma and research.',
+        full=('Jinan Nenghua Electromechanical Equipment Co., Ltd. (NH POWER) designs and manufactures industrial pulse power supplies in Jinan, China. '
+              'The range covers high voltage (1 kV to 150 kV), high power, high current, high frequency, nanosecond, microsecond, bipolar, unipolar, programmable, modular and solid-state pulse power supplies, plus pulse generators and turnkey cabinets. '
+              'The website explains pulse power working principles, gives load-based selection guidance and published parameter windows, and includes application notes for pulse plating, plasma and coating, water treatment, battery formation, pulse magnetic fields, laser and research. '
+              'Engineers can compare product series, read bilingual Chinese and English technical articles and send load data for a configuration and quotation.'),
+        features=[
+            'Pulse power supplies from 1 kV to 150 kV and up to 500 kW',
+            'High voltage, high power, high frequency, nanosecond and bipolar topologies',
+            'Programmable and modular units with CC/CV and multi-step programs',
+            'Application notes for plating, plasma, coating, water treatment and research',
+            'Bilingual Chinese and English product data and online inquiry',
+        ],
+        audience='Process engineers, equipment integrators and factory teams selecting pulse power supplies for plating, plasma, coating, water treatment or research.',
+        use_case='An engineer checks the load type, peak voltage, current, frequency and pulse width, compares product series, reads application notes and sends load data for a quote.',
+        differentiator='Dedicated pulse power manufacturer site with load-based sizing, published parameter windows, application notes and bilingual technical articles.',
+    ),
+    'gaoyamaichong': dict(
+        title='NH POWER High Voltage Pulse',
+        desc='Jinan Nenghua (NH POWER) makes high voltage pulse power supplies from 1 kV to 150 kV, nanosecond and solid-state Marx units and pulse generators for plasma, precipitators and research.',
+        full=('Jinan Nenghua Electromechanical Equipment Co., Ltd. (NH POWER) designs and manufactures high voltage pulse power supplies in Jinan, China. '
+              'The range covers high voltage pulse power supplies from 1 kV to 150 kV, nanosecond pulse power supplies with rise times below 50 ns, solid-state Marx modulators, bipolar high voltage pulse supplies and high voltage pulse generators. '
+              'Units are air-cooled or oil-immersed with pulse widths from nanoseconds to milliseconds, arc detection and microsecond fast shutdown for plasma, dielectric barrier discharge, electrostatic precipitation, accelerator, ion implantation and laser pump applications. '
+              'The website provides voltage-class selection tables, parameter windows, application notes and bilingual technical articles.'),
+        features=[
+            'High voltage pulse supplies from 1 kV to 150 kV, air or oil cooled',
+            'Nanosecond pulse supplies with rise time below 50 ns',
+            'Solid-state Marx modulators and high voltage pulse generators',
+            'Arc detection and microsecond fast shutdown for plasma loads',
+            'Application notes for plasma, electrostatic precipitation and accelerators',
+        ],
+        audience='Research institutes, universities, plasma and accelerator equipment builders, and electrostatic precipitator manufacturers.',
+        use_case='A lab or equipment builder specifies voltage, pulse width, rise time, repetition rate and load type, reads the selection guide and requests a configuration.',
+        differentiator='Dedicated high voltage pulse site with voltage class selection by kV, nanosecond and solid-state topologies, application notes and bilingual articles.',
+    ),
+    'maichongdiandu': dict(
+        title='NH POWER Pulse Plating Supply',
+        desc='Jinan Nenghua (NH POWER) makes pulse plating power supplies from 500 A to 5000 A, bipolar, high frequency and hard anodizing rectifiers for plating, PCB and anodizing lines.',
+        full=('Jinan Nenghua Electromechanical Equipment Co., Ltd. (NH POWER) designs and manufactures pulse plating power supplies in Jinan, China. '
+              'The range covers pulse plating rectifiers from 500 A to 5000 A, bipolar pulse power supplies with independent positive and negative settings, high frequency pulse power supplies from 10 kHz to 300 kHz, hard anodizing pulse power supplies from 30 kW to 200 kW and 0 to 750 V, plus reverse pulse units for micro-arc oxidation and electropolishing. '
+              'The website explains pulse plating parameters such as current density, frequency, duty cycle and reverse time, and gives process notes for hardware plating, PCB through-hole copper, hard anodizing and micro-arc oxidation in Chinese and English.'),
+        features=[
+            'Pulse plating power supplies from 500 A to 5000 A',
+            'Bipolar pulse supplies with independent positive and negative settings',
+            'High frequency pulse rectifiers from 10 kHz to 300 kHz',
+            'Hard anodizing pulse supplies from 30 kW to 200 kW, 0 to 750 V',
+            'Guides for plating bath, PCB through-hole copper and anodizing lines',
+        ],
+        audience='Plating shop managers, surface treatment factories, PCB manufacturers and anodizing line engineers.',
+        use_case='A plating or anodizing factory enters tank volume, current density, frequency and duty cycle, compares rectifier series and asks for a retrofittable unit.',
+        differentiator='Dedicated pulse plating site with current rating selection by amperes, bipolar and reversing pulse options, process notes and bilingual articles.',
+    ),
+}
+
+
+def _input_value(html_text, name):
+    """从表单 HTML 中取隐藏域值（兼容 value 在 name 前/后）。"""
+    m = re.search(r'<input[^>]*name=["\']%s["\'][^>]*value=["\']([^"\']*)["\']' % re.escape(name), html_text, re.I)
+    if not m:
+        m = re.search(r'<input[^>]*value=["\']([^"\']*)["\'][^>]*name=["\']%s["\']' % re.escape(name), html_text, re.I)
+    return m.group(1) if m else ''
+
+
+def _checkbox_langs(html_text):
+    vals = re.findall(r'name=["\']language_choices\[\]["\'][^>]*value=["\']([^"\']+)', html_text)
+    if not vals:
+        vals = re.findall(r'value=["\']([^"\']+)["\'][^>]*name=["\']language_choices\[\]"', html_text)
+    out = [x for x in ('English', 'Chinese (Simplified)') if x in vals]
+    return out or ['English']
+
+
+def _plain(html_text):
+    return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', html_text or '')).strip()
+
+
+def _rich_payload(site_key, site):
+    c = DIR_RICH[site_key]
+    return {'url': 'https://%s/' % site['domain'], 'title': c['title'], 'description': c['desc'],
+            'full_description': c['full'], 'features': '\n'.join(c['features']), 'audience': c['audience'],
+            'use_case': c['use_case'], 'differentiator': c['differentiator'], 'pricing': 'contact',
+            'access': 'none', 'contact_email': DIR_EMAIL}
 
 
 def dir_terralink(site_key, site):
@@ -204,7 +290,9 @@ def dir_terralink(site_key, site):
         raise RuntimeError('terralink HTTP %s: no success marker' % r.status_code)
     v = requests.get(public, headers=HEADERS, timeout=45)
     verified = v.status_code == 200 and ('href="%s/"' % url.rstrip('/')) in v.text.replace('http://', 'https://')
-    return public, verified, v.status_code, '' if verified else 'listing profile not yet showing target link'
+    return {'status': 'published' if verified else 'submitted_unverified', 'public_url': public,
+            'link_verified': verified, 'http_status': v.status_code,
+            'error': '' if verified else 'listing profile not yet showing target link'}
 
 
 def dir_develif(site_key, site):
@@ -229,32 +317,195 @@ def dir_develif(site_key, site):
         raise RuntimeError('develif response has no listing URL: %s' % r.text[:160])
     v = requests.get(public, headers=HEADERS, timeout=45)
     verified = v.status_code == 200 and site['domain'] in v.text
-    return public, verified, v.status_code, '' if verified else 'listing page not showing target yet'
+    return {'status': 'published' if verified else 'submitted_unverified', 'public_url': public,
+            'link_verified': verified, 'http_status': v.status_code,
+            'error': '' if verified else 'listing page not showing target yet'}
 
 
-DIRECTORIES = [('terralink', dir_terralink), ('develif', dir_develif)]
+def _success_marker(text):
+    low = text.lower()
+    for p in ['thank you for submitting', 'thank you for your submission', 'submission received',
+              'submitted successfully', 'successfully submitted', 'added successfully',
+              'listed successfully', 'is now listed', 'pending review', 'awaiting review',
+              'under review', 'has been received', 'submission is sent', 'received your submission']:
+        if p in low:
+            return p
+    return ''
 
 
-def run_one_time_directories(site_key, site, state, date_str):
+def _form_error(text, resp):
+    u = getattr(resp, 'url', '') or ''
+    if 'status=error' in u:
+        m = re.search(r'[?&]code=([a-z_]+)', u)
+        return 'rejected: %s' % (m.group(1) if m else 'error')
+    low = text.lower()
+    for p in ['invalid url', 'invalid website', 'please enter a valid', 'not a valid url', 'submission failed',
+              'submission rejected', 'security check failed', 'are you a bot', 'too many requests',
+              'rate limit exceeded', 'already listed:', 'this site is already listed', 'already submitted:', 'throttle']:
+        if p in low:
+            return p
+    return ''
+
+
+def dir_meweblink(site_key, site):
+    url = 'https://meweblink.com/submit/'
+    s = requests.Session()
+    s.headers.update({**HEADERS, 'Origin': 'https://meweblink.com', 'Referer': url})
+    r = s.get(url, timeout=45)
+    if r.status_code != 200:
+        raise RuntimeError('meweblink GET HTTP %s' % r.status_code)
+    csrf = _input_value(r.text, 'csrf')
+    if not csrf:
+        raise RuntimeError('meweblink csrf not found')
+    data = _rich_payload(site_key, site)
+    data.update({'csrf': csrf, 'category_id': '2', 'website_type': 'business', 'region': 'Worldwide',
+                 'social_links': '', 'company_website': '', 'language_choices[]': _checkbox_langs(r.text)})
+    time.sleep(3)
+    r2 = s.post(url, data=data, timeout=60, allow_redirects=True)
+    text = _plain(r2.text)
+    pub = ''
+    m = re.search(r'href=["\'](/site/[^"\']+)["\']', r2.text, re.I)
+    if m:
+        pub = urllib.parse.urljoin('https://meweblink.com', m.group(1).replace('&amp;', '&'))
+    elif '/site/' in r2.url:
+        pub = r2.url
+    if not pub:
+        try:
+            rq = s.get('https://meweblink.com/directory/', params={'q': site['domain'].split('.')[0]}, timeout=45)
+            ms = re.search(r'href=["\'](/site/[^"\']*%s[^"\']*)["\']' % re.escape(site['domain'].replace('.', '-')), rq.text, re.I)
+            if ms:
+                pub = urllib.parse.urljoin('https://meweblink.com', ms.group(1))
+        except Exception:
+            pass
+    if pub:
+        v = verify_public_link(pub, 'https://%s/' % site['domain'])
+        ok = v['link_verified']
+        return {'status': 'published' if ok else 'submitted_unverified', 'public_url': pub, 'link_verified': ok,
+                'http_status': v['http_status'] or r2.status_code, 'error': '' if ok else (v['error'] or 'listing link not yet visible')}
+    err = _form_error(text, r2)
+    if err or r2.status_code >= 400:
+        raise RuntimeError('meweblink HTTP %s: %s' % (r2.status_code, err or text[:160]))
+    if _success_marker(text):
+        return {'status': 'submitted_unverified', 'public_url': r2.url, 'link_verified': False,
+                'http_status': r2.status_code, 'error': 'submitted; listing page not yet public: %s' % short_plain(text)}
+    raise RuntimeError('meweblink unexpected response HTTP %s: %s' % (r2.status_code, text[:160]))
+
+
+def dir_chipjourney(site_key, site):
+    url = 'https://chipjourney.com/directory/submit/'
+    s = requests.Session()
+    s.headers.update({**HEADERS, 'Origin': 'https://chipjourney.com', 'Referer': url})
+    r = s.get(url, timeout=45)
+    if r.status_code != 200:
+        raise RuntimeError('chipjourney GET HTTP %s' % r.status_code)
+    csrf = _input_value(r.text, 'csrf')
+    if not csrf:
+        raise RuntimeError('chipjourney csrf not found')
+    data = _rich_payload(site_key, site)
+    data.update({'csrf': csrf, 'website_company': '', 'category': 'technology', 'website_type': 'business',
+                 'region': 'Worldwide', 'social_links': '', 'agree': 'yes', 'language_choices[]': _checkbox_langs(r.text)})
+    time.sleep(4)
+    r2 = s.post(url, data=data, timeout=60, allow_redirects=True)
+    text = _plain(r2.text)
+    m = re.search(r'href=["\'](/directory/[^"\']+)["\']', r2.text, re.I)
+    if m and 'submit' not in m.group(1):
+        pub = urllib.parse.urljoin('https://chipjourney.com', m.group(1).replace('&amp;', '&'))
+        v = verify_public_link(pub, 'https://%s/' % site['domain'])
+        ok = v['link_verified']
+        return {'status': 'published' if ok else 'submitted_unverified', 'public_url': pub, 'link_verified': ok,
+                'http_status': v['http_status'] or r2.status_code, 'error': '' if ok else (v['error'] or 'listing link not yet visible')}
+    err = _form_error(text, r2)
+    if err or r2.status_code >= 400:
+        raise RuntimeError('chipjourney HTTP %s: %s' % (r2.status_code, err or text[:160]))
+    if 'received=1' in r2.url or _success_marker(text):
+        return {'status': 'submitted_unverified', 'public_url': r2.url, 'link_verified': False,
+                'http_status': r2.status_code, 'error': 'submitted; pending editorial review: %s' % short_plain(text)}
+    raise RuntimeError('chipjourney unexpected response HTTP %s: %s' % (r2.status_code, text[:160]))
+
+
+def dir_zearches(site_key, site):
+    url = 'https://zearches.com/submit-website-free.php'
+    s = requests.Session()
+    s.headers.update({**HEADERS, 'Origin': 'https://zearches.com', 'Referer': url})
+    r = s.get(url, timeout=45)
+    if r.status_code != 200:
+        raise RuntimeError('zearches GET HTTP %s' % r.status_code)
+    csrf = _input_value(r.text, 'csrf_token')
+    started = _input_value(r.text, 'form_started_at')
+    origin = _input_value(r.text, 'form_origin') or 'submit-page'
+    if not csrf or not started:
+        raise RuntimeError('zearches csrf_token/form_started_at not found')
+    data = _rich_payload(site_key, site)
+    data.update({'csrf_token': csrf, 'form_started_at': started, 'form_origin': origin, 'directory': 'business-company',
+                 'website_type': 'business', 'service_area': 'Worldwide', 'social_links': '', 'website': '',
+                 'language_choices[]': _checkbox_langs(r.text)})
+    time.sleep(12)  # 表单要求停留 >= 10s，否则 too_fast
+    r2 = s.post('https://zearches.com/submit.php', data=data, timeout=60, allow_redirects=True)
+    text = _plain(r2.text)
+    if 'booking.php' in r2.url.lower():
+        return {'status': 'awaiting_email', 'public_url': r2.url, 'link_verified': False, 'http_status': r2.status_code,
+                'error': 'email verification pending: code sent to %s, confirm at zearches.com/booking.php' % DIR_EMAIL}
+    if 'status=success' in r2.url.lower() or _success_marker(text):
+        pub = r2.url.split('?')[0]
+        return {'status': 'submitted_unverified', 'public_url': pub, 'link_verified': False,
+                'http_status': r2.status_code, 'error': 'submitted; listing pending review'}
+    err = _form_error(text, r2)
+    raise RuntimeError('zearches %s: %s' % (err or ('HTTP %s' % r2.status_code), text[:160]))
+
+
+def short_plain(text, n=160):
+    return (text or '')[:n]
+
+
+DIRECTORIES = [('terralink', dir_terralink), ('meweblink', dir_meweblink), ('chipjourney', dir_chipjourney),
+               ('zearches', dir_zearches), ('develif', dir_develif)]
+DIR_DONE = ('published', 'submitted_unverified', 'submitted', 'awaiting_email')
+DIR_NO_RETRY = ('develif',)  # 平台策略性拒绝（只收主域），失败后不自动重试
+
+
+def run_one_time_directories(site_key, site, state, date_str, skip_dirs=()):
     site_url = 'https://%s/' % site['domain']
-    done = {e.get('platform') for e in state['entries'] if e.get('platform') in dict(DIRECTORIES) and e.get('status') in ('published', 'submitted_unverified')}
+    skip_dirs = set(skip_dirs or ())
+    force_dirs = os.environ.get('FORCE_DIRECTORIES', '').lower() in ('1', 'true', 'yes')
+    mine = [e for e in state['entries'] if e.get('platform') in dict(DIRECTORIES) and e.get('kind') == 'directory_one_time']
+    done = {e.get('platform') for e in mine if e.get('status') in DIR_DONE}
+    dead = {e.get('platform') for e in mine if e.get('status') == 'failed' and e.get('platform') in DIR_NO_RETRY}
     for platform, fn in DIRECTORIES:
-        if platform in done and not os.environ.get('FORCE_DIRECTORIES'):
+        if platform in skip_dirs:
             continue
-        entry = {'date': date_str, 'platform': platform, 'topic_title': DIR_NAME[site_key], 'article_url': site_url,
+        if (platform in done or platform in dead) and not force_dirs:
+            continue
+        entry = {'date': date_str, 'platform': platform, 'topic_title': DIR_RICH[site_key]['title'], 'article_url': site_url,
                  'target_url': site_url, 'public_url': '', 'status': 'failed', 'link_verified': False, 'rel': '',
                  'http_status': None, 'verified_at': '', 'error': '', 'kind': 'directory_one_time'}
         try:
-            public, verified, code, err = fn(site_key, site)
-            entry.update({'public_url': public, 'link_verified': bool(verified), 'http_status': code, 'error': err,
-                          'verified_at': now_iso(), 'status': 'published' if verified else 'submitted_unverified'})
-            print('[directory:%s] %s %s' % (entry['status'], platform, public))
+            res = fn(site_key, site)
+            entry.update({'public_url': res.get('public_url', ''), 'link_verified': bool(res.get('link_verified')),
+                          'http_status': res.get('http_status'), 'error': res.get('error', ''),
+                          'verified_at': now_iso(), 'status': res.get('status', 'failed')})
+            print('[directory:%s] %s %s' % (entry['status'], platform, entry['public_url']))
         except Exception as exc:
             entry['error'] = '%s: %s' % (type(exc).__name__, exc)
             print('[directory:failed] %s: %s' % (platform, entry['error']), file=sys.stderr)
         state['entries'] = [e for e in state['entries'] if not (e.get('platform') == platform and e.get('kind') == 'directory_one_time')]
         state['entries'].append(entry)
         save_state(state)
+
+
+def validate_rich_copy():
+    for key, c in DIR_RICH.items():
+        checks = [('title', c['title'], 2, 30), ('desc', c['desc'], 50, 250), ('full', c['full'], 300, 1000),
+                  ('audience', c['audience'], 30, 200), ('use_case', c['use_case'], 60, 260),
+                  ('differentiator', c['differentiator'], 25, 280)]
+        for name, val, lo, hi in checks:
+            if not (lo <= len(val) <= hi):
+                raise ValueError('%s %s length %d outside %d-%d' % (key, name, len(val), lo, hi))
+        fl = c['features']
+        if not (3 <= len(fl) <= 5):
+            raise ValueError('%s features must have 3-5 lines' % key)
+        for line in fl:
+            if not (10 <= len(line) <= 120):
+                raise ValueError('%s feature line length %d outside 10-120: %s' % (key, len(line), line))
 
 STATE_PATH = ROOT / 'data' / 'backlinks.json'
 
@@ -319,6 +570,7 @@ def main():
     ap.add_argument('--site', default=os.environ.get('SITE_SUB', 'maichongdianyuan'))
     ap.add_argument('--date', default='')
     ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--skip-dirs', default=os.environ.get('SKIP_DIRS', ''))
     args = ap.parse_args()
     site = SITES[args.site]
     today = dt.date.fromisoformat(args.date) if args.date else dt.datetime.now(TZ).date()
@@ -335,8 +587,9 @@ def main():
         print(body)
         return 0
 
+    validate_rich_copy()
     state = load_state(site_url)
-    run_one_time_directories(args.site, site, state, date_str)
+    run_one_time_directories(args.site, site, state, date_str, skip_dirs=[x.strip() for x in args.skip_dirs.split(',') if x.strip()])
     existing = {(e.get('date'), e.get('platform')): e for e in state['entries']}
     published_today = 0
     attempted = 0
