@@ -60,6 +60,10 @@ def main():
     for u in urls:
         print('  ' + u)
 
+    if not new_items:
+        print('today already published — ledger untouched')
+        return
+
     # 4) 运行台账（入库，便于核对每日发布）
     log_path = os.path.join(HERE, 'data', 'daily_log.json')
     try:

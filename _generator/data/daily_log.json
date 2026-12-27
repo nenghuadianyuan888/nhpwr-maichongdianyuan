@@ -2,10 +2,31 @@
  {
   "date": "2026-12-27",
   "site": "mc",
-  "count": 0,
-  "ids": [],
-  "titles": [],
-  "urls": [],
+  "count": 4,
+  "ids": [
+   "n11",
+   "n12",
+   "n13",
+   "n14"
+  ],
+  "titles": [
+   "磁控溅射镀膜选可编程脉冲电源：功率余量、平均电流与冷却方式怎么定",
+   "从波形判断工艺状态：单极性脉冲电源在连接器电镀中的读图方法",
+   "电絮凝废水处理案例：用NH-BP系列双极性脉冲电源改善极板钝化快、絮体细碎、能耗偏高",
+   "科研试验台扩产时可编程脉冲电源怎么扩容？模块并联与余量核算"
+  ],
+  "urls": [
+   "https://maichongdianyuan.nhpwr.com/news/n11.html",
+   "https://maichongdianyuan.nhpwr.com/en/news/n11.html",
+   "https://maichongdianyuan.nhpwr.com/news/n12.html",
+   "https://maichongdianyuan.nhpwr.com/en/news/n12.html",
+   "https://maichongdianyuan.nhpwr.com/news/n13.html",
+   "https://maichongdianyuan.nhpwr.com/en/news/n13.html",
+   "https://maichongdianyuan.nhpwr.com/news/n14.html",
+   "https://maichongdianyuan.nhpwr.com/en/news/n14.html",
+   "https://maichongdianyuan.nhpwr.com/news/index.html",
+   "https://maichongdianyuan.nhpwr.com/en/news/index.html"
+  ],
   "run_at": "2026-12-27 12:40:15 +0800"
  }
 ]
