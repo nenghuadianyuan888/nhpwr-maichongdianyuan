@@ -7,7 +7,7 @@
     "public_page_verification_required": true,
     "credential_policy": "no private tokens or cookies stored; public URLs only"
   },
-  "updated_at": "2026-12-27T12:37:34+08:00",
+  "updated_at": "2026-12-27T12:45:39+08:00",
   "entries": [
     {
       "date": "2026-12-27",
@@ -22,21 +22,6 @@
       "http_status": 200,
       "verified_at": "2026-12-27T12:37:19+08:00",
       "error": "",
-      "kind": "directory_one_time"
-    },
-    {
-      "date": "2026-12-27",
-      "platform": "develif",
-      "topic_title": "NH POWER Pulse Power Supply",
-      "article_url": "https://maichongdianyuan.nhpwr.com/",
-      "target_url": "https://maichongdianyuan.nhpwr.com/",
-      "public_url": "",
-      "status": "failed",
-      "link_verified": false,
-      "rel": "",
-      "http_status": null,
-      "verified_at": "",
-      "error": "RuntimeError: develif HTTP 422: {\"error\":\"Only the website's primary domain may be submitted.\"}",
       "kind": "directory_one_time"
     },
     {
@@ -80,6 +65,21 @@
       "http_status": 200,
       "verified_at": "2026-12-27T12:37:34+08:00",
       "error": ""
+    },
+    {
+      "date": "2026-12-27",
+      "platform": "develif",
+      "topic_title": "NH POWER Pulse Power Supply",
+      "article_url": "https://maichongdianyuan.nhpwr.com/",
+      "target_url": "https://maichongdianyuan.nhpwr.com/",
+      "public_url": "",
+      "status": "failed",
+      "link_verified": false,
+      "rel": "",
+      "http_status": null,
+      "verified_at": "",
+      "error": "RuntimeError: develif HTTP 422: {\"error\":\"Only the website's primary domain may be submitted.\"}",
+      "kind": "directory_one_time"
     }
   ],
   "summary": {
