@@ -1,0 +1,31 @@
+name: https-cert-watch
+
+# 每周一北京时间 09:17 巡检 HTTPS 证书与可用性：
+#   - GitHub Pages 使用 GitHub 自动签发并自动续期的 Let's Encrypt 证书（custom domain 用 CNAME 文件指向本站域名）
+#   - 证书剩余有效期不足 21 天、HTTPS 无法访问或 HTTP 未跳转 HTTPS 时工作流失败（GitHub 通知仓库管理员）
+on:
+  schedule:
+    - cron: "17 1 * * 1"   # UTC 01:17 = 北京时间 09:17
+  workflow_dispatch: {}
+  push:
+    paths:
+      - ".github/workflows/https-cert-watch.yml"
+      - "_generator/https_check.py"
+
+permissions:
+  contents: read
+
+jobs:
+  https-watch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check TLS certificate and HTTPS
+        run: python3 _generator/https_check.py --host maichongdianyuan.nhpwr.com --url https://maichongdianyuan.nhpwr.com/ --min-days 21

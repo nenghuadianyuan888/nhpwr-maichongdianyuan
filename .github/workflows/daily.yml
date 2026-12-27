@@ -1,0 +1,78 @@
+name: daily-publish
+
+# 每天北京时间 07:10 自动执行：
+#   1) 生成当日 maichongdianyuan 文章（全站群每日 10 篇 = 脉冲电源 4 + 高压脉冲电源 3 + 脉冲电镀电源 3）
+#   2) 只重建本站静态页面（含 sitemap / rss / llms.txt / ai 索引）
+#   3) 当日新增 URL 推送给 IndexNow（Bing / Yandex / Seznam 等）；配置 BING_API_mc Secret 后追加 Bing SubmitUrlBatch
+#   4) 变更（新文章台账 / 构建结果台账）提交回 main；构建产物同步到 gh-pages 分支（GitHub Pages 托管源，HTTPS 由 GitHub 自动签发并续期）
+on:
+  schedule:
+    - cron: "10 23 * * *"   # UTC 23:10 = 北京时间 07:10
+  workflow_dispatch: {}
+  push:
+    paths:
+      - ".github/workflows/daily.yml"
+      - "_generator/daily.trigger"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: maichongdianyuan-daily
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Shanghai
+  SITE_maichongdianyuan: maichongdianyuan
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: pip install requests
+
+      - name: Generate today's articles + rebuild site
+        run: python3 _generator/daily_publish.py --site maichongdianyuan
+
+      - name: IndexNow push (new URLs only)
+        env:
+          BING_API_mc: ${{ secrets.BING_API_mc }}
+        run: python3 _generator/submit_daily.py dist/new_urls_mc.txt
+
+      - name: Commit and push main
+        run: |
+          git config user.name "nhpwr-bot"
+          git config user.email "18766446695@163.com"
+          git add _generator/data data 2>/dev/null || git add _generator/data
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "daily: $(date +%F) maichongdianyuan 文章发布 + 索引推送"
+            git pull --rebase origin main || true
+            git push origin HEAD:main
+          fi
+
+      - name: Publish built site to gh-pages (GitHub Pages source)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          rm -rf /tmp/ghp && mkdir -p /tmp/ghp
+          cp -a dist/mc/. /tmp/ghp/
+          cd /tmp/ghp
+          ls -la .nojekyll CNAME _redirects sitemap.xml >/dev/null
+          git init -q -b gh-pages
+          git config user.name "nhpwr-bot"
+          git config user.email "18766446695@163.com"
+          git add -A
+          git commit -q -m "daily: $(date +%F) maichongdianyuan 站点发布"
+          git push --force "https://x-access-token:${{GH_TOKEN}}@github.com/${{GITHUB_REPOSITORY}}.git" gh-pages:gh-pages
