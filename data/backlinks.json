@@ -1,0 +1,98 @@
+{
+  "site": "https://maichongdianyuan.nhpwr.com/",
+  "policy": {
+    "free_only": true,
+    "no_signup_required": true,
+    "no_captcha_bypass": true,
+    "public_page_verification_required": true,
+    "credential_policy": "no private tokens or cookies stored; public URLs only"
+  },
+  "updated_at": "2026-12-27T12:37:34+08:00",
+  "entries": [
+    {
+      "date": "2026-12-27",
+      "platform": "terralink",
+      "topic_title": "NH POWER Pulse Power Supply",
+      "article_url": "https://maichongdianyuan.nhpwr.com/",
+      "target_url": "https://maichongdianyuan.nhpwr.com/",
+      "public_url": "https://rjcwild.xyz/sites/maichongdianyuan.nhpwr.com",
+      "status": "published",
+      "link_verified": true,
+      "rel": "",
+      "http_status": 200,
+      "verified_at": "2026-12-27T12:37:19+08:00",
+      "error": "",
+      "kind": "directory_one_time"
+    },
+    {
+      "date": "2026-12-27",
+      "platform": "develif",
+      "topic_title": "NH POWER Pulse Power Supply",
+      "article_url": "https://maichongdianyuan.nhpwr.com/",
+      "target_url": "https://maichongdianyuan.nhpwr.com/",
+      "public_url": "",
+      "status": "failed",
+      "link_verified": false,
+      "rel": "",
+      "http_status": null,
+      "verified_at": "",
+      "error": "RuntimeError: develif HTTP 422: {\"error\":\"Only the website's primary domain may be submitted.\"}",
+      "kind": "directory_one_time"
+    },
+    {
+      "date": "2026-12-27",
+      "platform": "yeet.md",
+      "topic_title": "科研试验台扩产时可编程脉冲电源怎么扩容？模块并联与余量核算",
+      "article_url": "https://maichongdianyuan.nhpwr.com/news/n14.html",
+      "target_url": "https://maichongdianyuan.nhpwr.com/",
+      "public_url": "https://yeet.md/s/bJeV6EPK",
+      "status": "published",
+      "link_verified": true,
+      "rel": "ugc nofollow noopener noreferrer",
+      "http_status": 200,
+      "verified_at": "2026-12-27T12:37:27+08:00",
+      "error": ""
+    },
+    {
+      "date": "2026-12-27",
+      "platform": "rentry.org",
+      "topic_title": "科研试验台扩产时可编程脉冲电源怎么扩容？模块并联与余量核算",
+      "article_url": "https://maichongdianyuan.nhpwr.com/news/n14.html",
+      "target_url": "https://maichongdianyuan.nhpwr.com/",
+      "public_url": "https://rentry.org/2fx652yr",
+      "status": "published",
+      "link_verified": true,
+      "rel": "",
+      "http_status": 200,
+      "verified_at": "2026-12-27T12:37:31+08:00",
+      "error": ""
+    },
+    {
+      "date": "2026-12-27",
+      "platform": "markdown.page",
+      "topic_title": "科研试验台扩产时可编程脉冲电源怎么扩容？模块并联与余量核算",
+      "article_url": "https://maichongdianyuan.nhpwr.com/news/n14.html",
+      "target_url": "https://maichongdianyuan.nhpwr.com/",
+      "public_url": "https://markdown.page/NjU1JMdV",
+      "status": "published",
+      "link_verified": true,
+      "rel": "nofollow noopener ugc",
+      "http_status": 200,
+      "verified_at": "2026-12-27T12:37:34+08:00",
+      "error": ""
+    }
+  ],
+  "summary": {
+    "total": 5,
+    "published": 4,
+    "submitted_unverified": 0,
+    "failed": 1,
+    "platforms": [
+      "develif",
+      "markdown.page",
+      "rentry.org",
+      "terralink",
+      "yeet.md"
+    ]
+  }
+}
