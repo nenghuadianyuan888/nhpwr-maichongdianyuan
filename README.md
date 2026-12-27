@@ -9,7 +9,7 @@
 | `main` | 源码：`_generator/` 站点生成器与每日运营脚本、`.github/workflows/`、`data/backlinks.json` 外链账本、`_generator/data/` 每日文章与台账 |
 | `gh-pages` | 构建后的纯静态站点（GitHub Pages 托管源；根目录含 `CNAME`、`.nojekyll`、`sitemap.xml`、`rss.xml`、`llms.txt`），由工作流自动强制推送 |
 
-- 域名：`maichongdianyuan.nhpwr.com` → CNAME `nenghuadianyuan888.github.io`（Cloudflare DNS，橙色云开启）
+- 域名：`maichongdianyuan.nhpwr.com` → CNAME `nenghuadianyuan888.github.io`（Cloudflare DNS，仅 DNS / 灰云，直连 GitHub Pages）
 - HTTPS：GitHub Pages 为自定义域自动签发 Let's Encrypt 证书并自动续期；`https-cert-watch.yml` 每周一巡检证书剩余天数与 HTTP→HTTPS 跳转
 
 ## 自动化（GitHub Actions）
