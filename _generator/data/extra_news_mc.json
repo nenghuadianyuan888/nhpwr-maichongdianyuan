@@ -1,0 +1,106 @@
+[
+ {
+  "id": "n11",
+  "date": "2026-12-27",
+  "cat": "选型指南",
+  "img": "p6",
+  "title": "磁控溅射镀膜选可编程脉冲电源：功率余量、平均电流与冷却方式怎么定",
+  "summary": "在磁控溅射镀膜项目里，可编程脉冲电源的选型往往决定了后期工艺窗口能不能调得开。围绕沉积速率与膜层附着力，下面把工况核算、参数确认和型号选择串成一条线。",
+  "body": [
+   "在磁控溅射镀膜项目里，可编程脉冲电源的选型往往决定了后期工艺窗口能不能调得开。围绕沉积速率与膜层附着力，下面把工况核算、参数确认和型号选择串成一条线。",
+   "做好磁控溅射镀膜的关键，是围绕沉积速率与膜层附着力把电源参数与负载特性、冷却及外部条件放在一起考虑，否则靶面打火、沉积不均、膜基结合力差就会反复出现。",
+   "NH-PG系列的定位可以概括为：NH-PG 系列可编程脉冲电源支持多段波形与时序编辑、配方存储与通讯组网，输出电压、电流、频率、脉宽与占空比可数字设定，适用于电镀、硬质阳极氧化、电池化成、锂电池测试、静电纺丝与实验室研究等需要程序化脉冲波形的场景。选型时重点核对通讯组网与数据记录，并对照「程序段数：≥ 20 段（按机型）」「额定功率：5 kW–100 kW」等指标。",
+   "以 20 kW 功率、600 V 工作电压为例：平均电流约 33 A；频率 50 kHz、占空比 60% 时脉宽约 12.0 μs，峰值电流约 55 A。等离子体负载属于动态阻抗，电源需要具备限流、打火检测与阻抗匹配能力。按上述核算，可在 NH-PG 系列中选择 20 kW 档位；考虑 20% 左右余量时，建议结合扩产计划确认是否再上调一档。",
+   "选型建议分四步走：① 列出工件面积、目标电流密度或目标功率，算出平均电流与峰值电流；② 按工艺确定功率余量的大致范围；③ 核对电压、冷却方式和保护功能；④ 把「给溅射靶配置脉冲或双极性高压，按靶面积换算功率密度」写进工艺方案再谈报价。",
+   "文中给出的区间为工程经验参考，最终参数以双方确认的技术协议为准。需要进一步核算时，可提供工件面积、电压、电流与节拍等条件，由济南能华机电工程师协助确认。"
+  ],
+  "en_title": "Selecting a Programmable Pulse Power Supply for Magnetron sputtering coating: duty cycle, frequency and cooling",
+  "en_summary": "Magnetron sputtering coating is a typical application for the Programmable Pulse Power Supply. The main requirement is power margin, while common field issues include process drift and extra heat in the tank.",
+  "en_body": [
+   "Magnetron sputtering coating is a typical application for the Programmable Pulse Power Supply. The main requirement is power margin, while common field issues include process drift and extra heat in the tank.",
+   "The NH-PG programmable series supports multi-step waveform and sequence editing, recipe storage and networked communication. Digital setting of voltage, current, frequency, pulse width and duty for plating, anodizing, battery formation, lab research and more.",
+   "For 20 kW at 600 V the average current is about 33 A; at 50 kHz and 60% duty the pulse width is about 12.0 µs and the peak current about 55 A. Plasma loads are dynamic, so current limiting, arc detection and impedance matching are required. Practical tip: change one parameter at a time and record the result. Jinan Nenghua Mechanical & Electrical (NH POWER) provides selection support and technical agreements based on actual load data."
+  ],
+  "ck": "select|10|pg|1|2",
+  "sid": "pg",
+  "scene": "磁控溅射镀膜"
+ },
+ {
+  "id": "n12",
+  "date": "2026-12-27",
+  "cat": "技术文章",
+  "img": "p15",
+  "title": "从波形判断工艺状态：单极性脉冲电源在连接器电镀中的读图方法",
+  "summary": "单极性脉冲电源在连接器电镀中的输出波形，是判断电源与工艺是否匹配最直接的依据。",
+  "body": [
+   "单极性脉冲电源在连接器电镀中的输出波形，是判断电源与工艺是否匹配最直接的依据。",
+   "连接器电镀的典型难点在于镀层厚度均匀性与接触电阻。如果处理不好，通常会表现为盲孔露底、端子边缘烧焦、镀层孔隙率高。",
+   "以NH-UP系列单极性脉冲电源为例：NH-UP 系列单极性脉冲电源输出单向方波或矩形波脉冲，结构简洁、可靠性高，适用于电镀、阳极氧化、电解抛光与电絮凝等单向脉冲工艺，是替代传统直流电源、提升镀层质量与能耗表现的直接选择。其特点包括结构简洁、原位替换直流；参数方面，冷却方式：强迫风冷，输出波形：单向方波 / 矩形波。具体型号可按工况进一步确认。",
+   "按本工况核算：有效面积 37 dm²、电流密度 5.6 A/dm² 时，平均电流约 207 A；占空比 30% 对应的峰值电流约 690 A，脉冲频率 500 Hz 时脉宽约 600 μs（脉宽 = 占空比 ÷ 频率）。按槽压 10 V 估算平均功率约 2.1 kW；选型时用峰值电流校核输出能力、用平均电流核算发热与线缆，并预留 20% 左右余量。该系列提供 10 kW–50 kW 等多个规格，具体选型需把本工况的峰值需求与冷却条件一并提交厂家核算。",
+   "波形读数要结合工艺看：比如上升沿对应的峰值电流会随负载状态变化，只有在同一工况和同一接线方式下比较才有意义。按端子总表面积核算平均电流，选用窄脉宽、较高频率的脉冲波形；建议把正常波形截图存档，作为日后比对基准。",
+   "以上方法可按现场条件调整，具体参数以试片或试产结果为准。济南能华机电（NH POWER）可结合连接器电镀工况提供选型核算与技术协议支持。"
+  ],
+  "en_title": "Overshoot, ringing and rise time on a Unipolar Pulse Power Supply",
+  "en_summary": "Connector electroplating is a typical application for the Unipolar Pulse Power Supply. The main requirement is rise time, while common field issues include uneven results between batches.",
+  "en_body": [
+   "Connector electroplating is a typical application for the Unipolar Pulse Power Supply. The main requirement is rise time, while common field issues include uneven results between batches.",
+   "The NH-UP unipolar series outputs unidirectional square or rectangular pulses. A compact, reliable design for plating, anodizing, electropolishing and electrocoagulation as a direct upgrade from DC supplies.",
+   "As a worked example, a 37 dm² load at 5.6 A/dm² draws about 207 A average; at 30% duty the peak current is about 690 A at 500 Hz (600 µs pulse width), roughly 2.1 kW average at 10 V. Practical tip: change one parameter at a time and record the result. Jinan Nenghua Mechanical & Electrical (NH POWER) provides selection support and technical agreements based on actual load data."
+  ],
+  "ck": "wave|2|up|3|0",
+  "sid": "up",
+  "scene": "连接器电镀"
+ },
+ {
+  "id": "n13",
+  "date": "2026-12-27",
+  "cat": "行业应用",
+  "img": "p5",
+  "title": "电絮凝废水处理案例：用NH-BP系列双极性脉冲电源改善极板钝化快、絮体细碎、能耗偏高",
+  "summary": "双极性脉冲电源在电絮凝废水处理产线上的价值，不只体现在参数表上，更体现在良率、节拍和能耗的综合表现。",
+  "body": [
+   "双极性脉冲电源在电絮凝废水处理产线上的价值，不只体现在参数表上，更体现在良率、节拍和能耗的综合表现。",
+   "做好电絮凝废水处理的关键，是围绕絮体生成效果与极板消耗把电源参数与负载特性、冷却及外部条件放在一起考虑，否则极板钝化快、絮体细碎、能耗偏高就会反复出现。",
+   "针对这类需求，可参考NH-BP系列：NH-BP 系列双极性脉冲电源支持正负幅值、脉宽与占空比独立设定，正负换向速度快，适用于微弧氧化、硬质阳极氧化、电镀、电絮凝与真空镀膜偏压等需要正负交替供电的工艺，可有效抑制极板钝化、改善膜层致密性与结合力。该系列在结构上强调正负独立设定与快速换向，典型参数如「额定功率：10 kW–200 kW」「正向脉宽 / 负向脉宽：独立可设」。",
+   "按处理量核算：平均电流取 1000 A、槽压约 24 V 时，平均功率约 24.0 kW；占空比 60% 对应峰值电流约 1667 A，频率 1000 Hz 时脉宽约 600 μs。连续运行时需同步评估极板或电极寿命以及冷却余量。NH-BP 系列的产品谱系为 10 kW–200 kW，本工况的峰值与连续容量需按实际负载折算后再选定具体型号。",
+   "应用经验表明，电絮凝废水处理的良率提升往往来自参数稳定而不是一味加大功率。用换向或双极性抑制极板钝化，按处理水量核算平均电流，再借双极性脉冲电源的配方或程序功能把稳定工艺固定下来。",
+   "文中给出的区间为工程经验参考，最终参数以双方确认的技术协议为准。需要进一步核算时，可提供工件面积、电压、电流与节拍等条件，由济南能华机电工程师协助确认。"
+  ],
+  "en_title": "Bipolar Pulse Power Supply for Electrocoagulation wastewater treatment: what to check before and after installation",
+  "en_summary": "Electrocoagulation wastewater treatment is a typical application for the Bipolar Pulse Power Supply. The main requirement is energy efficiency, while common field issues include process drift and extra heat in the tank.",
+  "en_body": [
+   "Electrocoagulation wastewater treatment is a typical application for the Bipolar Pulse Power Supply. The main requirement is energy efficiency, while common field issues include process drift and extra heat in the tank.",
+   "The NH-BP bipolar series lets positive and negative amplitude, pulse width and duty be set independently. Fast polarity reversal suits micro-arc oxidation, hard anodizing, plating, electrocoagulation and PVD bias.",
+   "At 1000 A average and about 24 V, the average power is about 24.0 kW; 60% duty means about 1667 A peak and 600 µs pulses at 1000 Hz. Check electrode life and cooling margin for continuous duty. Practical tip: run a coupon test before fixing the production recipe. Jinan Nenghua Mechanical & Electrical (NH POWER) provides selection support and technical agreements based on actual load data."
+  ],
+  "ck": "apply|6|bp|1|3",
+  "sid": "bp",
+  "scene": "电絮凝废水处理"
+ },
+ {
+  "id": "n14",
+  "date": "2026-12-27",
+  "cat": "选型指南",
+  "img": "p15",
+  "title": "科研试验台扩产时可编程脉冲电源怎么扩容？模块并联与余量核算",
+  "summary": "科研试验台扩产时，原有可编程脉冲电源不够用怎么办？先算清波形可调性与触发同步精度，再决定并联扩容还是换型。",
+  "body": [
+   "科研试验台扩产时，原有可编程脉冲电源不够用怎么办？先算清波形可调性与触发同步精度，再决定并联扩容还是换型。",
+   "在科研试验台中，工艺人员最关心的指标是波形可调性与触发同步精度；一旦参数与负载不匹配，容易出现多台设备同步困难、波形重复性差。",
+   "以NH-PG系列可编程脉冲电源为例：NH-PG 系列可编程脉冲电源支持多段波形与时序编辑、配方存储与通讯组网，输出电压、电流、频率、脉宽与占空比可数字设定，适用于电镀、硬质阳极氧化、电池化成、锂电池测试、静电纺丝与实验室研究等需要程序化脉冲波形的场景。其特点包括配方管理、多段波形编辑；参数方面，输出电压：0–800 V（按机型），通讯接口：RS485/Modbus RTU，可选以太网。具体型号可按工况进一步确认。",
+   "以输出 5 kV、重复频率 500 Hz、脉宽 2 μs 为例：占空比约 0.1%，若峰值电流 5 A，则平均功率约 0.03 kW、单脉冲能量约 0.05 J。选型时额定电压留 10%–20% 绝缘余量，并确认打火保护的检测阈值、关断速度与自动重投间隔。该系列提供 5 kW–100 kW 等多个规格，具体选型需把本工况的峰值需求与冷却条件一并提交厂家核算。",
+   "多台可编程脉冲电源并联时要注意均流与同步：输出线缆长度与阻抗尽量一致，触发信号统一分配；若工艺需要多槽独立控制，则优先按槽分开供电，避免相互干扰。",
+   "以上方法可按现场条件调整，具体参数以试片或试产结果为准。济南能华机电（NH POWER）可结合科研试验台工况提供选型核算与技术协议支持。"
+  ],
+  "en_title": "Adding capacity with a Programmable Pulse Power Supply in Research test bench",
+  "en_summary": "Research test bench is a typical application for the Programmable Pulse Power Supply. The main requirement is peak current, while common field issues include process drift and extra heat in the tank.",
+  "en_body": [
+   "Research test bench is a typical application for the Programmable Pulse Power Supply. The main requirement is peak current, while common field issues include process drift and extra heat in the tank.",
+   "The NH-PG programmable series supports multi-step waveform and sequence editing, recipe storage and networked communication. Digital setting of voltage, current, frequency, pulse width and duty for plating, anodizing, battery formation, lab research and more.",
+   "With a 5 kV output at 500 Hz and 2 µs pulses (0.1% duty), a 5 A peak gives about 0.03 kW average and 0.05 J per pulse. Keep 10–20% voltage insulation margin and define arc detection, shutdown speed and retry settings. Practical tip: change one parameter at a time and record the result. Jinan Nenghua Mechanical & Electrical (NH POWER) provides selection support and technical agreements based on actual load data."
+  ],
+  "ck": "expand|21|pg|0|1",
+  "sid": "pg",
+  "scene": "科研试验台"
+ }
+]
