@@ -65,14 +65,17 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          set -o pipefail
+          bash _generator/publish_ghpages.sh maichongdianyuan 2>&1 | tee /tmp/ghpages.log
+
+      - name: Report gh-pages failure (if any)
+        if: failure()
+        run: |
           set -e
-          rm -rf /tmp/ghp && mkdir -p /tmp/ghp
-          cp -a dist/mc/. /tmp/ghp/
-          cd /tmp/ghp
-          ls -la .nojekyll CNAME _redirects sitemap.xml >/dev/null
-          git init -q -b gh-pages
+          cp /tmp/ghpages.log _generator/data/ghpages_error.log 2>/dev/null || echo "no log" > _generator/data/ghpages_error.log
           git config user.name "nhpwr-bot"
           git config user.email "18766446695@163.com"
-          git add -A
-          git commit -q -m "daily: $(date +%F) maichongdianyuan 站点发布"
-          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages:gh-pages
+          git add _generator/data/ghpages_error.log
+          git commit -q -m "ci: gh-pages publish failure log"
+          git pull --rebase origin main || true
+          git push origin HEAD:main
