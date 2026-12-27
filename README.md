@@ -17,7 +17,7 @@
 | 工作流 | 时间（北京时间） | 做什么 |
 | --- | --- | --- |
 | `daily.yml` | 每天 07:10 | 生成当日 4 篇脉冲电源文章（全站群三站合计 10 篇：4+3+3）→ 只重建本站 → IndexNow 推送当日新增 URL（配置 `BING_API_KEY` Secret 后追加 Bing SubmitUrlBatch）→ 提交 `main` 并同步 `gh-pages` |
-| `daily-backlinks.yml` | 每天 09:40 | 发布当日外链：免登录内容页 yeet.md / rentry.org / markdown.page 围绕当日最新文章发布并核验回链；免登录目录站 TerraLink、DevElif 一次性提交并核验 → 写入 `data/backlinks.json` |
+| `daily-backlinks.yml` | 每天 09:40 | 发布当日外链：免登录内容页 yeet.md / rentry.org / markdown.page 围绕当日最新文章发布并核验回链；免登录目录站 TerraLink / MeWebLink / ChipJourney / Zearches / DevElif 一次性提交（published / submitted_unverified / awaiting_email / failed 四种状态如实记账） → 写入 `data/backlinks.json` |
 | `https-cert-watch.yml` | 每周一 09:17 | 证书剩余有效期 < 21 天或 HTTPS 异常时工作流失败（GitHub 通知管理员） |
 
 手动触发：仓库 → Actions → 选择工作流 → Run workflow（`daily-backlinks` 可填 `force=true` 强制重发当日外链）。
