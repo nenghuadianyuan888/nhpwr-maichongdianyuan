@@ -55,6 +55,7 @@ jobs:
         run: |
           git config user.name "nhpwr-bot"
           git config user.email "18766446695@163.com"
+          if [ ! -f data/backlinks.json ]; then echo "no backlink ledger yet"; exit 0; fi
           git add data/backlinks.json
           if git diff --cached --quiet; then
             echo "no backlink changes"

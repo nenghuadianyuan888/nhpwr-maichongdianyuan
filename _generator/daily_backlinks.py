@@ -327,8 +327,8 @@ def main():
     force = os.environ.get('FORCE_BACKLINKS', '').lower() in ('1', 'true', 'yes')
     art = pick_article(site['key'], date_str)
     if not art:
-        print('no article available for backlinks yet (extra_news_%s.json empty)' % site['key'])
-        return 1
+        print('no article available for backlinks yet (extra_news_%s.json empty) — skipping this run')
+        return 0
     title, body, anchor = build_content(site, art, today)
     print('BACKLINK site=%s date=%s article=%s anchor=%s' % (args.site, date_str, art['id'], anchor))
     if args.dry_run:

@@ -75,4 +75,4 @@ jobs:
           git config user.email "18766446695@163.com"
           git add -A
           git commit -q -m "daily: $(date +%F) maichongdianyuan 站点发布"
-          git push --force "https://x-access-token:${{GH_TOKEN}}@github.com/${{GITHUB_REPOSITORY}}.git" gh-pages:gh-pages
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages:gh-pages
