@@ -28,5 +28,35 @@
    "https://maichongdianyuan.nhpwr.com/en/news/index.html"
   ],
   "run_at": "2026-12-27 12:40:15 +0800"
+ },
+ {
+  "date": "2026-12-28",
+  "site": "mc",
+  "count": 4,
+  "ids": [
+   "n15",
+   "n16",
+   "n17",
+   "n18"
+  ],
+  "titles": [
+   "等离子体清洗电源改造：从直流到固态脉冲电源的收益与注意点",
+   "给五金电镀配高频脉冲电源：从工况表到型号的选型清单",
+   "读懂可编程脉冲电源的脉宽：从波形到工艺窗口",
+   "激光泵浦案例：用NH-SS系列固态脉冲电源改善能量跌落、抖动偏大、灯管寿命短"
+  ],
+  "urls": [
+   "https://maichongdianyuan.nhpwr.com/news/n15.html",
+   "https://maichongdianyuan.nhpwr.com/en/news/n15.html",
+   "https://maichongdianyuan.nhpwr.com/news/n16.html",
+   "https://maichongdianyuan.nhpwr.com/en/news/n16.html",
+   "https://maichongdianyuan.nhpwr.com/news/n17.html",
+   "https://maichongdianyuan.nhpwr.com/en/news/n17.html",
+   "https://maichongdianyuan.nhpwr.com/news/n18.html",
+   "https://maichongdianyuan.nhpwr.com/en/news/n18.html",
+   "https://maichongdianyuan.nhpwr.com/news/index.html",
+   "https://maichongdianyuan.nhpwr.com/en/news/index.html"
+  ],
+  "run_at": "2026-12-28 10:47:17 +0800"
  }
 ]

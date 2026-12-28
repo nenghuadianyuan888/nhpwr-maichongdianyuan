@@ -102,5 +102,109 @@
   "ck": "expand|21|pg|0|1",
   "sid": "pg",
   "scene": "科研试验台"
+ },
+ {
+  "id": "n15",
+  "date": "2026-12-28",
+  "cat": "行业应用",
+  "img": "p15",
+  "title": "等离子体清洗电源改造：从直流到固态脉冲电源的收益与注意点",
+  "summary": "等离子体清洗是固态脉冲电源的典型应用之一。下面结合产线配置，说明电源与工艺如何协同。",
+  "body": [
+   "等离子体清洗是固态脉冲电源的典型应用之一。下面结合产线配置，说明电源与工艺如何协同。",
+   "等离子体清洗对电源的核心要求是清洗均匀性与基材损伤控制，现场常见的问题是局部清洗不到位、温升过高、放电打火。",
+   "以NH-SS系列固态脉冲电源为例：NH-SS 系列固态脉冲电源采用固态 Marx 与 LTD 堆叠拓扑，以 IGBT / SiC 器件替代真空管与闸流管，具有寿命长、重复频率高、免维护、结构紧凑等特点，适用于纳秒/微秒脉冲、等离子体、加速器与激光等高频次脉冲场合。其特点包括模块化堆叠、紧凑无油；参数方面，重复频率：单次–5 kHz，保护功能：过压 / 过流 / 过温 / 打火。具体型号可按工况进一步确认。",
+   "以 30 kW 功率、500 V 工作电压为例：平均电流约 60 A；频率 10 kHz、占空比 60% 时脉宽约 60.0 μs，峰值电流约 100 A。等离子体负载属于动态阻抗，电源需要具备限流、打火检测与阻抗匹配能力。NH-SS 系列的产品谱系为 10 kV–100 kV，本工况的峰值与连续容量需按实际负载折算后再选定具体型号。",
+   "应用经验表明，等离子体清洗的良率提升往往来自参数稳定而不是一味加大功率。按电极面积与间隙匹配电压和频率，用脉冲串模式降低瞬时热负荷，再借固态脉冲电源的配方或程序功能把稳定工艺固定下来。",
+   "以上方法可按现场条件调整，具体参数以试片或试产结果为准。济南能华机电（NH POWER）可结合等离子体清洗工况提供选型核算与技术协议支持。"
+  ],
+  "en_title": "Applying a Solid-State Pulse Power Supply to Plasma cleaning: configuration and acceptance",
+  "en_summary": "Plasma cleaning is a typical application for the Solid-State Pulse Power Supply. The main requirement is output waveform, while common field issues include process drift and extra heat in the tank.",
+  "en_body": [
+   "Plasma cleaning is a typical application for the Solid-State Pulse Power Supply. The main requirement is output waveform, while common field issues include process drift and extra heat in the tank.",
+   "The NH-SS solid-state series uses Marx and LTD stack topologies with IGBT/SiC devices instead of vacuum tubes or thyratrons: long life, high repetition rate, maintenance-free and compact.",
+   "For 30 kW at 500 V the average current is about 60 A; at 10 kHz and 60% duty the pulse width is about 60.0 µs and the peak current about 100 A. Plasma loads are dynamic, so current limiting, arc detection and impedance matching are required. Practical tip: change one parameter at a time and record the result. Jinan Nenghua Mechanical & Electrical (NH POWER) provides selection support and technical agreements based on actual load data."
+  ],
+  "ck": "apply|8|ss|2|0",
+  "sid": "ss",
+  "scene": "等离子体清洗"
+ },
+ {
+  "id": "n16",
+  "date": "2026-12-28",
+  "cat": "选型指南",
+  "img": "p23",
+  "title": "给五金电镀配高频脉冲电源：从工况表到型号的选型清单",
+  "summary": "在五金电镀项目里，高频脉冲电源的选型往往决定了后期工艺窗口能不能调得开。围绕镀层致密性与深孔覆盖，下面把工况核算、参数确认和型号选择串成一条线。",
+  "body": [
+   "在五金电镀项目里，高频脉冲电源的选型往往决定了后期工艺窗口能不能调得开。围绕镀层致密性与深孔覆盖，下面把工况核算、参数确认和型号选择串成一条线。",
+   "五金电镀对电源的核心要求是镀层致密性与深孔覆盖，现场常见的问题是镀层发暗、深孔偏薄、槽液温升快。",
+   "NH-HF系列的定位可以概括为：NH-HF 系列高频脉冲电源输出频率覆盖 10 kHz–300 kHz（可扩展至 1 MHz），采用 IGBT/SiC 高频拓扑与输出滤波设计，兼顾开关损耗、EMC 与波形保真，适用于电镀、臭氧发生、等离子清洗、等离子刻蚀与半导体等高频脉冲工艺。选型时重点核对高频拓扑与EMC 设计，并对照「输出波形：方波 / 脉冲群」「占空比：1%–90% 可设」等指标。",
+   "按本工况核算：有效面积 238 dm²、电流密度 5.5 A/dm² 时，平均电流约 1309 A；占空比 80% 对应的峰值电流约 1636 A，脉冲频率 2000 Hz 时脉宽约 400 μs（脉宽 = 占空比 ÷ 频率）。按槽压 18 V 估算平均功率约 23.6 kW；选型时用峰值电流校核输出能力、用平均电流核算发热与线缆，并预留 20% 左右余量。该系列提供 10 kHz–300 kHz 等多个规格，具体选型需把本工况的峰值需求与冷却条件一并提交厂家核算。",
+   "落到高频脉冲电源的选择上，先看容量再看波形：容量按镀层致密性与深孔覆盖的核算值取，波形按工艺要求选单极性、双极性或可编程多段。先做霍尔槽试验定电流密度，再用小占空比起镀、分段提到目标值，这一步最好由工艺与设备人员共同确认。",
+   "如果项目正在选型或改造阶段，建议先把镀层致密性与深孔覆盖相关的工况数据整理成表，再与厂家逐项确认。济南能华机电脉冲电源团队可按实际负载给出配置建议。"
+  ],
+  "en_title": "How to choose a High Frequency Pulse Power Supply for Hardware electroplating: duty cycle explained",
+  "en_summary": "Hardware electroplating is a typical application for the High Frequency Pulse Power Supply. The main requirement is duty cycle, while common field issues include process drift and extra heat in the tank.",
+  "en_body": [
+   "Hardware electroplating is a typical application for the High Frequency Pulse Power Supply. The main requirement is duty cycle, while common field issues include process drift and extra heat in the tank.",
+   "The NH-HF series covers 10 kHz to 300 kHz (up to 1 MHz by model) with IGBT/SiC switching and output filtering for plating, ozone generation, plasma cleaning and etching and semiconductor processes.",
+   "As a worked example, a 238 dm² load at 5.5 A/dm² draws about 1309 A average; at 80% duty the peak current is about 1636 A at 2000 Hz (400 µs pulse width), roughly 23.6 kW average at 18 V. Practical tip: change one parameter at a time and record the result. Jinan Nenghua Mechanical & Electrical (NH POWER) provides selection support and technical agreements based on actual load data."
+  ],
+  "ck": "select|0|hf|2|1",
+  "sid": "hf",
+  "scene": "五金电镀"
+ },
+ {
+  "id": "n17",
+  "date": "2026-12-28",
+  "cat": "技术文章",
+  "img": "p16",
+  "title": "读懂可编程脉冲电源的脉宽：从波形到工艺窗口",
+  "summary": "可编程脉冲电源的脉宽不是越高或越低越好，它需要和等离子体清洗的实际工况匹配。本文结合现场常见做法，把脉宽的设置逻辑讲清楚。",
+  "body": [
+   "可编程脉冲电源的脉宽不是越高或越低越好，它需要和等离子体清洗的实际工况匹配。本文结合现场常见做法，把脉宽的设置逻辑讲清楚。",
+   "等离子体清洗对电源的核心要求是清洗均匀性与基材损伤控制，现场常见的问题是局部清洗不到位、温升过高、放电打火。",
+   "针对这类需求，可参考NH-PG系列：NH-PG 系列可编程脉冲电源支持多段波形与时序编辑、配方存储与通讯组网，输出电压、电流、频率、脉宽与占空比可数字设定，适用于电镀、硬质阳极氧化、电池化成、锂电池测试、静电纺丝与实验室研究等需要程序化脉冲波形的场景。该系列在结构上强调通讯组网与配方管理，典型参数如「通讯接口：RS485/Modbus RTU，可选以太网」「额定功率：5 kW–100 kW」。",
+   "以 3 kW 功率、800 V 工作电压为例：平均电流约 4 A；频率 50 kHz、占空比 60% 时脉宽约 12.0 μs，峰值电流约 7 A。等离子体负载属于动态阻抗，电源需要具备限流、打火检测与阻抗匹配能力。按上述核算，可在 NH-PG 系列中选择 5 kW 档位；考虑 20% 左右余量时，建议结合扩产计划确认是否再上调一档。",
+   "设置脉宽时建议按“先算后调”的顺序：先根据清洗均匀性与基材损伤控制估算理论值，再在试片或试产中逐步逼近。按电极面积与间隙匹配电压和频率，用脉冲串模式降低瞬时热负荷，记录每次变化对应的结果，固化成配方。",
+   "以上方法可按现场条件调整，具体参数以试片或试产结果为准。济南能华机电（NH POWER）可结合等离子体清洗工况提供选型核算与技术协议支持。"
+  ],
+  "en_title": "Setting pulse width for Plasma cleaning: waveform and process window",
+  "en_summary": "Plasma cleaning is a typical application for the Programmable Pulse Power Supply. The main requirement is pulse width, while common field issues include process drift and extra heat in the tank.",
+  "en_body": [
+   "Plasma cleaning is a typical application for the Programmable Pulse Power Supply. The main requirement is pulse width, while common field issues include process drift and extra heat in the tank.",
+   "The NH-PG programmable series supports multi-step waveform and sequence editing, recipe storage and networked communication. Digital setting of voltage, current, frequency, pulse width and duty for plating, anodizing, battery formation, lab research and more.",
+   "For 3 kW at 800 V the average current is about 4 A; at 50 kHz and 60% duty the pulse width is about 12.0 µs and the peak current about 7 A. Plasma loads are dynamic, so current limiting, arc detection and impedance matching are required. Practical tip: keep at least 20% margin on current or voltage. Jinan Nenghua Mechanical & Electrical (NH POWER) provides selection support and technical agreements based on actual load data."
+  ],
+  "ck": "param|8|pg|3|2",
+  "sid": "pg",
+  "scene": "等离子体清洗"
+ },
+ {
+  "id": "n18",
+  "date": "2026-12-28",
+  "cat": "行业应用",
+  "img": "p7",
+  "title": "激光泵浦案例：用NH-SS系列固态脉冲电源改善能量跌落、抖动偏大、灯管寿命短",
+  "summary": "把固态脉冲电源用在激光泵浦，设备能不能发挥效果，取决于工艺配套与日常管理。本文从配置、调试到验收梳理要点。",
+  "body": [
+   "把固态脉冲电源用在激光泵浦，设备能不能发挥效果，取决于工艺配套与日常管理。本文从配置、调试到验收梳理要点。",
+   "做好激光泵浦的关键，是围绕单脉冲能量与重复频率稳定度把电源参数与负载特性、冷却及外部条件放在一起考虑，否则能量跌落、抖动偏大、灯管寿命短就会反复出现。",
+   "针对这类需求，可参考NH-SS系列：NH-SS 系列固态脉冲电源采用固态 Marx 与 LTD 堆叠拓扑，以 IGBT / SiC 器件替代真空管与闸流管，具有寿命长、重复频率高、免维护、结构紧凑等特点，适用于纳秒/微秒脉冲、等离子体、加速器与激光等高频次脉冲场合。该系列在结构上强调光纤触发与固态开关，典型参数如「触发方式：光纤隔离触发」「脉冲宽度：50 ns–10 μs」。",
+   "以输出 30 kV、重复频率 50 Hz、脉宽 20 μs 为例：占空比约 0.1%，若峰值电流 500 A，则平均功率约 15.0 kW、单脉冲能量约 300.0 J。选型时额定电压留 10%–20% 绝缘余量，并确认打火保护的检测阈值、关断速度与自动重投间隔。按上述核算，可在 NH-SS 系列中选择 30 kV 档位；考虑 20% 左右余量时，建议结合扩产计划确认是否再上调一档。",
+   "从配置上看，固态脉冲电源需要与槽体或电极、挂具、冷却和控制系统一并考虑。按单脉冲能量与重复频率核算平均功率，输出端预留 15% 电压余量；同时根据产能确定是否需要多路输出或母排连接。",
+   "文中给出的区间为工程经验参考，最终参数以双方确认的技术协议为准。需要进一步核算时，可提供工件面积、电压、电流与节拍等条件，由济南能华机电工程师协助确认。"
+  ],
+  "en_title": "Solid-State Pulse Power Supply for Laser pumping: what to check before and after installation",
+  "en_summary": "Laser pumping is a typical application for the Solid-State Pulse Power Supply. The main requirement is output waveform, while common field issues include reproducibility problems when parameters are copied from another line.",
+  "en_body": [
+   "Laser pumping is a typical application for the Solid-State Pulse Power Supply. The main requirement is output waveform, while common field issues include reproducibility problems when parameters are copied from another line.",
+   "The NH-SS solid-state series uses Marx and LTD stack topologies with IGBT/SiC devices instead of vacuum tubes or thyratrons: long life, high repetition rate, maintenance-free and compact.",
+   "With a 30 kV output at 50 Hz and 20 µs pulses (0.1% duty), a 500 A peak gives about 15.0 kW average and 300.0 J per pulse. Keep 10–20% voltage insulation margin and define arc detection, shutdown speed and retry settings. Practical tip: run a coupon test before fixing the production recipe. Jinan Nenghua Mechanical & Electrical (NH POWER) provides selection support and technical agreements based on actual load data."
+  ],
+  "ck": "apply|12|ss|1|0",
+  "sid": "ss",
+  "scene": "激光泵浦"
  }
 ]
