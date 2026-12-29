@@ -7,7 +7,7 @@
     "public_page_verification_required": true,
     "credential_policy": "no private tokens or cookies stored; public URLs only"
   },
-  "updated_at": "2026-12-28T16:50:20+08:00",
+  "updated_at": "2026-12-29T16:50:02+08:00",
   "entries": [
     {
       "date": "2026-12-27",
@@ -167,11 +167,53 @@
       "http_status": 200,
       "verified_at": "2026-12-28T00:04:37+08:00",
       "error": ""
+    },
+    {
+      "date": "2026-12-29",
+      "platform": "yeet.md",
+      "topic_title": "电磁成形项目验收大电流脉冲电源：空载、带载与连续运行清单",
+      "article_url": "https://maichongdianyuan.nhpwr.com/news/n22.html",
+      "target_url": "https://maichongdianyuan.nhpwr.com/",
+      "public_url": "https://yeet.md/s/cwNB4ccM",
+      "status": "published",
+      "link_verified": true,
+      "rel": "ugc nofollow noopener noreferrer",
+      "http_status": 200,
+      "verified_at": "2026-12-29T16:49:55+08:00",
+      "error": ""
+    },
+    {
+      "date": "2026-12-29",
+      "platform": "rentry.org",
+      "topic_title": "电磁成形项目验收大电流脉冲电源：空载、带载与连续运行清单",
+      "article_url": "https://maichongdianyuan.nhpwr.com/news/n22.html",
+      "target_url": "https://maichongdianyuan.nhpwr.com/",
+      "public_url": "https://rentry.org/9wnimcc6",
+      "status": "published",
+      "link_verified": true,
+      "rel": "",
+      "http_status": 200,
+      "verified_at": "2026-12-29T16:49:59+08:00",
+      "error": ""
+    },
+    {
+      "date": "2026-12-29",
+      "platform": "markdown.page",
+      "topic_title": "电磁成形项目验收大电流脉冲电源：空载、带载与连续运行清单",
+      "article_url": "https://maichongdianyuan.nhpwr.com/news/n22.html",
+      "target_url": "https://maichongdianyuan.nhpwr.com/",
+      "public_url": "https://markdown.page/biy29UvN",
+      "status": "published",
+      "link_verified": true,
+      "rel": "nofollow noopener ugc",
+      "http_status": 200,
+      "verified_at": "2026-12-29T16:50:02+08:00",
+      "error": ""
     }
   ],
   "summary": {
-    "total": 11,
-    "published": 7,
+    "total": 14,
+    "published": 10,
     "submitted_unverified": 2,
     "failed": 1,
     "platforms": [
