@@ -206,5 +206,109 @@
   "ck": "apply|12|ss|1|0",
   "sid": "ss",
   "scene": "激光泵浦"
+ },
+ {
+  "id": "n19",
+  "date": "2026-12-29",
+  "cat": "选型指南",
+  "img": "p6",
+  "title": "给五金电镀配大电流脉冲电源：从工况表到型号的选型清单",
+  "summary": "在五金电镀项目里，大电流脉冲电源的选型往往决定了后期工艺窗口能不能调得开。围绕镀层致密性与深孔覆盖，下面把工况核算、参数确认和型号选择串成一条线。",
+  "body": [
+   "在五金电镀项目里，大电流脉冲电源的选型往往决定了后期工艺窗口能不能调得开。围绕镀层致密性与深孔覆盖，下面把工况核算、参数确认和型号选择串成一条线。",
+   "做好五金电镀的关键，是围绕镀层致密性与深孔覆盖把电源参数与负载特性、冷却及外部条件放在一起考虑，否则镀层发暗、深孔偏薄、槽液温升快就会反复出现。",
+   "以NH-HC系列大电流脉冲电源为例：NH-HC 系列大电流脉冲电源面向电镀、电解抛光、脉冲充磁、电磁成形与激光泵浦等低压大电流负载，输出电流 1 kA–10 kA，低回路阻抗设计，铜排或母排输出，可选水冷与强制风冷，支持多路并联与外部触发。其特点包括外部触发同步、水冷 / 风冷；参数方面，输出方式：铜排 / 母排 / 专用连接器，脉冲宽度：100 μs–100 ms。具体型号可按工况进一步确认。",
+   "按本工况核算：有效面积 477 dm²、电流密度 1.9 A/dm² 时，平均电流约 906 A；占空比 80% 对应的峰值电流约 1132 A，脉冲频率 800 Hz 时脉宽约 1000 μs（脉宽 = 占空比 ÷ 频率）。按槽压 24 V 估算平均功率约 21.7 kW；选型时用峰值电流校核输出能力、用平均电流核算发热与线缆，并预留 20% 左右余量。按上述核算，可在 NH-HC 系列中选择 3 kA 档位；考虑 20% 左右余量时，建议结合扩产计划确认是否再上调一档。",
+   "落到大电流脉冲电源的选择上，先看容量再看波形：容量按镀层致密性与深孔覆盖的核算值取，波形按工艺要求选单极性、双极性或可编程多段。先做霍尔槽试验定电流密度，再用小占空比起镀、分段提到目标值，这一步最好由工艺与设备人员共同确认。",
+   "如果项目正在选型或改造阶段，建议先把镀层致密性与深孔覆盖相关的工况数据整理成表，再与厂家逐项确认。济南能华机电脉冲电源团队可按实际负载给出配置建议。"
+  ],
+  "en_title": "How to choose a High Current Pulse Power Supply for Hardware electroplating: average current explained",
+  "en_summary": "Hardware electroplating is a typical application for the High Current Pulse Power Supply. The main requirement is average current, while common field issues include process drift and extra heat in the tank.",
+  "en_body": [
+   "Hardware electroplating is a typical application for the High Current Pulse Power Supply. The main requirement is average current, while common field issues include process drift and extra heat in the tank.",
+   "The NH-HC series delivers 1 kA to 10 kA at low voltage for plating, electropolishing, pulse magnetizing, electromagnetic forming and laser pumping. Low loop impedance, busbar output, water or forced-air cooling, multi-channel and external trigger options.",
+   "As a worked example, a 477 dm² load at 1.9 A/dm² draws about 906 A average; at 80% duty the peak current is about 1132 A at 800 Hz (1000 µs pulse width), roughly 21.7 kW average at 24 V. Practical tip: keep at least 20% margin on current or voltage. Jinan Nenghua Mechanical & Electrical (NH POWER) provides selection support and technical agreements based on actual load data."
+  ],
+  "ck": "select|0|hc|2|3",
+  "sid": "hc",
+  "scene": "五金电镀"
+ },
+ {
+  "id": "n20",
+  "date": "2026-12-29",
+  "cat": "技术文章",
+  "img": "p20",
+  "title": "科研试验台车间可编程脉冲电源日常保养：周期、项目与记录",
+  "summary": "可编程脉冲电源的寿命和稳定性，很大程度上取决于日常的清洁、散热与连接检查。",
+  "body": [
+   "可编程脉冲电源的寿命和稳定性，很大程度上取决于日常的清洁、散热与连接检查。",
+   "在科研试验台中，工艺人员最关心的指标是波形可调性与触发同步精度；一旦参数与负载不匹配，容易出现多台设备同步困难、波形重复性差。",
+   "NH-PG系列的定位可以概括为：NH-PG 系列可编程脉冲电源支持多段波形与时序编辑、配方存储与通讯组网，输出电压、电流、频率、脉宽与占空比可数字设定，适用于电镀、硬质阳极氧化、电池化成、锂电池测试、静电纺丝与实验室研究等需要程序化脉冲波形的场景。选型时重点核对数据记录与配方管理，并对照「脉冲频率：1 Hz–100 kHz」「保护功能：过压 / 过流 / 过温 / 短路」等指标。",
+   "以输出 40 kV、重复频率 100 Hz、脉宽 20 μs 为例：占空比约 0.2%，若峰值电流 100 A，则平均功率约 8.0 kW、单脉冲能量约 80.0 J。选型时额定电压留 10%–20% 绝缘余量，并确认打火保护的检测阈值、关断速度与自动重投间隔。NH-PG 系列的产品谱系为 5 kW–100 kW，本工况的峰值与连续容量需按实际负载折算后再选定具体型号。",
+   "建议每周检查：风机滤网和散热风道是否积灰；输出线缆、铜排、挂具或电极是否松动氧化；水冷机型的水路、水温与流量是否正常。每月用示波器复测脉冲频率与波形，并记录与环境温度对应的变化。",
+   "如果项目正在选型或改造阶段，建议先把波形可调性与触发同步精度相关的工况数据整理成表，再与厂家逐项确认。济南能华机电脉冲电源团队可按实际负载给出配置建议。"
+  ],
+  "en_title": "Daily care of a Programmable Pulse Power Supply: cooling, wiring and records",
+  "en_summary": "Research test bench is a typical application for the Programmable Pulse Power Supply. The main requirement is pulse frequency, while common field issues include reproducibility problems when parameters are copied from another line.",
+  "en_body": [
+   "Research test bench is a typical application for the Programmable Pulse Power Supply. The main requirement is pulse frequency, while common field issues include reproducibility problems when parameters are copied from another line.",
+   "The NH-PG programmable series supports multi-step waveform and sequence editing, recipe storage and networked communication. Digital setting of voltage, current, frequency, pulse width and duty for plating, anodizing, battery formation, lab research and more.",
+   "With a 40 kV output at 100 Hz and 20 µs pulses (0.2% duty), a 100 A peak gives about 8.0 kW average and 80.0 J per pulse. Keep 10–20% voltage insulation margin and define arc detection, shutdown speed and retry settings. Practical tip: change one parameter at a time and record the result. Jinan Nenghua Mechanical & Electrical (NH POWER) provides selection support and technical agreements based on actual load data."
+  ],
+  "ck": "maint|21|pg|0|3",
+  "sid": "pg",
+  "scene": "科研试验台"
+ },
+ {
+  "id": "n21",
+  "date": "2026-12-29",
+  "cat": "行业应用",
+  "img": "p21",
+  "title": "连接器电镀用高频脉冲电源节能吗？从功率余量与槽液温升算一笔账",
+  "summary": "连接器电镀改造为高频脉冲电源后到底能省多少电？需要把电源损耗、槽液温升和药剂消耗放在一起算。",
+  "body": [
+   "连接器电镀改造为高频脉冲电源后到底能省多少电？需要把电源损耗、槽液温升和药剂消耗放在一起算。",
+   "做好连接器电镀的关键，是围绕镀层厚度均匀性与接触电阻把电源参数与负载特性、冷却及外部条件放在一起考虑，否则盲孔露底、端子边缘烧焦、镀层孔隙率高就会反复出现。",
+   "以NH-HF系列高频脉冲电源为例：NH-HF 系列高频脉冲电源输出频率覆盖 10 kHz–300 kHz（可扩展至 1 MHz），采用 IGBT/SiC 高频拓扑与输出滤波设计，兼顾开关损耗、EMC 与波形保真，适用于电镀、臭氧发生、等离子清洗、等离子刻蚀与半导体等高频脉冲工艺。其特点包括波形保真、EMC 设计；参数方面，输出电压：0–600 V（按机型），输出波形：方波 / 脉冲群。具体型号可按工况进一步确认。",
+   "按本工况核算：有效面积 103 dm²、电流密度 2.6 A/dm² 时，平均电流约 268 A；占空比 70% 对应的峰值电流约 383 A，脉冲频率 2000 Hz 时脉宽约 350 μs（脉宽 = 占空比 ÷ 频率）。按槽压 8 V 估算平均功率约 2.1 kW；选型时用峰值电流校核输出能力、用平均电流核算发热与线缆，并预留 20% 左右余量。该系列提供 10 kHz–300 kHz 等多个规格，具体选型需把本工况的峰值需求与冷却条件一并提交厂家核算。",
+   "能耗的大头往往在平均电流和槽压上，功率余量的合理设置能减少无效发热。把高频脉冲电源的平均功率、冷却电费与药剂消耗放在同一张表里比较，才能看出真实收益。",
+   "以上方法可按现场条件调整，具体参数以试片或试产结果为准。济南能华机电（NH POWER）可结合连接器电镀工况提供选型核算与技术协议支持。"
+  ],
+  "en_title": "Energy saving with a High Frequency Pulse Power Supply in Connector electroplating",
+  "en_summary": "Connector electroplating is a typical application for the High Frequency Pulse Power Supply. The main requirement is power margin, while common field issues include uneven results between batches.",
+  "en_body": [
+   "Connector electroplating is a typical application for the High Frequency Pulse Power Supply. The main requirement is power margin, while common field issues include uneven results between batches.",
+   "The NH-HF series covers 10 kHz to 300 kHz (up to 1 MHz by model) with IGBT/SiC switching and output filtering for plating, ozone generation, plasma cleaning and etching and semiconductor processes.",
+   "As a worked example, a 103 dm² load at 2.6 A/dm² draws about 268 A average; at 70% duty the peak current is about 383 A at 2000 Hz (350 µs pulse width), roughly 2.1 kW average at 8 V. Practical tip: change one parameter at a time and record the result. Jinan Nenghua Mechanical & Electrical (NH POWER) provides selection support and technical agreements based on actual load data."
+  ],
+  "ck": "energy|2|hf|0|2",
+  "sid": "hf",
+  "scene": "连接器电镀"
+ },
+ {
+  "id": "n22",
+  "date": "2026-12-29",
+  "cat": "选型指南",
+  "img": "p7",
+  "title": "电磁成形项目验收大电流脉冲电源：空载、带载与连续运行清单",
+  "summary": "电磁成形采购大电流脉冲电源，技术协议写得越具体，到货后越少扯皮。以下是围绕放电电流峰值与波形需要写清的条款。",
+  "body": [
+   "电磁成形采购大电流脉冲电源，技术协议写得越具体，到货后越少扯皮。以下是围绕放电电流峰值与波形需要写清的条款。",
+   "做好电磁成形的关键，是围绕放电电流峰值与波形把电源参数与负载特性、冷却及外部条件放在一起考虑，否则成形力不足、线圈烧毁、放电抖动就会反复出现。",
+   "NH-HC系列的定位可以概括为：NH-HC 系列大电流脉冲电源面向电镀、电解抛光、脉冲充磁、电磁成形与激光泵浦等低压大电流负载，输出电流 1 kA–10 kA，低回路阻抗设计，铜排或母排输出，可选水冷与强制风冷，支持多路并联与外部触发。选型时重点核对外部触发同步与水冷 / 风冷，并对照「输出电压：0–60 V（按机型）」「输出方式：铜排 / 母排 / 专用连接器」等指标。",
+   "按单次脉冲能量 E = ½·C·U² 核算：电容 1500 μF 充到 2000 V 时能量约 3.0 kJ；若每分钟放电 10 次，平均功率约 0.5 kW。峰值电流由回路阻抗与电压决定，母排、线缆与接触电阻都会直接影响波形与能量利用率。该系列提供 1 kA–10 kA 等多个规格，具体选型需把本工况的峰值需求与冷却条件一并提交厂家核算。",
+   "到厂验收可按三步做：① 空载通电，检查面板、保护与通讯；② 带假负载或实际负载，核对保护阈值与波形；③ 连续运行数小时，记录温升与稳定性。按成形能量与回路电感匹配波形，缩短回路并加强线圈冷却，验收记录由双方签字确认。",
+   "文中给出的区间为工程经验参考，最终参数以双方确认的技术协议为准。需要进一步核算时，可提供工件面积、电压、电流与节拍等条件，由济南能华机电工程师协助确认。"
+  ],
+  "en_title": "Acceptance testing of a High Current Pulse Power Supply for Electromagnetic forming",
+  "en_summary": "Electromagnetic forming is a typical application for the High Current Pulse Power Supply. The main requirement is protection threshold, while common field issues include process drift and extra heat in the tank.",
+  "en_body": [
+   "Electromagnetic forming is a typical application for the High Current Pulse Power Supply. The main requirement is protection threshold, while common field issues include process drift and extra heat in the tank.",
+   "The NH-HC series delivers 1 kA to 10 kA at low voltage for plating, electropolishing, pulse magnetizing, electromagnetic forming and laser pumping. Low loop impedance, busbar output, water or forced-air cooling, multi-channel and external trigger options.",
+   "Using E = ½·C·U², a 1500 µF bank charged to 2000 V stores about 3.0 kJ; at 10 discharges per minute the average power is about 0.5 kW. Peak current depends on loop impedance, so busbars and contact resistance matter. Practical tip: run a coupon test before fixing the production recipe. Jinan Nenghua Mechanical & Electrical (NH POWER) provides selection support and technical agreements based on actual load data."
+  ],
+  "ck": "spec|15|hc|2|0",
+  "sid": "hc",
+  "scene": "电磁成形"
  }
 ]

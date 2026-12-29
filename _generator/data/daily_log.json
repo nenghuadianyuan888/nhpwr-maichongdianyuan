@@ -58,5 +58,35 @@
    "https://maichongdianyuan.nhpwr.com/en/news/index.html"
   ],
   "run_at": "2026-12-28 10:47:17 +0800"
+ },
+ {
+  "date": "2026-12-29",
+  "site": "mc",
+  "count": 4,
+  "ids": [
+   "n19",
+   "n20",
+   "n21",
+   "n22"
+  ],
+  "titles": [
+   "给五金电镀配大电流脉冲电源：从工况表到型号的选型清单",
+   "科研试验台车间可编程脉冲电源日常保养：周期、项目与记录",
+   "连接器电镀用高频脉冲电源节能吗？从功率余量与槽液温升算一笔账",
+   "电磁成形项目验收大电流脉冲电源：空载、带载与连续运行清单"
+  ],
+  "urls": [
+   "https://maichongdianyuan.nhpwr.com/news/n19.html",
+   "https://maichongdianyuan.nhpwr.com/en/news/n19.html",
+   "https://maichongdianyuan.nhpwr.com/news/n20.html",
+   "https://maichongdianyuan.nhpwr.com/en/news/n20.html",
+   "https://maichongdianyuan.nhpwr.com/news/n21.html",
+   "https://maichongdianyuan.nhpwr.com/en/news/n21.html",
+   "https://maichongdianyuan.nhpwr.com/news/n22.html",
+   "https://maichongdianyuan.nhpwr.com/en/news/n22.html",
+   "https://maichongdianyuan.nhpwr.com/news/index.html",
+   "https://maichongdianyuan.nhpwr.com/en/news/index.html"
+  ],
+  "run_at": "2026-12-29 12:37:28 +0800"
  }
 ]
