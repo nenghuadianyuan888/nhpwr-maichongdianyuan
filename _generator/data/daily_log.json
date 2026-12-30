@@ -88,5 +88,35 @@
    "https://maichongdianyuan.nhpwr.com/en/news/index.html"
   ],
   "run_at": "2026-12-29 12:37:28 +0800"
+ },
+ {
+  "date": "2026-12-30",
+  "site": "mc",
+  "count": 4,
+  "ids": [
+   "n23",
+   "n24",
+   "n25",
+   "n26"
+  ],
+  "titles": [
+   "纳秒脉冲电源选大不选小？等离子体刻蚀的余量、冷却与进线平衡",
+   "双极性脉冲电源过流、过温、打火：PCB 深孔镀铜现场的排查思路",
+   "可编程脉冲电源在等离子体清洗产线上的应用：配置、节拍与验收",
+   "电化学加工选纳秒脉冲电源：占空比、功率余量与冷却方式怎么定"
+  ],
+  "urls": [
+   "https://maichongdianyuan.nhpwr.com/news/n23.html",
+   "https://maichongdianyuan.nhpwr.com/en/news/n23.html",
+   "https://maichongdianyuan.nhpwr.com/news/n24.html",
+   "https://maichongdianyuan.nhpwr.com/en/news/n24.html",
+   "https://maichongdianyuan.nhpwr.com/news/n25.html",
+   "https://maichongdianyuan.nhpwr.com/en/news/n25.html",
+   "https://maichongdianyuan.nhpwr.com/news/n26.html",
+   "https://maichongdianyuan.nhpwr.com/en/news/n26.html",
+   "https://maichongdianyuan.nhpwr.com/news/index.html",
+   "https://maichongdianyuan.nhpwr.com/en/news/index.html"
+  ],
+  "run_at": "2026-12-30 11:28:34 +0800"
  }
 ]
