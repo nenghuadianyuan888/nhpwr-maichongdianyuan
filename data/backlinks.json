@@ -7,7 +7,7 @@
     "public_page_verification_required": true,
     "credential_policy": "no private tokens or cookies stored; public URLs only"
   },
-  "updated_at": "2026-12-29T16:50:02+08:00",
+  "updated_at": "2026-12-30T16:37:06+08:00",
   "entries": [
     {
       "date": "2026-12-27",
@@ -209,11 +209,53 @@
       "http_status": 200,
       "verified_at": "2026-12-29T16:50:02+08:00",
       "error": ""
+    },
+    {
+      "date": "2026-12-30",
+      "platform": "yeet.md",
+      "topic_title": "电化学加工选纳秒脉冲电源：占空比、功率余量与冷却方式怎么定",
+      "article_url": "https://maichongdianyuan.nhpwr.com/news/n26.html",
+      "target_url": "https://maichongdianyuan.nhpwr.com/",
+      "public_url": "https://yeet.md/s/jEnoS46P",
+      "status": "published",
+      "link_verified": true,
+      "rel": "ugc nofollow noopener noreferrer",
+      "http_status": 200,
+      "verified_at": "2026-12-30T16:36:59+08:00",
+      "error": ""
+    },
+    {
+      "date": "2026-12-30",
+      "platform": "rentry.org",
+      "topic_title": "电化学加工选纳秒脉冲电源：占空比、功率余量与冷却方式怎么定",
+      "article_url": "https://maichongdianyuan.nhpwr.com/news/n26.html",
+      "target_url": "https://maichongdianyuan.nhpwr.com/",
+      "public_url": "https://rentry.org/8qdwzhyw",
+      "status": "published",
+      "link_verified": true,
+      "rel": "",
+      "http_status": 200,
+      "verified_at": "2026-12-30T16:37:03+08:00",
+      "error": ""
+    },
+    {
+      "date": "2026-12-30",
+      "platform": "markdown.page",
+      "topic_title": "电化学加工选纳秒脉冲电源：占空比、功率余量与冷却方式怎么定",
+      "article_url": "https://maichongdianyuan.nhpwr.com/news/n26.html",
+      "target_url": "https://maichongdianyuan.nhpwr.com/",
+      "public_url": "https://markdown.page/KIbLbopL",
+      "status": "published",
+      "link_verified": true,
+      "rel": "nofollow noopener ugc",
+      "http_status": 200,
+      "verified_at": "2026-12-30T16:37:06+08:00",
+      "error": ""
     }
   ],
   "summary": {
-    "total": 14,
-    "published": 10,
+    "total": 17,
+    "published": 13,
     "submitted_unverified": 2,
     "failed": 1,
     "platforms": [
