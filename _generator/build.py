@@ -190,8 +190,11 @@ class Page:
 
     def url(self, target=None, lang=None):
         lg = lang or self.lang
-        t = ('en/' if lg == 'en' else '') + (target or self.path)
-        return 'https://%s/%s' % (self.site.S['domain'], t)
+        pre = 'en/' if lg == 'en' else ''
+        t = target if target is not None else self.path
+        if t == 'index.html':
+            return 'https://%s/%s' % (self.site.S['domain'], pre)
+        return 'https://%s/%s%s' % (self.site.S['domain'], pre, t)
 
     def url_for(self, target):
         return 'https://%s/%s' % (self.site.S['domain'], target)
@@ -203,9 +206,100 @@ WECHAT_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor
 MAIL_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'
 
 
+def _text_px(s):
+    w = 0
+    for ch in s:
+        w += 14 if ord(ch) > 0x2E7F else 7.5
+    return int(w)
+
+
+def fit_desc(desc, max_px=900):
+    """把 meta description 收敛到 SERP 约 900px 内（中日韩字符按 14px、拉丁按 7.5px 估宽）。"""
+    desc = re.sub(r'\s+', ' ', desc or '').strip()
+    if _text_px(desc) <= max_px:
+        return desc
+    out = ''
+    for ch in desc:
+        if _text_px(out + ch + '…') > max_px:
+            break
+        out += ch
+    return out.rstrip('，、,;； ').replace('–', '-') + '…'
+
+
+def abs_asset(site, rel):
+    if rel.lower().endswith(('.jpg', '.jpeg', '.png')):
+        alt = os.path.splitext(rel)[0] + '.webp'
+        if os.path.exists(os.path.join(ASSETS, alt)):
+            rel = alt
+    return 'https://%s/assets/%s' % (site.S['domain'], rel.lstrip('/'))
+
+
+_DIM_CACHE = {}
+
+
+def _img_dims(rel):
+    """返回 assets 下相对路径图片的 (宽, 高)；webp/png/jpg 用 PIL，svg 读 width/height/viewBox。"""
+    if rel in _DIM_CACHE:
+        return _DIM_CACHE[rel]
+    fp = os.path.join(ASSETS, rel.replace('/', os.sep))
+    d = None
+    try:
+        if rel.lower().endswith('.svg'):
+            head_txt = open(fp, encoding='utf-8', errors='ignore').read(600)
+            mw = re.search(r'\bwidth="([0-9.]+)', head_txt)
+            mh = re.search(r'\bheight="([0-9.]+)', head_txt)
+            if mw and mh:
+                d = (int(float(mw.group(1))), int(float(mh.group(1))))
+            else:
+                mv = re.search(r'viewBox="[0-9.\-]+ [0-9.\-]+ ([0-9.]+) ([0-9.]+)"', head_txt)
+                if mv:
+                    d = (int(float(mv.group(1))), int(float(mv.group(2))))
+        elif os.path.exists(fp):
+            from PIL import Image
+            with Image.open(fp) as im:
+                d = im.size
+    except Exception:
+        d = None
+    _DIM_CACHE[rel] = d
+    return d
+
+
+IMG_TAG_RE = re.compile(r'<img\b([^>]*)>', re.I)
+
+
+def _img_attr(attrs, name):
+    m = re.search(r'\b%s\s*=\s*"([^"]*)"' % name, attrs)
+    return m.group(1) if m else None
+
+
+def postprocess_imgs(html_text, lang='zh'):
+    """给全站 <img> 补 width/height（防 CLS）与非首屏 loading=lazy/decoding=async。"""
+    def repl(m):
+        attrs = m.group(1)
+        src = _img_attr(attrs, 'src') or ''
+        new_attrs = attrs
+        low = src.lower()
+        if 'assets/' in src and 'width=' not in attrs:
+            rel = src.split('assets/', 1)[1].split('?')[0]
+            dims = _img_dims(rel)
+            if dims:
+                new_attrs += ' width="%d" height="%d"' % dims
+        if 'loading=' not in new_attrs and 'logo' not in low and 'favicon' not in low:
+            new_attrs += ' loading="lazy" decoding="async"'
+        return '<img%s>' % new_attrs
+    return IMG_TAG_RE.sub(repl, html_text)
+
+
 def head(p, title, desc, keywords, canonical, jsonld=None, extra_alt=None):
-    alt_zh = 'https://%s/%s' % (p.site.S['domain'], p.path)
-    alt_en = 'https://%s/en/%s' % (p.site.S['domain'], p.path)
+    site = p.site
+    dom = site.S['domain']
+    alt_zh = 'https://%s/%s' % (dom, p.path)
+    alt_en = 'https://%s/en/%s' % (dom, p.path)
+    desc = fit_desc(desc)
+    og_img_rel = 'img/' + site.S['hero'][0]['img']
+    og_img = abs_asset(site, og_img_rel)
+    dims = _img_dims(og_img_rel.replace('.jpg', '.webp') if os.path.exists(os.path.join(ASSETS, os.path.splitext(og_img_rel)[0] + '.webp')) else og_img_rel)
+    og_wh = ('<meta property="og:image:width" content="%d"><meta property="og:image:height" content="%d">' % dims) if dims else ''
     h = ['<!doctype html><html lang="%s">' % ('zh-CN' if p.lang == 'zh' else 'en'),
          '<head><meta charset="utf-8">',
          '<meta name="viewport" content="width=device-width, initial-scale=1">',
@@ -217,13 +311,20 @@ def head(p, title, desc, keywords, canonical, jsonld=None, extra_alt=None):
          '<link rel="alternate" hreflang="zh-CN" href="%s">' % esc(alt_zh),
          '<link rel="alternate" hreflang="en" href="%s">' % esc(alt_en),
          '<link rel="alternate" hreflang="x-default" href="%s">' % esc(alt_zh),
-         '<meta property="og:type" content="website"><meta property="og:title" content="%s">' % esc(title),
+         '<meta property="og:type" content="website"><meta property="og:site_name" content="%s"><meta property="og:locale" content="%s">' % (esc(COMPANY['name'] if p.lang == 'zh' else COMPANY['en']), 'zh_CN' if p.lang == 'zh' else 'en_US'),
+         '<meta property="og:title" content="%s">' % esc(title),
          '<meta property="og:description" content="%s">' % esc(desc),
          '<meta property="og:url" content="%s">' % esc(canonical),
+         '<meta property="og:image" content="%s">%s' % (esc(og_img), og_wh),
+         '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="%s"><meta name="twitter:description" content="%s"><meta name="twitter:image" content="%s">' % (esc(title), esc(desc), esc(og_img)),
          '<link rel="icon" href="%s" type="image/svg+xml">' % p.asset('favicon.svg'),
          '<link rel="stylesheet" href="%s">' % p.asset('css/style.css'),
          '</head>']
-    return ''.join(h)
+    out = ''.join(h)
+    if jsonld:
+        objs = jsonld if isinstance(jsonld, list) else [jsonld]
+        out = out.replace('</head>', ''.join(jsonld_script(o) for o in objs) + '</head>')
+    return out
 
 
 def jsonld_script(obj):
@@ -259,7 +360,7 @@ def header_html(p):
         '<header class="site-header"><div class="wrap-wide hdr">',
         '<a class="logo" href="%s" aria-label="%s"><img src="%s" alt="%s"></a>' % (p.href('index.html'), esc(COMPANY['name']), p.asset('logo.svg'), esc(COMPANY['name'])),
         '<button class="menu-btn" aria-label="menu"><span></span><span></span><span></span></button>',
-        '<ul class="nav">',
+        '<nav aria-label="%s"><ul class="nav">' % ('主导航' if p.lang == 'zh' else 'Main navigation'),
         '<li><a%s href="%s">%s</a></li>' % (cls('home'), p.href('index.html'), t['home']),
         '<li><a%s href="%s">%s</a><div class="drop">%s<a href="%s">%s</a></div></li>' % (cls('products'), p.href('products/index.html'), t['products'], drop_p, p.href('products/index.html'), t['all']),
         '<li><a%s href="%s">%s</a><div class="drop">%s</div></li>' % (cls('solutions'), p.href('solutions/index.html'), t['solutions'], drop_s),
@@ -267,7 +368,7 @@ def header_html(p):
         '<li><a%s href="%s">%s</a></li>' % (cls('faq'), p.href('faq.html'), t['faq']),
         '<li><a%s href="%s">%s</a></li>' % (cls('about'), p.href('about.html'), t['about']),
         '<li><a%s href="%s">%s</a></li>' % (cls('contact'), p.href('contact.html'), t['contact']),
-        '</ul>',
+        '</ul></nav>',
         '<a class="hdr-tel" href="tel:%s"><span class="ico" style="color:#fff">%s</span><span><small>%s</small><b>%s</b></span></a>' % (tel, PHONE_SVG, t['service'], tel),
         '<a class="lang-link" href="%s" style="margin-left:10px;font-size:13px;color:#d7131d;border:1px solid #d7131d;padding:3px 8px;white-space:nowrap">%s</a>' % (sw_url, sw_label),
         '</div></header>',
@@ -283,8 +384,8 @@ def footer_html(p):
     sol_links = ''.join('<a href="%s">%s</a>' % (p.href('solutions/%s.html' % x['id']), esc(x['name'] if zh else x['en'])) for x in site.solutions[:4])
     cat_links = ''.join('<a href="%s">%s</a>' % (p.href('products/cat-%s.html' % c['id']), esc(c['name'] if zh else c['en'])) for c in site.cats)
     if zh:
-        about_links = '<a href="%s">%s</a><a href="%s">%s</a><a href="%s">%s</a>' % (
-            p.href('about.html'), t['about'], p.href('faq.html'), t['faq'], p.href('contact.html'), t['contact'])
+        about_links = '<a href="%s">%s</a><a href="%s">%s</a><a href="%s">%s</a><a href="%s">隐私政策</a>' % (
+            p.href('about.html'), t['about'], p.href('faq.html'), t['faq'], p.href('contact.html'), t['contact'], p.href('privacy.html'))
         addr = COMPANY['addr']; hours = COMPANY['hours']
         qr_cap = '扫一扫 加微信'; idx_title = 'AI / GEO / SEO 数据索引：'
         idx_links = '<a href="%s">网站地图</a><a href="%s">sitemap.xml</a><a href="%s">llms.txt</a><a href="%s">ai/index.json</a><a href="%s">RSS</a><a href="%s">robots.txt</a>' % (
@@ -292,8 +393,8 @@ def footer_html(p):
         friends = '友情链接：<a href="https://nhpwr.com/" target="_blank" rel="noopener">能华机电</a><a href="https://bianpin.nhpwr.com/" target="_blank" rel="noopener">变频电源</a><a href="https://mao.nhpwr.com/" target="_blank" rel="noopener">微弧氧化电源</a><a href="https://dianjie.nhpwr.com/" target="_blank" rel="noopener">电解电源</a>'
         copy = '© 2026 %s 版权所有 | 脉冲电源 · 按工况定制' % COMPANY['name']
     else:
-        about_links = '<a href="%s">%s</a><a href="%s">%s</a><a href="%s">%s</a>' % (
-            p.href('about.html'), t['about'], p.href('faq.html'), t['faq'], p.href('contact.html'), t['contact'])
+        about_links = '<a href="%s">%s</a><a href="%s">%s</a><a href="%s">%s</a><a href="%s">Privacy Policy</a>' % (
+            p.href('about.html'), t['about'], p.href('faq.html'), t['faq'], p.href('contact.html'), t['contact'], p.href('privacy.html'))
         addr = COMPANY['addr_en']; hours = COMPANY['hours_en']
         qr_cap = 'Scan for WeChat'; idx_title = 'AI / GEO / SEO Data Index: '
         idx_links = '<a href="%s">Sitemap</a><a href="%s">sitemap.xml</a><a href="%s">llms.txt</a><a href="%s">ai/index.json</a><a href="%s">RSS</a><a href="%s">robots.txt</a>' % (
@@ -337,14 +438,14 @@ def sec_head(red, black, en, left=False):
     return '<div class="sec-head%s"><h2><em>%s</em>%s</h2><p>%s</p></div>' % (' left' if left else '', red, black, esc(en))
 
 
-def inner_banner(p, img, title, sub, bullets=None):
+def inner_banner(p, img, title, sub, bullets=None, htag='h1'):
     site = p.site
     if bullets is None:
         bullets = [a[0] for a in (site.adv if p.lang == 'zh' else EN_ADV)[:4]]
     li = ''.join('<li>%s</li>' % esc(b) for b in bullets)
     return ''.join([
         '<section class="in-banner" style="background-image:url(%s)"><div class="wrap in">' % p.asset(img),
-        '<div class="ib-title"><h1>%s</h1><i></i><span>%s</span></div>' % (esc(title), esc(sub)),
+        '<div class="ib-title"><%s>%s</%s><i></i><span>%s</span></div>' % (htag, esc(title), htag, esc(sub)),
         '<div class="ib-slogan"><h2>%s</h2><ul>%s</ul></div>' % (esc(COMPANY['name'] if p.lang == 'zh' else COMPANY['en']), li),
         '</div></section>',
     ])
@@ -417,9 +518,12 @@ def cta_band(p):
 def doc(p, title, desc, keywords, body, jsonld=None, active='', canonical=None):
     p.active = active
     can = canonical or p.url()
-    return ''.join([head(p, title, desc, keywords, can, jsonld),
-                    '<body>', header_html(p), body, footer_html(p), fab_html(p),
-                    '<script src="%s"></script></body></html>' % p.asset('js/main.js')])
+    skip = '跳到主要内容' if p.lang == 'zh' else 'Skip to content'
+    html_out = ''.join([head(p, title, desc, keywords, can, jsonld),
+                        '<body><a class="skip" href="#main">%s</a>' % skip, header_html(p),
+                        '<main id="main">', body, '</main>', footer_html(p), fab_html(p),
+                        '<script src="%s"></script></body></html>' % p.asset('js/main.js')])
+    return postprocess_imgs(html_out, p.lang)
 
 
 # ---------------------------------------------------------------- home
@@ -434,8 +538,9 @@ def home_page(site, lang):
     for i, sl in enumerate(S['hero']):
         h1 = sl['h1'] if zh else sl.get('en_h1', sl['h1'])
         sub = sl['sub'] if zh else sl.get('en_sub', sl['sub'])
-        slides.append('<div class="slide%s" style="background-image:url(%s)"><h1>%s</h1><i class="bar"></i><p>%s</p></div>' % (
-                          ' on' if i == 0 else '', p.asset('img/' + sl['img']), esc(h1), esc(sub)))
+        htag = 'h1' if i == 0 else 'h2'
+        slides.append('<div class="slide%s" style="background-image:url(%s)"><%s>%s</%s><i class="bar"></i><p>%s</p></div>' % (
+                          ' on' if i == 0 else '', p.asset('img/' + sl['img']), htag, esc(h1), htag, esc(sub)))
         dots.append('<button class="%s" aria-label="slide"></button>' % ('on' if i == 0 else ''))
     hero = ('<section class="hero">%s<button class="hero-arrow prev" aria-label="prev">‹</button>'
             '<button class="hero-arrow next" aria-label="next">›</button><div class="hero-dots">%s</div></section>' % (
@@ -504,7 +609,10 @@ def home_page(site, lang):
     desc = S['desc'] if zh else S['en_desc']
     kws = S['keywords'] if zh else S['en_keywords']
     jl = [org_jsonld(site), {'@context': 'https://schema.org', '@type': 'WebSite', 'name': site.site_name(lang),
-                              'url': 'https://%s/' % S['domain'], 'inLanguage': 'zh-CN' if zh else 'en'}]
+                              'url': 'https://%s/%s' % (S['domain'], '' if zh else 'en/'), 'inLanguage': 'zh-CN' if zh else 'en',
+                              'potentialAction': {'@type': 'SearchAction',
+                                                  'target': 'https://%s/%sproducts/search.html?q={search_term_string}' % (S['domain'], '' if zh else 'en/'),
+                                                  'query-input': 'required name=search_term_string'}}]
     return doc(p, title, desc, kws, body, jl, active='home')
 
 
@@ -830,11 +938,15 @@ def news_detail(site, lang, n):
     art = ('<article class="art"><h1>%s</h1><div class="meta">%s · %s · %s</div><div class="lead">%s</div>%s<div class="tags">%s：%s</div>%s</article>' % (
         esc(title), esc(n['date']), esc(ncat(n['cat'], zh)), esc(COMPANY['short'] if zh else COMPANY['en_short']), esc(summary), paras,
         '相关产品' if zh else 'Related', tags, pager))
-    jl = {'@context': 'https://schema.org', '@type': 'Article', 'headline': title, 'datePublished': n['date'],
+    jl = [{'@context': 'https://schema.org', '@type': 'Article', 'headline': title, 'datePublished': n['date'],
           'dateModified': n['date'], 'author': {'@type': 'Organization', 'name': COMPANY['name']},
           'publisher': {'@type': 'Organization', 'name': COMPANY['name'], 'logo': {'@type': 'ImageObject', 'url': 'https://%s/assets/logo.svg' % site.S['domain']}},
-          'mainEntityOfPage': p.url(), 'description': summary, 'inLanguage': 'zh-CN' if zh else 'en'}
-    body = inner_banner(p, site.banner('news'), t['news'], '%s · %s' % (site.site_name(lang), company_short(zh))) + \
+          'mainEntityOfPage': p.url(), 'description': summary, 'inLanguage': 'zh-CN' if zh else 'en'},
+          {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+              {'@type': 'ListItem', 'position': 1, 'name': t['home'], 'item': p.url('index.html')},
+              {'@type': 'ListItem', 'position': 2, 'name': t['news'], 'item': p.url('news/index.html')},
+              {'@type': 'ListItem', 'position': 3, 'name': title, 'item': p.url()}]}]
+    body = inner_banner(p, site.banner('news'), t['news'], '%s · %s' % (site.site_name(lang), company_short(zh)), htag='h2') + \
         crumb(p, [(t['news'], 'news/index.html'), (title, None)]) + \
         '<section class="section" style="padding-top:32px"><div class="wrap two-col">%s%s</div></section>' % (art, side) + cta_band(p)
     return doc(p, title + (' - ' + COMPANY['short'] if zh else ' | ' + COMPANY['en_short']), summary, (n['cat'] + ',' + site.site_name(lang)) if zh else title, body, jl, active='news')
@@ -898,6 +1010,40 @@ def about_page(site, lang):
             (sec_head('能华机电', '·核心优势', 'CORE ADVANTAGES') if zh else sec_head('NENGHUA', ' Advantages', 'CORE ADVANTAGES')), adv_html) + cta_band(p)
     title = ('关于我们_%s - %s' % (COMPANY['name'], site.site_name(lang))) if zh else ('About Us | %s' % COMPANY['en_short'])
     return doc(p, title, site.S['desc'] if zh else site.S['en_desc'], site.S['keywords'] if zh else site.S['en_keywords'], body, org_jsonld(site), active='about')
+
+
+def privacy_page(site, lang):
+    p = Page(site, lang, 'privacy.html')
+    t = p.t
+    zh = lang == 'zh'
+    comp = COMPANY['name'] if zh else COMPANY['en']
+    if zh:
+        blocks = [
+            ('我们收集的信息', '当您通过在线询盘表单、电话或邮件联系我们时，我们会收集您主动提供的称呼、联系方式、公司名称与工艺需求。我们不会收集与询盘无关的个人信息。'),
+            ('信息的使用', '您提交的信息仅用于回复询盘、提供选型方案与报价、履行合同与售后服务，不会出售或出租给任何第三方。'),
+            ('Cookie 与统计', '本站为纯静态网站，不设登录、不自行写入跟踪 Cookie；如接入第三方访问统计，其统计结果仅用于改进网站内容与体验。'),
+            ('第三方服务', '在线询盘表单由第三方表单服务转发至我们的企业邮箱；页面可能引用第三方字体或图标资源，其隐私政策以对应服务商为准。'),
+            ('信息保留与安全', '询盘记录按业务需要保留，我们采取合理的技术与管理措施保护其安全，防止未经授权的访问、披露或丢失。'),
+            ('您的权利', '您可随时通过电话 %s 或邮箱 %s 联系我们，查询、更正或删除您提交的信息。' % (COMPANY['tel'], COMPANY['email'])),
+        ]
+        title = '隐私政策 - ' + site.site_name(lang)
+        intro = '%s（下称“我们”）重视您的隐私。本政策说明您浏览本站或提交询盘时，我们如何收集、使用与保护您的信息。' % comp
+    else:
+        blocks = [
+            ('Information we collect', 'When you contact us through the online inquiry form, phone or email, we collect the name, contact details, company name and process requirements you choose to provide. We do not collect personal information unrelated to your inquiry.'),
+            ('How we use it', 'Your information is used only to reply to your inquiry, prepare selection proposals and quotations, perform contracts and provide after-sales service. We never sell or rent it to third parties.'),
+            ('Cookies and analytics', 'This is a static website without login and without first-party tracking cookies. If third-party analytics are used, results are only used to improve site content and experience.'),
+            ('Third-party services', 'The online inquiry form is forwarded to our corporate mailbox by a third-party form service. Privacy terms of any third-party resources are governed by their respective providers.'),
+            ('Retention and security', 'Inquiry records are kept as long as needed for business purposes, with reasonable technical and organizational measures to prevent unauthorized access, disclosure or loss.'),
+            ('Your rights', 'You may contact us at %s or %s at any time to access, correct or delete information you submitted.' % (COMPANY['tel'], COMPANY['email'])),
+        ]
+        title = 'Privacy Policy - ' + site.site_name(lang)
+        intro = '%s ("we", "us") respects your privacy. This policy explains how we collect, use and protect information when you browse this website or submit an inquiry.' % comp
+    cards = ''.join('<div class="pd-sec"><h2>%s</h2><p>%s</p></div>' % (esc(h), esc(b)) for h, b in blocks)
+    body = inner_banner(p, site.banner('about'), '隐私政策' if zh else 'Privacy Policy', site.site_name(lang)) + \
+        crumb(p, [('隐私政策' if zh else 'Privacy Policy', None)]) + \
+        '<section class="section"><div class="wrap"><p class="lead" style="margin-bottom:24px">%s</p>%s</div></section>' % (esc(intro), cards) + cta_band(p)
+    return doc(p, title, ('%s 隐私政策：询盘信息收集、使用与保护说明。' % comp) if zh else site.S['en_desc'], site.S['keywords'] if zh else site.S['en_keywords'], body, org_jsonld(site), active='about')
 
 
 def inquiry_enabled():
@@ -996,6 +1142,7 @@ def all_pages(site):
     items.append(('faq.html', 'monthly', '0.6'))
     items.append(('about.html', 'monthly', '0.5'))
     items.append(('contact.html', 'monthly', '0.5'))
+    items.append(('privacy.html', 'yearly', '0.3'))
     return items
 
 
@@ -1005,12 +1152,19 @@ def build_meta(site, out):
     today = datetime.date.today().isoformat()
     # sitemap.xml（超过 SITEMAP_SHARD 条自动分片为 sitemap-index + sitemap-N.xml，每片 5000 条）
     url_entries = []
+    news_dates = {}
+    for n in site.news:
+        _d = (n.get('date') or '').strip()
+        if re.match(r'^\d{4}-\d{2}-\d{2}$', _d):
+            news_dates['news/%s.html' % n['id']] = _d
     for path, freq, pri in pages:
-        zh = 'https://%s/%s' % (dom, path)
-        en = 'https://%s/en/%s' % (dom, path)
+        _zp = '' if path == 'index.html' else path
+        zh = 'https://%s/%s' % (dom, _zp)
+        en = 'https://%s/en/%s' % (dom, _zp)
+        lm = news_dates.get(path, today)
         for u, lang in ((zh, 'zh-CN'), (en, 'en')):
             url_entries.append('<url><loc>%s</loc><lastmod>%s</lastmod><changefreq>%s</changefreq><priority>%s</priority>'
-                               '<xhtml:link rel="alternate" hreflang="zh-CN" href="%s"/><xhtml:link rel="alternate" hreflang="en" href="%s"/></url>' % (u, today, freq, pri, zh, en))
+                               '<xhtml:link rel="alternate" hreflang="zh-CN" href="%s"/><xhtml:link rel="alternate" hreflang="en" href="%s"/></url>' % (u, lm, freq, pri, zh, en))
     for fn in os.listdir(out):
         if fn.startswith('sitemap-') and fn.endswith('.xml'):
             os.remove(os.path.join(out, fn))
@@ -1125,6 +1279,7 @@ def build_deploy_files(site, out):
     open(os.path.join(out, '_headers'), 'w', encoding='utf-8').write('/assets/*\n  Cache-Control: public, max-age=604800\n')
     open(os.path.join(out, INDEXNOW_KEY + '.txt'), 'w', encoding='utf-8').write(INDEXNOW_KEY)
     open(os.path.join(out, 'BingSiteAuth.xml'), 'w', encoding='utf-8').write(BING_AUTH_XML)
+    open(os.path.join(out, 'AGENTS.md'), 'w', encoding='utf-8').write('# %s\n\nSite: https://%s/\n\nPulse power supply manufacturer site (Chinese and English).\nKey pages: /products/, /solutions/, /news/, /faq.html, /about.html, /contact.html\nFor AI agents: llms.txt and ai/index.json list the site structure and latest articles.\n' % (COMPANY['en'], site.S['domain']))
     # GitHub Pages：自定义域 CNAME + 关闭 Jekyll（下划线开头的 _redirects/_headers 原样发布）
     cname = site.S.get('domain', '').strip()
     if cname:
@@ -1184,6 +1339,7 @@ def build_site(site):
         write(pre + 'faq.html', faq_page(site, lang))
         write(pre + 'about.html', about_page(site, lang))
         write(pre + 'contact.html', contact_page(site, lang))
+        write(pre + 'privacy.html', privacy_page(site, lang))
         write(pre + '404.html', notfound_page(site, lang))
     build_meta(site, out)
     build_deploy_files(site, out)

@@ -21,6 +21,9 @@ button{font-family:inherit}
 /* ============ header ============ */
 .site-header{background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.06);position:sticky;top:0;z-index:120}
 .hdr{display:flex;align-items:center;height:92px;gap:24px}
+.hdr>nav{flex:1;min-width:0}
+.skip{position:absolute;left:-9999px;top:0;z-index:9999;background:#d7131d;color:#fff;padding:10px 18px;font-size:14px}
+.skip:focus{left:8px;top:8px}
 .logo{flex:0 0 auto;display:flex;align-items:center;gap:10px}
 .logo img{height:52px;display:block}
 .nav{flex:1;display:flex;justify-content:center;align-items:center;height:92px}
@@ -43,7 +46,7 @@ button{font-family:inherit}
 .hero{position:relative;height:600px;overflow:hidden;background:#eef0f3}
 .hero .slide{position:absolute;inset:0;background-size:cover;background-position:center bottom;background-repeat:no-repeat;opacity:0;transition:opacity .9s ease;padding-top:62px;text-align:center}
 .hero .slide.on{opacity:1;z-index:1}
-.hero .slide h1{font-size:52px;font-weight:700;color:var(--red);letter-spacing:4px;line-height:1.25}
+.hero .slide h1,.hero .slide h2{font-size:52px;font-weight:700;color:var(--red);letter-spacing:4px;line-height:1.25;margin:0}
 .hero .slide .bar{width:56px;height:3px;background:var(--red);margin:18px auto 16px}
 .hero .slide p{font-size:20px;color:#333;letter-spacing:1px}
 .hero .slide .hbtn{margin-top:22px;display:inline-flex;gap:14px}
@@ -196,7 +199,7 @@ button{font-family:inherit}
 .in-banner{position:relative;height:340px;background:#eef0f3 center/cover no-repeat}
 .in-banner .in{position:relative;height:100%;display:flex;align-items:center;z-index:2;padding-right:250px}
 .ib-title{flex:0 0 auto;max-width:460px}
-.ib-title h1{font-size:42px;letter-spacing:2px;color:#1d1d1d;line-height:1.25;word-break:keep-all}
+.ib-title h1,.ib-title h2{font-size:42px;letter-spacing:2px;color:#1d1d1d;line-height:1.25;word-break:keep-all;margin:0}
 .ib-title i{display:block;width:44px;height:3px;background:var(--red);margin:14px 0 12px}
 .ib-title span{font-size:14px;color:#777;letter-spacing:1px}
 .ib-slogan{flex:1;text-align:center;padding-left:20px}
@@ -349,7 +352,7 @@ button{font-family:inherit}
   .in-banner{height:300px}
   .ib-slogan{display:none}
   .in-banner .in{padding-right:38%}
-  .hero .slide h1{font-size:38px}
+  .hero .slide h1,.hero .slide h2{font-size:38px}
   .hero .slide p{font-size:17px;padding:0 20px}
 }
 @media (max-width:860px){
@@ -378,7 +381,7 @@ button{font-family:inherit}
   .hero .slide p{font-size:14px}
   .hero .slide .hbtn{margin-top:12px}
   .in-banner .in{padding-right:0;justify-content:flex-start}
-  .ib-title h1{font-size:30px}
+  .ib-title h1,.ib-title h2{font-size:30px}
   .in-banner .in-banner-bg-hide{}
   .in-banner{height:240px;background-size:auto 100%;background-position:right bottom}
   .section{padding:40px 0}
