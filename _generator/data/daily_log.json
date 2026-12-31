@@ -118,5 +118,35 @@
    "https://maichongdianyuan.nhpwr.com/en/news/index.html"
   ],
   "run_at": "2026-12-30 11:28:34 +0800"
+ },
+ {
+  "date": "2026-12-31",
+  "site": "mc",
+  "count": 4,
+  "ids": [
+   "n27",
+   "n28",
+   "n29",
+   "n30"
+  ],
+  "titles": [
+   "磁控溅射镀膜项目验收可编程脉冲电源：空载、带载与连续运行清单",
+   "五金电镀自动化改造：大电流脉冲电源外部触发与联锁信号说明",
+   "激光泵浦电源升级为纳秒脉冲电源：电费、药剂与良率的综合账",
+   "脉冲充磁用什么可编程脉冲电源？占空比按这几步算"
+  ],
+  "urls": [
+   "https://maichongdianyuan.nhpwr.com/news/n27.html",
+   "https://maichongdianyuan.nhpwr.com/en/news/n27.html",
+   "https://maichongdianyuan.nhpwr.com/news/n28.html",
+   "https://maichongdianyuan.nhpwr.com/en/news/n28.html",
+   "https://maichongdianyuan.nhpwr.com/news/n29.html",
+   "https://maichongdianyuan.nhpwr.com/en/news/n29.html",
+   "https://maichongdianyuan.nhpwr.com/news/n30.html",
+   "https://maichongdianyuan.nhpwr.com/en/news/n30.html",
+   "https://maichongdianyuan.nhpwr.com/news/index.html",
+   "https://maichongdianyuan.nhpwr.com/en/news/index.html"
+  ],
+  "run_at": "2026-12-31 11:39:31 +0800"
  }
 ]

@@ -38,5 +38,15 @@
   },
   "bing": {},
   "time": "2026-12-30 11:28:34"
+ },
+ {
+  "host": "maichongdianyuan.nhpwr.com",
+  "urls": 10,
+  "indexnow": {
+   "status": 200,
+   "body": ""
+  },
+  "bing": {},
+  "time": "2026-12-31 11:39:32"
  }
 ]

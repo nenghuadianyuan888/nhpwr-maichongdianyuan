@@ -414,5 +414,109 @@
   "ck": "select|19|ns|1|1",
   "sid": "ns",
   "scene": "电化学加工"
+ },
+ {
+  "id": "n27",
+  "date": "2026-12-31",
+  "cat": "选型指南",
+  "img": "p15",
+  "title": "磁控溅射镀膜项目验收可编程脉冲电源：空载、带载与连续运行清单",
+  "summary": "签合同前把可编程脉冲电源的关键参数、接口和保护要求落到纸面上，是磁控溅射镀膜项目顺利交付的前提。",
+  "body": [
+   "签合同前把可编程脉冲电源的关键参数、接口和保护要求落到纸面上，是磁控溅射镀膜项目顺利交付的前提。",
+   "做好磁控溅射镀膜的关键，是围绕沉积速率与膜层附着力把电源参数与负载特性、冷却及外部条件放在一起考虑，否则靶面打火、沉积不均、膜基结合力差就会反复出现。",
+   "NH-PG系列的定位可以概括为：NH-PG 系列可编程脉冲电源支持多段波形与时序编辑、配方存储与通讯组网，输出电压、电流、频率、脉宽与占空比可数字设定，适用于电镀、硬质阳极氧化、电池化成、锂电池测试、静电纺丝与实验室研究等需要程序化脉冲波形的场景。选型时重点核对配方管理与数据记录，并对照「脉冲频率：1 Hz–100 kHz」「通讯接口：RS485/Modbus RTU，可选以太网」等指标。",
+   "以 5 kW 功率、500 V 工作电压为例：平均电流约 10 A；频率 50 kHz、占空比 70% 时脉宽约 14.0 μs，峰值电流约 14 A。等离子体负载属于动态阻抗，电源需要具备限流、打火检测与阻抗匹配能力。按上述核算，可在 NH-PG 系列中选择 5 kW 档位；考虑 20% 左右余量时，建议结合扩产计划确认是否再上调一档。",
+   "到厂验收可按三步做：① 空载通电，检查面板、保护与通讯；② 带假负载或实际负载，核对保护阈值与波形；③ 连续运行数小时，记录温升与稳定性。给溅射靶配置脉冲或双极性高压，按靶面积换算功率密度，验收记录由双方签字确认。",
+   "如果项目正在选型或改造阶段，建议先把沉积速率与膜层附着力相关的工况数据整理成表，再与厂家逐项确认。济南能华机电脉冲电源团队可按实际负载给出配置建议。"
+  ],
+  "en_title": "Specifying a Programmable Pulse Power Supply for Magnetron sputtering coating: contract and acceptance checklist",
+  "en_summary": "Magnetron sputtering coating is a typical application for the Programmable Pulse Power Supply. The main requirement is protection threshold, while common field issues include process drift and extra heat in the tank.",
+  "en_body": [
+   "Magnetron sputtering coating is a typical application for the Programmable Pulse Power Supply. The main requirement is protection threshold, while common field issues include process drift and extra heat in the tank.",
+   "The NH-PG programmable series supports multi-step waveform and sequence editing, recipe storage and networked communication. Digital setting of voltage, current, frequency, pulse width and duty for plating, anodizing, battery formation, lab research and more.",
+   "For 5 kW at 500 V the average current is about 10 A; at 50 kHz and 70% duty the pulse width is about 14.0 µs and the peak current about 14 A. Plasma loads are dynamic, so current limiting, arc detection and impedance matching are required. Practical tip: keep at least 20% margin on current or voltage. Jinan Nenghua Mechanical & Electrical (NH POWER) provides selection support and technical agreements based on actual load data."
+  ],
+  "ck": "spec|10|pg|2|0",
+  "sid": "pg",
+  "scene": "磁控溅射镀膜"
+ },
+ {
+  "id": "n28",
+  "date": "2026-12-31",
+  "cat": "技术文章",
+  "img": "p10",
+  "title": "五金电镀自动化改造：大电流脉冲电源外部触发与联锁信号说明",
+  "summary": "五金电镀产线要接入 PLC 或 MES 时，大电流脉冲电源的通讯接口和信号定义是集成能否顺利的关键。",
+  "body": [
+   "五金电镀产线要接入 PLC 或 MES 时，大电流脉冲电源的通讯接口和信号定义是集成能否顺利的关键。",
+   "五金电镀对电源的核心要求是镀层致密性与深孔覆盖，现场常见的问题是镀层发暗、深孔偏薄、槽液温升快。",
+   "NH-HC系列的定位可以概括为：NH-HC 系列大电流脉冲电源面向电镀、电解抛光、脉冲充磁、电磁成形与激光泵浦等低压大电流负载，输出电流 1 kA–10 kA，低回路阻抗设计，铜排或母排输出，可选水冷与强制风冷，支持多路并联与外部触发。选型时重点核对水冷 / 风冷与铜排 / 母排输出，并对照「脉冲宽度：100 μs–100 ms」「输出方式：铜排 / 母排 / 专用连接器」等指标。",
+   "按本工况核算：有效面积 480 dm²、电流密度 1.4 A/dm² 时，平均电流约 672 A；占空比 25% 对应的峰值电流约 2688 A，脉冲频率 1000 Hz 时脉宽约 250 μs（脉宽 = 占空比 ÷ 频率）。按槽压 12 V 估算平均功率约 8.1 kW；选型时用峰值电流校核输出能力、用平均电流核算发热与线缆，并预留 20% 左右余量。按上述核算，可在 NH-HC 系列中选择 3 kA 档位；考虑 20% 左右余量时，建议结合扩产计划确认是否再上调一档。",
+   "对接前需要确认：模拟量接口是 0–10 V 还是 4–20 mA；RS485 的波特率、站号和寄存器表；是否需要以太网；外部启动、停止、报警联锁分别接在哪些端子。先做霍尔槽试验定电流密度，再用小占空比起镀、分段提到目标值，并让电源与 PLC 双方交换点表。",
+   "文中给出的区间为工程经验参考，最终参数以双方确认的技术协议为准。需要进一步核算时，可提供工件面积、电压、电流与节拍等条件，由济南能华机电工程师协助确认。"
+  ],
+  "en_title": "RS485, Ethernet and trigger signals for a High Current Pulse Power Supply",
+  "en_summary": "Hardware electroplating is a typical application for the High Current Pulse Power Supply. The main requirement is protection threshold, while common field issues include process drift and extra heat in the tank.",
+  "en_body": [
+   "Hardware electroplating is a typical application for the High Current Pulse Power Supply. The main requirement is protection threshold, while common field issues include process drift and extra heat in the tank.",
+   "The NH-HC series delivers 1 kA to 10 kA at low voltage for plating, electropolishing, pulse magnetizing, electromagnetic forming and laser pumping. Low loop impedance, busbar output, water or forced-air cooling, multi-channel and external trigger options.",
+   "As a worked example, a 480 dm² load at 1.4 A/dm² draws about 672 A average; at 25% duty the peak current is about 2688 A at 1000 Hz (250 µs pulse width), roughly 8.1 kW average at 12 V. Practical tip: keep at least 20% margin on current or voltage. Jinan Nenghua Mechanical & Electrical (NH POWER) provides selection support and technical agreements based on actual load data."
+  ],
+  "ck": "comm|0|hc|3|2",
+  "sid": "hc",
+  "scene": "五金电镀"
+ },
+ {
+  "id": "n29",
+  "date": "2026-12-31",
+  "cat": "行业应用",
+  "img": "p12",
+  "title": "激光泵浦电源升级为纳秒脉冲电源：电费、药剂与良率的综合账",
+  "summary": "谈纳秒脉冲电源的节能效果，离不开激光泵浦的实际负载特性。下面从能耗构成说起。",
+  "body": [
+   "谈纳秒脉冲电源的节能效果，离不开激光泵浦的实际负载特性。下面从能耗构成说起。",
+   "在激光泵浦中，工艺人员最关心的指标是单脉冲能量与重复频率稳定度；一旦参数与负载不匹配，容易出现能量跌落、抖动偏大、灯管寿命短。",
+   "针对这类需求，可参考NH-NS系列：NH-NS 系列纳秒脉冲电源输出脉宽 10 ns–500 ns、上升沿小于 50 ns，采用固态 Marx 与同轴输出设计，适用于介质阻挡放电（DBD）等离子体、等离子刻蚀、电化学加工、电火花加工与加速器等对陡沿和短脉宽有要求的场合。该系列在结构上强调触发与同步与脉冲串模式，典型参数如「上升沿：< 50 ns（阻性负载，同轴输出）」「峰值功率：按机型，可至 MW 级」。",
+   "以输出 10 kV、重复频率 2000 Hz、脉宽 20 μs 为例：占空比约 4%，若峰值电流 5 A，则平均功率约 2.0 kW、单脉冲能量约 1.0 J。选型时额定电压留 10%–20% 绝缘余量，并确认打火保护的检测阈值、关断速度与自动重投间隔。按上述核算，可在 NH-NS 系列中选择 10 kV 档位；考虑 20% 左右余量时，建议结合扩产计划确认是否再上调一档。",
+   "能耗的大头往往在平均电流和槽压上，平均电流的合理设置能减少无效发热。把纳秒脉冲电源的平均功率、冷却电费与药剂消耗放在同一张表里比较，才能看出真实收益。",
+   "文中给出的区间为工程经验参考，最终参数以双方确认的技术协议为准。需要进一步核算时，可提供工件面积、电压、电流与节拍等条件，由济南能华机电工程师协助确认。"
+  ],
+  "en_title": "Energy saving with a Nanosecond Pulse Power Supply in Laser pumping",
+  "en_summary": "Laser pumping is a typical application for the Nanosecond Pulse Power Supply. The main requirement is average current, while common field issues include reproducibility problems when parameters are copied from another line.",
+  "en_body": [
+   "Laser pumping is a typical application for the Nanosecond Pulse Power Supply. The main requirement is average current, while common field issues include reproducibility problems when parameters are copied from another line.",
+   "The NH-NS nanosecond series delivers 10–500 ns pulses with rise time below 50 ns using solid-state Marx topology and coaxial output, for DBD plasma, plasma etching, ECM, EDM and accelerator applications.",
+   "With a 10 kV output at 2000 Hz and 20 µs pulses (4% duty), a 5 A peak gives about 2.0 kW average and 1.0 J per pulse. Keep 10–20% voltage insulation margin and define arc detection, shutdown speed and retry settings. Practical tip: run a coupon test before fixing the production recipe. Jinan Nenghua Mechanical & Electrical (NH POWER) provides selection support and technical agreements based on actual load data."
+  ],
+  "ck": "energy|12|ns|2|1",
+  "sid": "ns",
+  "scene": "激光泵浦"
+ },
+ {
+  "id": "n30",
+  "date": "2026-12-31",
+  "cat": "选型指南",
+  "img": "p11",
+  "title": "脉冲充磁用什么可编程脉冲电源？占空比按这几步算",
+  "summary": "不少用户给脉冲充磁配电源时先问价格，其实更应先确认充磁能量与充磁夹具匹配。本文以可编程脉冲电源为例，说明脉冲充磁的选型抓手。",
+  "body": [
+   "不少用户给脉冲充磁配电源时先问价格，其实更应先确认充磁能量与充磁夹具匹配。本文以可编程脉冲电源为例，说明脉冲充磁的选型抓手。",
+   "脉冲充磁的典型难点在于充磁能量与充磁夹具匹配。如果处理不好，通常会表现为充磁不饱和、线圈发热、放电不稳。",
+   "NH-PG系列的定位可以概括为：NH-PG 系列可编程脉冲电源支持多段波形与时序编辑、配方存储与通讯组网，输出电压、电流、频率、脉宽与占空比可数字设定，适用于电镀、硬质阳极氧化、电池化成、锂电池测试、静电纺丝与实验室研究等需要程序化脉冲波形的场景。选型时重点核对多段波形编辑与数据记录，并对照「脉冲宽度：1 μs–100 ms」「通讯接口：RS485/Modbus RTU，可选以太网」等指标。",
+   "按单次脉冲能量 E = ½·C·U² 核算：电容 1000 μF 充到 1500 V 时能量约 1.1 kJ；若每分钟放电 20 次，平均功率约 0.4 kW。峰值电流由回路阻抗与电压决定，母排、线缆与接触电阻都会直接影响波形与能量利用率。按上述核算，可在 NH-PG 系列中选择 5 kW 档位；考虑 20% 左右余量时，建议结合扩产计划确认是否再上调一档。",
+   "选型建议分四步走：① 列出工件面积、目标电流密度或目标功率，算出平均电流与峰值电流；② 按工艺确定占空比的大致范围；③ 核对电压、冷却方式和保护功能；④ 把「按磁体体积与所需磁动势估算能量，选足够余量的电容与母排」写进工艺方案再谈报价。",
+   "以上方法可按现场条件调整，具体参数以试片或试产结果为准。济南能华机电（NH POWER）可结合脉冲充磁工况提供选型核算与技术协议支持。"
+  ],
+  "en_title": "How to choose a Programmable Pulse Power Supply for Pulse magnetization: duty cycle explained",
+  "en_summary": "Pulse magnetization is a typical application for the Programmable Pulse Power Supply. The main requirement is duty cycle, while common field issues include reproducibility problems when parameters are copied from another line.",
+  "en_body": [
+   "Pulse magnetization is a typical application for the Programmable Pulse Power Supply. The main requirement is duty cycle, while common field issues include reproducibility problems when parameters are copied from another line.",
+   "The NH-PG programmable series supports multi-step waveform and sequence editing, recipe storage and networked communication. Digital setting of voltage, current, frequency, pulse width and duty for plating, anodizing, battery formation, lab research and more.",
+   "Using E = ½·C·U², a 1000 µF bank charged to 1500 V stores about 1.1 kJ; at 20 discharges per minute the average power is about 0.4 kW. Peak current depends on loop impedance, so busbars and contact resistance matter. Practical tip: keep at least 20% margin on current or voltage. Jinan Nenghua Mechanical & Electrical (NH POWER) provides selection support and technical agreements based on actual load data."
+  ],
+  "ck": "select|14|pg|0|1",
+  "sid": "pg",
+  "scene": "脉冲充磁"
  }
 ]
