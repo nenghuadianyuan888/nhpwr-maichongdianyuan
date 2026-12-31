@@ -457,8 +457,55 @@ def short_plain(text, n=160):
     return (text or '')[:n]
 
 
+VIE_DESC = {
+    'maichongdianyuan': DIR_RICH['maichongdianyuan']['desc'],
+    'gaoyamaichong': DIR_RICH['gaoyamaichong']['desc'].replace('nanosecond and solid-state Marx units', 'nanosecond and solid-state switching pulse units'),
+    'maichongdiandu': DIR_RICH['maichongdiandu']['desc'],
+}
+
+
+def dir_asr(site_key, site):
+    """Active Search Results：免登录表单提交，提交后由目录排期索引。"""
+    url = 'https://www.activesearchresults.com/addwebsite.php'
+    site_url = 'https://%s/' % site['domain']
+    s = requests.Session()
+    s.headers.update({**HEADERS, 'Referer': url})
+    r = s.post(url, data={'url': site_url, 'email': DIR_EMAIL, 'submiturl': 'Submit'}, timeout=45, allow_redirects=True)
+    text = _plain(r.text)
+    if 'urladdedconfirm' in r.url.lower() or 'thank you for adding' in text.lower():
+        return {'status': 'submitted_unverified', 'public_url': r.url, 'link_verified': False,
+                'http_status': r.status_code, 'error': 'submitted; scheduled for indexing by the directory'}
+    raise RuntimeError('activesearchresults unexpected response HTTP %s: %s' % (r.status_code, text[:160]))
+
+
+def dir_viesearch(site_key, site):
+    """Viesearch：POST /submit 取 token 后进入 plan 页；免费档需邮箱确认，因此标记 awaiting_email。"""
+    c = DIR_RICH[site_key]
+    site_url = 'https://%s/' % site['domain']
+    s = requests.Session()
+    s.headers.update({**HEADERS, 'Origin': 'https://viesearch.com', 'Referer': 'https://viesearch.com/submit'})
+    r = s.post('https://viesearch.com/submit', data={'url': site_url, 'title': c['title'], 'description': VIE_DESC[site_key],
+                                                      'category_slug': 'business', 'email': DIR_EMAIL}, timeout=45)
+    if r.status_code != 200:
+        raise RuntimeError('viesearch submit HTTP %s: %s' % (r.status_code, _plain(r.text)[:160]))
+    token = ''
+    try:
+        token = (r.json() or {}).get('token', '')
+    except Exception:
+        pass
+    if not token:
+        m = re.search(r'"token"\s*:\s*"([^"]+)"', r.text)
+        token = m.group(1) if m else ''
+    if not token:
+        raise RuntimeError('viesearch token not found: %s' % _plain(r.text)[:160])
+    plan_url = 'https://viesearch.com/%s/plan' % token
+    return {'status': 'awaiting_email', 'public_url': plan_url, 'link_verified': False, 'http_status': r.status_code,
+            'error': 'email confirmation pending: open confirm link sent to %s then choose the free plan at %s' % (DIR_EMAIL, plan_url)}
+
+
 DIRECTORIES = [('terralink', dir_terralink), ('meweblink', dir_meweblink), ('chipjourney', dir_chipjourney),
-               ('zearches', dir_zearches), ('develif', dir_develif)]
+               ('zearches', dir_zearches), ('develif', dir_develif),
+               ('viesearch', dir_viesearch), ('activesearchresults', dir_asr)]
 DIR_DONE = ('published', 'submitted_unverified', 'submitted', 'awaiting_email')
 DIR_NO_RETRY = ('develif',)  # 平台策略性拒绝（只收主域），失败后不自动重试
 

@@ -7,7 +7,7 @@
     "public_page_verification_required": true,
     "credential_policy": "no private tokens or cookies stored; public URLs only"
   },
-  "updated_at": "2026-12-31T16:34:40+08:00",
+  "updated_at": "2026-12-31T21:46:48+08:00",
   "entries": [
     {
       "date": "2026-12-27",
@@ -293,20 +293,52 @@
       "http_status": 200,
       "verified_at": "2026-12-31T16:34:40+08:00",
       "error": ""
+    },
+    {
+      "date": "2026-12-31",
+      "platform": "viesearch",
+      "topic_title": "NH POWER Pulse Power Supply",
+      "article_url": "https://maichongdianyuan.nhpwr.com/",
+      "target_url": "https://maichongdianyuan.nhpwr.com/",
+      "public_url": "https://viesearch.com/2d3ow/plan",
+      "status": "submitted_unverified",
+      "link_verified": false,
+      "rel": "",
+      "http_status": 200,
+      "verified_at": "2026-12-31T21:46:48+08:00",
+      "error": "email confirmed; submission is now in the review queue",
+      "kind": "directory_one_time"
+    },
+    {
+      "date": "2026-12-31",
+      "platform": "activesearchresults",
+      "topic_title": "NH POWER Pulse Power Supply",
+      "article_url": "https://maichongdianyuan.nhpwr.com/",
+      "target_url": "https://maichongdianyuan.nhpwr.com/",
+      "public_url": "https://www.activesearchresults.com/urladdedconfirm.php",
+      "status": "submitted_unverified",
+      "link_verified": false,
+      "rel": "",
+      "http_status": 200,
+      "verified_at": "2026-12-31T21:46:48+08:00",
+      "error": "submitted; scheduled for indexing by the directory",
+      "kind": "directory_one_time"
     }
   ],
   "summary": {
-    "total": 20,
+    "total": 22,
     "published": 15,
-    "submitted_unverified": 2,
+    "submitted_unverified": 4,
     "failed": 2,
     "platforms": [
+      "activesearchresults",
       "chipjourney",
       "develif",
       "markdown.page",
       "meweblink",
       "rentry.org",
       "terralink",
+      "viesearch",
       "yeet.md",
       "zearches"
     ]
