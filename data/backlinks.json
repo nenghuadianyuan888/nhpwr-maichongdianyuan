@@ -7,7 +7,7 @@
     "public_page_verification_required": true,
     "credential_policy": "no private tokens or cookies stored; public URLs only"
   },
-  "updated_at": "2026-12-30T16:37:06+08:00",
+  "updated_at": "2026-12-31T16:34:40+08:00",
   "entries": [
     {
       "date": "2026-12-27",
@@ -251,13 +251,55 @@
       "http_status": 200,
       "verified_at": "2026-12-30T16:37:06+08:00",
       "error": ""
+    },
+    {
+      "date": "2026-12-31",
+      "platform": "yeet.md",
+      "topic_title": "脉冲充磁用什么可编程脉冲电源？占空比按这几步算",
+      "article_url": "https://maichongdianyuan.nhpwr.com/news/n30.html",
+      "target_url": "https://maichongdianyuan.nhpwr.com/",
+      "public_url": "",
+      "status": "failed",
+      "link_verified": false,
+      "rel": "",
+      "http_status": null,
+      "verified_at": "",
+      "error": "RuntimeError: yeet.md HTTP 422: {\"error\":\"Too many recent snapshots link to nhpwr.com. Remove that link, or sign in with GitHub at yeet.md and publish from there.\",\"code\":\"repeated-site\",\"site"
+    },
+    {
+      "date": "2026-12-31",
+      "platform": "rentry.org",
+      "topic_title": "脉冲充磁用什么可编程脉冲电源？占空比按这几步算",
+      "article_url": "https://maichongdianyuan.nhpwr.com/news/n30.html",
+      "target_url": "https://maichongdianyuan.nhpwr.com/",
+      "public_url": "https://rentry.org/ofzy4d87",
+      "status": "published",
+      "link_verified": true,
+      "rel": "",
+      "http_status": 200,
+      "verified_at": "2026-12-31T16:34:37+08:00",
+      "error": ""
+    },
+    {
+      "date": "2026-12-31",
+      "platform": "markdown.page",
+      "topic_title": "脉冲充磁用什么可编程脉冲电源？占空比按这几步算",
+      "article_url": "https://maichongdianyuan.nhpwr.com/news/n30.html",
+      "target_url": "https://maichongdianyuan.nhpwr.com/",
+      "public_url": "https://markdown.page/r0ZXhF1L",
+      "status": "published",
+      "link_verified": true,
+      "rel": "nofollow noopener ugc",
+      "http_status": 200,
+      "verified_at": "2026-12-31T16:34:40+08:00",
+      "error": ""
     }
   ],
   "summary": {
-    "total": 17,
-    "published": 13,
+    "total": 20,
+    "published": 15,
     "submitted_unverified": 2,
-    "failed": 1,
+    "failed": 2,
     "platforms": [
       "chipjourney",
       "develif",
