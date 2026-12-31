@@ -7,7 +7,7 @@
     "public_page_verification_required": true,
     "credential_policy": "no private tokens or cookies stored; public URLs only"
   },
-  "updated_at": "2026-12-31T21:46:48+08:00",
+  "updated_at": "2026-12-31T21:47:09+08:00",
   "entries": [
     {
       "date": "2026-12-27",
@@ -254,20 +254,6 @@
     },
     {
       "date": "2026-12-31",
-      "platform": "yeet.md",
-      "topic_title": "脉冲充磁用什么可编程脉冲电源？占空比按这几步算",
-      "article_url": "https://maichongdianyuan.nhpwr.com/news/n30.html",
-      "target_url": "https://maichongdianyuan.nhpwr.com/",
-      "public_url": "",
-      "status": "failed",
-      "link_verified": false,
-      "rel": "",
-      "http_status": null,
-      "verified_at": "",
-      "error": "RuntimeError: yeet.md HTTP 422: {\"error\":\"Too many recent snapshots link to nhpwr.com. Remove that link, or sign in with GitHub at yeet.md and publish from there.\",\"code\":\"repeated-site\",\"site"
-    },
-    {
-      "date": "2026-12-31",
       "platform": "rentry.org",
       "topic_title": "脉冲充磁用什么可编程脉冲电源？占空比按这几步算",
       "article_url": "https://maichongdianyuan.nhpwr.com/news/n30.html",
@@ -323,6 +309,20 @@
       "verified_at": "2026-12-31T21:46:48+08:00",
       "error": "submitted; scheduled for indexing by the directory",
       "kind": "directory_one_time"
+    },
+    {
+      "date": "2026-12-31",
+      "platform": "yeet.md",
+      "topic_title": "脉冲充磁用什么可编程脉冲电源？占空比按这几步算",
+      "article_url": "https://maichongdianyuan.nhpwr.com/news/n30.html",
+      "target_url": "https://maichongdianyuan.nhpwr.com/",
+      "public_url": "",
+      "status": "failed",
+      "link_verified": false,
+      "rel": "",
+      "http_status": null,
+      "verified_at": "",
+      "error": "RuntimeError: yeet.md HTTP 422: {\"error\":\"Too many recent snapshots link to nhpwr.com. Remove that link, or sign in with GitHub at yeet.md and publish from there.\",\"code\":\"repeated-site\",\"site"
     }
   ],
   "summary": {
