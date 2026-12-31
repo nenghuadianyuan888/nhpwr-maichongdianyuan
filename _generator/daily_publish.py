@@ -14,6 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import daily_gen  # noqa: E402
+import keyword_expand  # noqa: E402
 
 SUBS = {
     'maichongdianyuan': ('mc', 'maichongdianyuan.nhpwr.com', 4),
@@ -71,14 +72,17 @@ def main():
     except Exception:
         log = []
     log = [x for x in log if not (x.get('date') == date_str and x.get('site') == key)]
+    kw_stats = keyword_expand.stats(key)
     log.append(dict(date=date_str, site=key, count=len(new_items), ids=[x['id'] for x in new_items],
-                    titles=[x['title'] for x in new_items], urls=urls,
+                    titles=[x['title'] for x in new_items],
+                    keywords=[x.get('kw', '') for x in new_items], urls=urls, kw=kw_stats,
                     run_at=datetime.datetime.now(BJ).strftime('%Y-%m-%d %H:%M:%S +0800')))
     log.sort(key=lambda x: (x.get('date', ''), x.get('site', '')))
     json.dump(log, open(log_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     # 供 Actions summary 使用的当日摘要
     json.dump(dict(site=key, date=date_str, added=len(new_items), ids=[x['id'] for x in new_items],
-                   titles=[x['title'] for x in new_items]),
+                   titles=[x['title'] for x in new_items], keywords=[x.get('kw', '') for x in new_items],
+                   kw=kw_stats),
               open(os.path.join(HERE, 'data', 'last_run_%s.json' % key), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 

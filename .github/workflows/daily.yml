@@ -13,6 +13,7 @@ on:
     paths:
       - ".github/workflows/daily.yml"
       - "_generator/daily.trigger"
+      - "_generator/keyword_expand.py"
 
 permissions:
   contents: write

@@ -403,3 +403,13 @@ button{font-family:inherit}
 html[lang="en"] .hero .slide h1{font-size:42px;letter-spacing:1px;padding:0 16px}
 html[lang="en"] .hero .slide p{font-size:18px}
 @media(max-width:860px){html[lang="en"] .hero .slide h1{font-size:24px}}
+
+/* ============ inquiry form ============ */
+.c-form .form-sub{font-size:13px;color:#777;margin:-6px 0 14px;line-height:1.7}
+.c-form .f-row{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.c-form .form-hp{position:absolute!important;left:-9999px!important;top:auto;width:1px!important;height:1px!important;opacity:0;pointer-events:none}
+.c-form .btn-red[disabled]{opacity:.65;cursor:not-allowed}
+.form-msg{display:none;font-size:13px;line-height:1.7;margin-top:10px;padding:10px 12px;border-radius:3px}
+.form-msg.ok{display:block;color:#1b6e2f;background:#eaf7ee;border:1px solid #bfe4c8}
+.form-msg.err{display:block;color:#b3261e;background:#fdecea;border:1px solid #f5c2bd}
+@media(max-width:640px){.c-form .f-row{grid-template-columns:1fr}}

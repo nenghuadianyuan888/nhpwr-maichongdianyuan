@@ -99,11 +99,61 @@
     top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
   }
 
-  // 留言表单（静态站：只做必填提示）
-  var form = document.querySelector('.c-form form');
-  if (form) form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var t = form.querySelector('.form-tip');
-    if (t) t.textContent = '已记录，请直接拨打 0531-68684888 或添加微信 18766446695 联系我们。';
-  });
+  // 在线询盘表单：AJAX 提交到 Web3Forms，成功后原地提示；失败给出电话/邮箱兜底
+  var iform = document.querySelector('.c-form form.inquiry-form');
+  if (iform) {
+    var pq = new URLSearchParams(location.search).get('product');
+    var pf = iform.querySelector('[name="product"]');
+    if (pq && pf && !pf.value) pf.value = pq.slice(0, 80);
+    var pageField = iform.querySelector('[name="page_url"]');
+    if (pageField) pageField.value = location.href;
+    var ibtn = iform.querySelector('button[type="submit"]');
+    var imsg = iform.querySelector('.form-msg');
+    var btnLabel = ibtn ? ibtn.textContent : '';
+    var msgReq = iform.getAttribute('data-msg-req') || '请填写必填项。';
+    var msgEmail = iform.getAttribute('data-msg-email') || '邮箱格式不正确。';
+    var msgOk = iform.getAttribute('data-msg-ok') || '提交成功！';
+    var msgErr = iform.getAttribute('data-msg-err') || '提交失败，请稍后重试。';
+    var msgSending = iform.getAttribute('data-msg-sending') || '提交中…';
+    var imsgShow = function (text, cls) {
+      if (!imsg) return;
+      imsg.textContent = text;
+      imsg.className = 'form-msg' + (cls ? ' ' + cls : '');
+    };
+    iform.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var fName = iform.querySelector('[name="name"]'), fContact = iform.querySelector('[name="contact"]'),
+          fMsg = iform.querySelector('[name="message"]'), fEmail = iform.querySelector('[name="email"]');
+      if (!fName.value.trim() || !fContact.value.trim() || !fMsg.value.trim()) {
+        imsgShow(msgReq, 'err');
+        (!fName.value.trim() ? fName : (!fContact.value.trim() ? fContact : fMsg)).focus();
+        return;
+      }
+      if (fEmail && fEmail.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fEmail.value.trim())) {
+        imsgShow(msgEmail, 'err'); fEmail.focus(); return;
+      }
+      if (ibtn && ibtn.disabled) return;
+      if (ibtn) { ibtn.disabled = true; ibtn.textContent = msgSending; }
+      imsgShow('', '');
+      fetch(iform.getAttribute('action') || 'https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(iform)
+      }).then(function (r) {
+        return r.json().catch(function () { return { success: false }; });
+      }).then(function (j) {
+        if (j && (j.success === true || j.success === 'true')) {
+          imsgShow(msgOk, 'ok');
+          iform.reset();
+          if (pageField) pageField.value = location.href;
+        } else {
+          imsgShow(msgErr, 'err');
+        }
+      }).catch(function () {
+        imsgShow(msgErr, 'err');
+      }).then(function () {
+        if (ibtn) { ibtn.disabled = false; ibtn.textContent = btnLabel; }
+      });
+    });
+  }
 })();

@@ -24,6 +24,7 @@ sys.path.insert(0, HERE)
 from data import main as MC, gaoya as GY, diandu as DD  # noqa: E402
 from data.series_lib import SERIES_LIB  # noqa: E402
 from daily_content import MC_SCENARIOS, GY_SCENARIOS, DD_SCENARIOS  # noqa: E402
+import keyword_expand  # noqa: E402
 
 MODS = {'mc': MC, 'gy': GY, 'dd': DD}
 SCENARIOS = {'mc': MC_SCENARIOS, 'gy': GY_SCENARIOS, 'dd': DD_SCENARIOS}
@@ -117,6 +118,7 @@ ANGLES = [
 ]
 ANGLES = [dict(id=a, cat=c, titles=t, focuses=f) for a, c, t, f in ANGLES]
 ANGLE_BY_ID = {a['id']: a for a in ANGLES}
+ANGLE_IDX = {a['id']: i for i, a in enumerate(ANGLES)}
 
 
 def norm_title(t):
@@ -633,7 +635,13 @@ def save_extras(key, data):
 
 
 def generate(key, date_str, count, persist=True, verbose=True):
-    """生成 count 篇 date_str 当天的文章，返回新增列表。幂等：同一天已有则跳过。"""
+    """生成 count 篇 date_str 当天的文章，返回新增列表。幂等：同一天已有则跳过。
+
+    流程（自动扩词→出稿→标记词库已用）：
+      1) keyword_expand.expand：pending 关键词不足时自动补词（核心词×需求意图×场景组合）；
+      2) 从 pending 关键词池按分类轮转取词，用关键词生成标题（去重后）并套用 make_article 成稿；
+      3) persist 时把用掉的词标记 used、跳过重词的标记 skipped，并回写 keywords_<key>.json。
+    """
     mod = MODS[key]
     extras = load_extras(key) if persist else []
     base_count = len(mod.NEWS)
@@ -645,17 +653,26 @@ def generate(key, date_str, count, persist=True, verbose=True):
     used_titles = {norm_title(x['title']) for x in extras}
     used_titles |= {norm_title(n['title']) for n in mod.NEWS}
     used_grams = [grams(x['title']) for x in extras[-120:]]
-    pool = build_candidates(key)
+    # 1) 自动扩词
+    kw_store = keyword_expand.load_store(key)
+    kw_added = keyword_expand.expand(key, date_str, save=persist, store=kw_store)
+    # 2) 用关键词池组候选（pending 词）
+    pool = []
+    for it in kw_store.get('items', []):
+        if it.get('status') != 'pending':
+            continue
+        pool.append(dict(ck='kw|' + it['kw'], ai=ANGLE_IDX.get(it.get('angle'), 0), si=it['si'], sid=it['sid'],
+                         ti=0, fi=it['fi'], cat=it.get('cat', '技术文章'), kw=it['kw'], _item=it))
     rng_seed = hkey(key, date_str, 'pool')
     pool.sort(key=lambda c: hkey(rng_seed, c['ck']))
-    # 按分类轮转，保证每日三类都有
     cats = ['选型指南', '技术文章', '行业应用']
     by_cat = {c: [x for x in pool if x['cat'] == c] for c in cats}
     start = hkey(key, date_str, 'cat') % 3
     order = cats[start:] + cats[:start]
     picked, idx = [], {c: 0 for c in cats}
+    skipped = []
     guard = 0
-    while len(picked) < count and guard < 100000:
+    while len(picked) < count and guard < 200000:
         guard += 1
         progressed = False
         for c in order:
@@ -666,16 +683,17 @@ def generate(key, date_str, count, persist=True, verbose=True):
                 cand = lst[idx[c]]
                 idx[c] += 1
                 if cand['ck'] in used_ck:
+                    skipped.append(cand)
                     continue
-                # 预生成标题做去重
-                a = ANGLES[cand['ai']]; sc = SCENARIOS[key][cand['si']]; s = SERIES_LIB[cand['sid']]
-                p = a['focuses'][cand['fi']]; p2 = a['focuses'][(cand['fi'] + 1) % len(a['focuses'])]
-                t = re.sub(r'\s+', ' ', a['titles'][cand['ti']].format(sc=sc['zh'], pn=s['name'], code=s['code'], p=p, p2=p2, st=SITE_LABEL[key], pain=sc['pain'])).strip()
+                # 预生成标题做去重（关键词标题模板）
+                t = keyword_expand.article_title(key, cand['_item'])
                 nt = norm_title(t)
                 if nt in used_titles:
+                    skipped.append(cand)
                     continue
                 g = grams(t)
                 if any(jaccard(g, ug) > 0.6 for ug in used_grams):
+                    skipped.append(cand)
                     continue
                 used_titles.add(nt); used_ck.add(cand['ck']); used_grams.append(g)
                 picked.append(cand); progressed = True
@@ -685,17 +703,39 @@ def generate(key, date_str, count, persist=True, verbose=True):
     if len(picked) < count:
         raise SystemExit('DAILY_GEN insufficient candidates: wanted %d got %d' % (count, len(picked)))
     new_items = []
+    used_marks = []
     for i, cand in enumerate(picked):
         new_id = 'n%02d' % (base_count + len(extras) + i + 1)
         rng = random.Random(hkey(key, date_str, i, cand['ck']))
-        new_items.append(make_article(key, cand, date_str, new_id, rng))
+        art = make_article(key, cand, date_str, new_id, rng)
+        # 关键词落位：标题用关键词模板，首段开头带出关键词（搜索摘要可见），摘要随之更新
+        kw = cand['kw']
+        title = keyword_expand.article_title(key, cand['_item'])
+        art['title'] = title
+        b0 = art['body'][0]
+        if kw not in b0:
+            art['body'][0] = '%s：%s' % (kw, b0)
+        sm = art['body'][0]
+        if len(sm) > 118:
+            sm = sm[:sm.rfind('。', 0, 118) + 1] or sm[:116] + '…'
+        art['summary'] = sm
+        art['kw'] = kw
+        if art['en_title'] and kw not in art['en_summary']:
+            pass
+        new_items.append(art)
+        it = cand['_item']
+        it['used_date'] = date_str
+        used_marks.append((it, new_id))
     if persist:
         extras = extras + new_items
         save_extras(key, extras)
+        keyword_expand.mark(key, used_marks, [c['_item'] for c in skipped])
     if verbose:
-        print('DAILY_GEN site=%s date=%s added=%d ids=%s total_extra=%d' % (key, date_str, len(new_items), ','.join(x['id'] for x in new_items), len(extras) + len(new_items)))
+        print('DAILY_GEN site=%s date=%s kw_added=%d kw_used=%d kw_skipped=%d added=%d ids=%s total_extra=%d' % (
+            key, date_str, kw_added, len(used_marks), len(skipped), len(new_items),
+            ','.join(x['id'] for x in new_items), len(extras) + len(new_items)))
         for x in new_items:
-            print('  + %s [%s] %s' % (x['id'], x['cat'], x['title']))
+            print('  + %s [%s] kw=%s | %s' % (x['id'], x['cat'], x.get('kw', ''), x['title']))
     return new_items
 
 

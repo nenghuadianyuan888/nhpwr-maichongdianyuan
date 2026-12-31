@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """施乐德模板 · 脉冲电源三站生成器（zh + en 双语，纯静态）。"""
-import os, sys, json, html, shutil, posixpath, datetime, re
+import os, sys, json, html, shutil, posixpath, datetime, re, urllib.parse
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BASE)
@@ -15,6 +15,11 @@ STATIC = os.path.join(BASE, 'static')
 
 COMPANY = common.COMPANY
 NOW = datetime.date.today().isoformat()
+
+# ---------------------------------------------------------------- 在线询盘（Web3Forms）
+# access_key 不是机密：它是收件邮箱的公开别名，用于把访客提交转发到 18766446695@163.com
+INQUIRY_ACCESS_KEY = 'YOUR_WEB3FORMS_ACCESS_KEY'
+INQUIRY_ENDPOINT = 'https://api.web3forms.com/submit'
 
 # ---------------------------------------------------------------- helpers
 def esc(s):
@@ -38,8 +43,14 @@ T = {
    intro='产品介绍', specs='产品参数', rel='相关产品', faqtab='常见问题', models='型号与规格',
    model='型号', spec='规格', note=common.NOTE, related='相关产品', prev='上一个', next='下一个',
    sol_rec='推荐系列', art_rec='相关文章', contact_box='联系我们',
-   form_title='在线留言', form_name='您的称呼', form_contact='手机 / 微信', form_msg='工艺需求（电压、电流、频率等）',
-   form_btn='提交留言', form_tip='提交后请留意来电；也可直接致电 0531-68684888。',
+   form_title='在线询盘', form_sub='留下需求，1 个工作日内回复选型建议与报价。',
+   form_name='您的称呼 *', form_contact='手机 / 微信 *', form_company='公司名称（选填）', form_email='邮箱（选填）',
+   form_product='意向产品 / 型号（选填）', form_msg='工艺需求（电压、电流、频率、脉宽等）*',
+   form_btn='提交询盘', form_tip='提交后直接发送至我们的邮箱，1 个工作日内回复；急单请直接致电 0531-68684888。',
+   form_ok='提交成功！我们已收到您的询盘，将在 1 个工作日内回复。如需加急请致电 0531-68684888。',
+   form_err='提交失败，请稍后重试；也可直接致电 0531-68684888 或发邮件至 18766446695@163.com。',
+   form_req='请填写称呼、手机 / 微信和工艺需求，方便我们回复您。',
+   form_bad_email='邮箱格式不正确，请检查（也可留空）。', form_sending='提交中…', form_subject='【官网询盘】',
    addr='地址', tel_label='电话', mobile_label='手机 / 微信', email_label='邮箱', whatsapp='WhatsApp', hours='工作时间',
    about_kicker='关于我们', about_ghost='ABOUT US', morebtn='更多',
    news_empty='暂无文章', products_n='个产品系列', results='条结果',
@@ -58,8 +69,14 @@ T = {
    model='Model', spec='Specification', note='Note: parameters are series typical values; final values follow the contract technical agreement.',
    related='Related Products', prev='Previous', next='Next',
    sol_rec='Recommended Series', art_rec='Related Articles', contact_box='Contact Us',
-   form_title='Send an Inquiry', form_name='Your Name', form_contact='Phone / WeChat / Email', form_msg='Your process requirements',
-   form_btn='Submit', form_tip='Or call +86 531 6868 4888 directly.',
+   form_title='Send an Inquiry', form_sub='Tell us your requirements — we reply with a selection proposal within one working day.',
+   form_name='Your Name *', form_contact='Phone / WeChat *', form_company='Company (optional)', form_email='Email (optional)',
+   form_product='Product / Model of interest (optional)', form_msg='Process requirements (voltage, current, frequency, pulse width…) *',
+   form_btn='Submit Inquiry', form_tip='Sent straight to our sales mailbox; we reply within one working day. Or call +86 531 6868 4888.',
+   form_ok='Thank you! Your inquiry has been sent. We will reply within one working day. For urgent needs call +86 531 6868 4888.',
+   form_err='Submission failed, please try again later, or call +86 531 6868 4888 / email 18766446695@163.com.',
+   form_req='Please fill in your name, phone/WeChat and requirements so we can reply.',
+   form_bad_email='Please check the email address (or leave it blank).', form_sending='Sending…', form_subject='[Website Inquiry] ',
    addr='Address', tel_label='Tel', mobile_label='Mobile / WeChat', email_label='Email', whatsapp='WhatsApp', hours='Hours',
    about_kicker='About Us', about_ghost='ABOUT US', morebtn='More',
    news_empty='No articles', products_n=' product series', results=' results',
@@ -94,7 +111,8 @@ class Site:
             s['cat'] = next((c['id'] for c in self.cats if sid in c['series']), self.cats[0]['id'])
             s['order'] = i + 1
             bn = '%s-%s' % (self.key, sid)
-            s['banner'] = bn if os.path.exists(os.path.join(ASSETS, 'img', 'b', bn + '.jpg')) else '%s-products' % self.key
+            s['banner'] = bn if (os.path.exists(os.path.join(ASSETS, 'img', 'b', bn + '.jpg')) or
+                                 os.path.exists(os.path.join(ASSETS, 'img', 'b', bn + '.webp'))) else '%s-products' % self.key
             s['cat_name'] = next((c['name'] for c in self.cats if sid in c['series']), '')
             s['models_full'] = []
             for m in s['models']:
@@ -129,8 +147,8 @@ class Site:
         self.solmap = {x['id']: x for x in self.solutions}
 
     def banner(self, name):
-        path = os.path.join(ASSETS, 'img', 'b', '%s-%s.jpg' % (self.key, name))
-        if os.path.exists(path):
+        base = os.path.join(ASSETS, 'img', 'b', '%s-%s' % (self.key, name))
+        if os.path.exists(base + '.jpg') or os.path.exists(base + '.webp'):
             return 'img/b/%s-%s.jpg' % (self.key, name)
         return 'img/b/%s-products.jpg' % self.key
 
@@ -159,6 +177,11 @@ class Page:
         return posixpath.relpath(t, self.dir)
 
     def asset(self, p):
+        # 图片瘦身：同名 .webp 存在时优先引用（banner/hero 原 jpg 可保留作源图）
+        if p.lower().endswith(('.jpg', '.jpeg', '.png')):
+            alt = os.path.splitext(p)[0] + '.webp'
+            if os.path.exists(os.path.join(ASSETS, alt)):
+                p = alt
         return posixpath.relpath('assets/' + p, self.dir)
 
     def root(self, rel):
@@ -303,7 +326,7 @@ def fab_html(p):
         '<button class="fbtn" data-pop="pop-tel" aria-label="phone">%s<span>%s</span></button>' % (PHONE_SVG, '电话' if zh else 'Phone'),
         '<div class="fab-pop" id="pop-tel"><h4>%s</h4><p>%s<br><b>%s</b></p><p>%s<br><b>%s</b></p></div>' % (
             '电话咨询' if zh else 'Call Us', '固定电话' if zh else 'Tel', COMPANY['tel'], '手机 / 微信' if zh else 'Mobile / WeChat', COMPANY['mobile']),
-        '<a class="fbtn" href="%s">%s<span>%s</span></a>' % (p.href('contact.html'), MAIL_SVG, '留言' if zh else 'Inquiry'),
+        '<a class="fbtn" href="%s">%s<span>%s</span></a>' % (p.href('contact.html') + '#inquiry', MAIL_SVG, '询盘' if zh else 'Inquiry'),
         '</div>',
         '<button class="to-top" aria-label="top">↑</button>',
     ])
@@ -571,7 +594,7 @@ def series_page(site, lang, s):
     info = ('<div class="pd-info"><div class="pd-cat">%s · %s</div><h1>%s</h1><div class="sub">%s</div>'
             '<ul class="pd-trust">%s</ul><div class="pd-cta"><a class="btn-red" href="%s">%s</a><a class="btn-line" href="tel:%s">%s %s</a></div></div>' % (
         esc(t['products']), esc(s['code']), esc(name), esc(sub if zh else s['en_name'] + ' · ' + s['en_short']), trust,
-        p.href('contact.html'), t['ask'], COMPANY['tel'], t['tel'], COMPANY['tel']))
+        p.href('contact.html') + '?product=' + urllib.parse.quote(name), t['ask'], COMPANY['tel'], t['tel'], COMPANY['tel']))
     tabs = ('<div class="pd-tabs"><a class="on" href="#intro">%s</a><a href="#specs">%s</a><a href="#rel">%s</a><a href="#faq">%s</a></div>' % (
         t['intro'], t['specs'], t['rel'], t['faqtab']))
     # intro
@@ -638,7 +661,7 @@ def model_page(site, lang, s, m):
             '<div class="sub">%s</div><ul class="pd-trust">%s</ul>'
             '<div class="pd-cta"><a class="btn-red" href="%s">%s</a><a class="btn-line" href="tel:%s">%s %s</a></div></div>' % (
         esc(t['products']), p.href('products/%s.html' % s['id']), esc(sname), esc(h1), esc(s['short'] if zh else s['en_short'] + ' · ' + m['label'] + ' class'),
-        trust, p.href('contact.html'), t['ask'], COMPANY['tel'], t['tel'], COMPANY['tel']))
+        trust, p.href('contact.html') + '?product=' + urllib.parse.quote(h1), t['ask'], COMPANY['tel'], t['tel'], COMPANY['tel']))
     tabs = ('<div class="pd-tabs"><a class="on" href="#intro">%s</a><a href="#specs">%s</a><a href="#rel">%s</a><a href="#faq">%s</a></div>' % (
         t['intro'], t['specs'], t['rel'], t['faqtab']))
     if zh:
@@ -845,6 +868,47 @@ def about_page(site, lang):
     return doc(p, title, site.S['desc'] if zh else site.S['en_desc'], site.S['keywords'] if zh else site.S['en_keywords'], body, org_jsonld(site), active='about')
 
 
+def inquiry_enabled():
+    k = (INQUIRY_ACCESS_KEY or '').strip()
+    return bool(k) and 'YOUR_WEB3FORMS' not in k
+
+
+def inquiry_form(site, lang):
+    """在线询盘表单：Web3Forms AJAX 提交 → 邮件直达 sales mailbox；含蜜罐反垃圾。
+    未配置有效 access key 时降级为静态联系方式卡片，不渲染会提交失败的坏表单。"""
+    zh = lang == 'zh'
+    t = T[lang]
+    if not inquiry_enabled():
+        return ('<div class="c-form"><h3>%s</h3><p class="form-sub">%s</p>'
+                '<div class="form-tip">%s <a href="tel:%s">%s</a> · <a href="mailto:%s">%s</a></div></div>') % (
+            esc(t['form_title']), esc(t['form_sub']), esc(t['form_tip']), esc(COMPANY['tel']), esc(COMPANY['tel']),
+            esc(COMPANY['email']), esc(COMPANY['email']))
+    dom = site.S['domain']
+    subject = (t['form_subject'] + site.site_name('zh')) if zh else (t['form_subject'] + site.site_name('en') + ' - ' + dom)
+    from_name = ('官网在线询盘 · ' + dom) if zh else ('Website Inquiry · ' + dom)
+    return ''.join([
+        '<div class="c-form" id="inquiry"><h3>%s</h3><p class="form-sub">%s</p>' % (esc(t['form_title']), esc(t['form_sub'])),
+        '<form class="inquiry-form" action="%s" method="POST" data-lang="%s" data-msg-req="%s" data-msg-email="%s" data-msg-ok="%s" data-msg-err="%s" data-msg-sending="%s" novalidate>' % (
+            INQUIRY_ENDPOINT, 'en' if not zh else 'zh', esc(t['form_req']), esc(t['form_bad_email']), esc(t['form_ok']), esc(t['form_err']), esc(t['form_sending'])),
+        '<input type="hidden" name="access_key" value="%s">' % esc(INQUIRY_ACCESS_KEY),
+        '<input type="hidden" name="subject" value="%s">' % esc(subject),
+        '<input type="hidden" name="from_name" value="%s">' % esc(from_name),
+        '<input type="hidden" name="site" value="%s">' % esc(dom),
+        '<input type="hidden" name="page_url" value="">',
+        '<input type="checkbox" name="botcheck" class="form-hp" tabindex="-1" autocomplete="off" aria-hidden="true">',
+        '<div class="f-row"><input name="name" placeholder="%s" maxlength="40" required autocomplete="name"><input name="contact" placeholder="%s" maxlength="60" required autocomplete="tel"></div>' % (
+            esc(t['form_name']), esc(t['form_contact'])),
+        '<div class="f-row"><input name="company" placeholder="%s" maxlength="80" autocomplete="organization"><input name="email" type="email" placeholder="%s" maxlength="80" autocomplete="email"></div>' % (
+            esc(t['form_company']), esc(t['form_email'])),
+        '<input name="product" placeholder="%s" maxlength="80">' % esc(t['form_product']),
+        '<textarea name="message" placeholder="%s" maxlength="1500" required rows="4"></textarea>' % esc(t['form_msg']),
+        '<button class="btn-red" type="submit">%s</button>' % esc(t['form_btn']),
+        '<div class="form-msg" role="status" aria-live="polite"></div>',
+        '<div class="form-tip">%s</div>' % esc(t['form_tip']),
+        '</form></div>',
+    ])
+
+
 def contact_page(site, lang):
     p = Page(site, lang, 'contact.html')
     t = p.t
@@ -859,11 +923,7 @@ def contact_page(site, lang):
     ]
     citems = ''.join('<div class="c-item"><div class="ico">%s</div><div><b>%s</b>%s</div></div>' % (
         a, esc(b), ('<a href="%s">%s</a>' % (d, esc(c)) if d else '<span>%s</span>' % esc(c))) for a, b, c, d in items)
-    form = ('<div class="c-form"><h3>%s</h3><form>'
-            '<input name="name" placeholder="%s" required><input name="contact" placeholder="%s" required>'
-            '<textarea name="msg" placeholder="%s"></textarea><button class="btn-red" type="submit">%s</button>'
-            '<div class="form-tip">%s</div></form></div>' % (
-                t['form_title'], t['form_name'], t['form_contact'], t['form_msg'], t['form_btn'], t['form_tip']))
+    form = inquiry_form(site, lang)
     body = inner_banner(p, site.banner('contact'), t['contact'], '%s · %s' % (site.site_name(lang), company_short(zh))) + \
         crumb(p, [(t['contact'], None)]) + \
         ('<section class="section"><div class="wrap contact-grid"><div>%s<div class="qr-big" style="margin-top:24px"><img src="%s" alt="WeChat QR"><p>%s：%s</p></div></div><div>%s</div></div></section>' % (
@@ -1057,7 +1117,40 @@ def build_site(site):
         write(pre + '404.html', notfound_page(site, lang))
     build_meta(site, out)
     build_deploy_files(site, out)
+    removed = prune_assets(out)
     return count
+
+
+def prune_assets(out):
+    """压缩网站空间：删除构建产物里未被任何 HTML/CSS 引用的图片（如未使用的 cut/、他站图片、未用到的产品图）。"""
+    img_root = os.path.join(out, 'assets', 'img')
+    if not os.path.isdir(img_root):
+        return 0
+    refs = set()
+    rx = re.compile(r'assets/img/([A-Za-z0-9_\-./]+\.(?:webp|jpg|jpeg|png|svg|gif))')
+    for dp, _, fs in os.walk(out):
+        for f in fs:
+            if f.lower().endswith(('.html', '.css', '.js', '.xml', '.txt', '.json')):
+                try:
+                    txt = open(os.path.join(dp, f), encoding='utf-8', errors='ignore').read()
+                except Exception:
+                    continue
+                refs.update(rx.findall(txt))
+    removed = 0
+    for dp, _, fs in os.walk(img_root):
+        for f in fs:
+            full = os.path.join(dp, f)
+            rel = os.path.relpath(full, img_root).replace(os.sep, '/')
+            if rel not in refs:
+                os.remove(full)
+                removed += 1
+    for dp, dirs, fs in os.walk(img_root, topdown=False):
+        if not dirs and not fs and dp != img_root:
+            try:
+                os.rmdir(dp)
+            except OSError:
+                pass
+    return removed
 
 
 def main():
