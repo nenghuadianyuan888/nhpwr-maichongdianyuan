@@ -1047,7 +1047,16 @@ def build_meta(site, out):
                     '<ul style="columns:3;font-size:14px;line-height:2.2">%s</ul></div></section>' % links)
             open(os.path.join(out, 'en', 'sitemap.html'), 'w', encoding='utf-8').write(doc(p, 'Sitemap - ' + site.site_name('en'), site.S['en_desc'], site.S['en_keywords'], body))
     # robots.txt
-    robots = ('User-agent: *\nAllow: /\n\nSitemap: https://%s/sitemap.xml\n' % dom)
+    # AI 搜索/助手爬虫显式放行（GPTBot / OAI-SearchBot / ClaudeBot / PerplexityBot / Bytespider / Baiduspider 等）
+    ai_agents = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-Web', 'anthropic-ai',
+                 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Amazonbot',
+                 'meta-externalagent', 'CCBot', 'Bytespider', 'Baiduspider', 'YisouSpider', '360Spider',
+                 'Sogou web spider', 'ShenmaBot', 'ToutiaoSpider', 'DeepSeekBot']
+    robots = ['# AI search & assistant crawlers are explicitly welcome on this site.',
+              '# Structured index for AI systems: https://%s/ai/index.json ; llms.txt: https://%s/llms.txt' % (dom, dom)]
+    robots += ['User-agent: %s' % ua for ua in ai_agents]
+    robots += ['Allow: /', '', 'User-agent: *', 'Allow: /', '', 'Sitemap: https://%s/sitemap.xml' % dom, '']
+    robots = '\n'.join(robots)
     open(os.path.join(out, 'robots.txt'), 'w', encoding='utf-8').write(robots)
     # llms.txt
     lines = ['# %s' % COMPANY['name'], '',
