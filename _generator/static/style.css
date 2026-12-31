@@ -413,3 +413,9 @@ html[lang="en"] .hero .slide p{font-size:18px}
 .form-msg.ok{display:block;color:#1b6e2f;background:#eaf7ee;border:1px solid #bfe4c8}
 .form-msg.err{display:block;color:#b3261e;background:#fdecea;border:1px solid #f5c2bd}
 @media(max-width:640px){.c-form .f-row{grid-template-columns:1fr}}
+
+/* news pagination */
+.news-pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:26px}
+.news-pager a,.news-pager .cur{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:36px;padding:0 10px;border:1px solid #e3e3e3;border-radius:4px;font-size:14px;color:#333;background:#fff}
+.news-pager a:hover{border-color:#d7131d;color:#d7131d}
+.news-pager .cur{background:#d7131d;border-color:#d7131d;color:#fff}

@@ -142,10 +142,128 @@ def _assign(key, kw, cat, angle_id, scene_idx=None, date_str=''):
                 status='pending', created=date_str, used_date='', id='')
 
 
-def _candidate_keywords(key):
-    """按确定性顺序产出候选长尾词：(kw, cat, angle, scene_idx)。"""
-    scen = SCEN[key]
+# ---------------------------------------------------------------- 产品词（规格/型号向）扩词
+# 产品词 = 规格前缀（电压/电流/功率/频率/脉宽）× 形态/技术修饰 × 产品核心词（× 商业后缀）
+PRODUCT_DIM = {
+    'mc': dict(
+        volt=['12V', '24V', '36V', '48V', '100V', '200V', '400V', '600V', '800V', '1kV', '2kV', '3kV'],
+        amp=['10A', '50A', '100A', '200A', '500A', '1000A', '2000A', '3000A'],
+        kw=['1kW', '3kW', '5kW', '10kW', '20kW', '50kW', '100kW', '200kW'],
+        freq=['1kHz', '5kHz', '10kHz', '20kHz', '50kHz', '100kHz', '200kHz'],
+        pulse=['100ns', '500ns', '1us', '10us', '50us', '100us', '1ms'],
+    ),
+    'gy': dict(
+        volt=['1kV', '2kV', '3kV', '5kV', '10kV', '20kV', '30kV', '50kV', '80kV', '100kV', '150kV', '200kV'],
+        amp=['1A', '5A', '10A', '20A', '50A', '100A', '200A', '500A'],
+        kw=['1kW', '5kW', '10kW', '20kW', '30kW', '50kW', '100kW', '200kW', '300kW'],
+        freq=['1kHz', '5kHz', '10kHz', '20kHz', '50kHz', '100kHz'],
+        pulse=['50ns', '100ns', '500ns', '1us', '5us', '10us', '50us', '100us'],
+    ),
+    'dd': dict(
+        volt=['6V', '12V', '18V', '24V', '36V', '48V', '100V'],
+        amp=['50A', '100A', '200A', '300A', '500A', '1000A', '2000A', '3000A', '5000A'],
+        kw=['1kW', '3kW', '5kW', '10kW', '20kW', '30kW', '50kW', '60kW', '100kW'],
+        freq=['500Hz', '1kHz', '5kHz', '10kHz', '20kHz', '50kHz', '100kHz'],
+        pulse=['100us', '500us', '1ms', '5ms', '10ms', '50ms'],
+    ),
+}
+PRODUCT_FORMS = ['方波', '矩形波', '双极性', '单极性', '正负脉冲', '窄脉冲', '高频', '纳秒脉冲', '微秒脉冲', '多波形', '直流叠加', '脉冲群']
+PRODUCT_TECH = ['IGBT', 'SiC', '碳化硅', '全桥', '谐振', '固态', '可编程', '数字化', 'PLC控制', '触摸屏', '恒流', '恒压', '恒功率', '水冷', '风冷', '模块化']
+PRODUCT_SUFFIX = ['厂家', '价格', '报价', '选型', '参数', '定制', '型号', '哪家好', '价格表', '批发']
+
+
+def product_keywords(key):
+    """产出产品词候选：(kw, cat, angle, scene_idx=None)。优先纯规格产品词，其次带商业/选型后缀的长尾产品词。"""
+    d = PRODUCT_DIM[key]
+    cores = CORES[key]
+    volts, amps, kws, freqs, pulses = d['volt'], d['amp'], d['kw'], d['freq'], d['pulse']
     seen = set()
+
+    def emit(kw, cat, angle):
+        kw = re.sub(r'\s+', ' ', kw).strip()
+        if not kw or kw in seen:
+            return None
+        seen.add(kw)
+        return (kw, cat, angle, None)
+
+    # 单规格 × 核心词
+    for v in volts:
+        for c in cores:
+            r = emit('%s %s' % (v, c), '选型指南', 'spec')
+            if r: yield r
+    for a in amps:
+        for c in cores:
+            r = emit('%s %s' % (a, c), '选型指南', 'spec')
+            if r: yield r
+    for w in kws:
+        for c in cores:
+            r = emit('%s %s' % (w, c), '选型指南', 'spec')
+            if r: yield r
+    for f in freqs:
+        for c in cores:
+            r = emit('%s %s' % (f, c), '技术文章', 'wave')
+            if r: yield r
+    for pw in pulses:
+        for c in cores:
+            r = emit('%s %s' % (pw, c), '技术文章', 'wave')
+            if r: yield r
+    # 形态 / 技术修饰 × 核心词
+    for fm in PRODUCT_FORMS:
+        for c in cores:
+            r = emit('%s%s' % (fm, c), '技术文章', 'wave')
+            if r: yield r
+    for tc in PRODUCT_TECH:
+        for c in cores:
+            r = emit('%s %s' % (tc, c), '技术文章', 'param')
+            if r: yield r
+    # 电压 × 电流 × 核心词（双规格产品词）
+    for v in volts:
+        for a in amps:
+            for c in cores:
+                r = emit('%s %s %s' % (v, a, c), '选型指南', 'select')
+                if r: yield r
+    # 功率 × 形态 × 核心词
+    for w in kws:
+        for fm in PRODUCT_FORMS[:8]:
+            for c in cores:
+                r = emit('%s%s%s' % (w, fm, c), '选型指南', 'select')
+                if r: yield r
+    # 频率/脉宽 × 技术 × 核心词
+    for f in freqs:
+        for tc in PRODUCT_TECH[:8]:
+            for c in cores:
+                r = emit('%s %s %s' % (f, tc, c), '技术文章', 'wave')
+                if r: yield r
+    # 规格 + 商业/选型后缀（产品长尾词）
+    for fm in PRODUCT_FORMS:
+        for c in cores:
+            for suf in PRODUCT_SUFFIX:
+                r = emit('%s%s%s' % (fm, c, suf), '选型指南', 'spec')
+                if r: yield r
+    for w in kws:
+        for c in cores:
+            for suf in PRODUCT_SUFFIX[:6]:
+                r = emit('%s%s%s' % (w, c, suf), '选型指南', 'spec')
+                if r: yield r
+    for v in volts:
+        for a in amps:
+            for c in cores:
+                for suf in ('厂家', '价格', '选型', '定制'):
+                    r = emit('%s %s %s %s' % (v, a, c, suf), '选型指南', 'spec')
+                    if r: yield r
+    for c in cores:
+        for suf in PRODUCT_SUFFIX:
+            r = emit('%s%s' % (c, suf), '选型指南', 'spec')
+            if r: yield r
+
+
+def _candidate_keywords(key):
+    """按确定性顺序产出候选长尾词：(kw, cat, angle, scene_idx)。产品词优先，其后是场景/意图长尾。"""
+    seen = set()
+    for kw, cat, ang, si in product_keywords(key):
+        seen.add(kw)
+        yield kw, cat, ang, si
+    scen = SCEN[key]
     # 第一层：核心词 × 意图（× 地区前缀）
     for core in CORES[key]:
         for suf, cat, ang in INTENTS:
@@ -177,7 +295,7 @@ def _candidate_keywords(key):
                 yield kw, cat, ang, si
 
 
-def expand(key, date_str, target_pending=DEFAULT_TARGET_PENDING, save=True, store=None):
+def expand(key, date_str, target_pending=DEFAULT_TARGET_PENDING, save=True, store=None, max_add=MAX_ADD_PER_RUN):
     """自动扩词：pending 词不足 target_pending 时从候选组合中补充。返回本次新增数。"""
     if store is None:
         store = load_store(key)
@@ -188,7 +306,7 @@ def expand(key, date_str, target_pending=DEFAULT_TARGET_PENDING, save=True, stor
     added = 0
     if pending < target_pending:
         for kw, cat, ang, si in _candidate_keywords(key):
-            if pending + added >= target_pending or added >= MAX_ADD_PER_RUN:
+            if pending + added >= target_pending or added >= max_add:
                 break
             if kw in have:
                 continue

@@ -600,6 +600,27 @@ def make_article(key, cand, date_str, new_id, rng):
     )
 
 
+def article_from_item(key, item, date_str, new_id, rng=None):
+    """由关键词池 item（kw/cat/angle/si/sid/fi）生成一篇文章：标题走关键词模板，首段带出关键词，摘要同步。"""
+    ai = ANGLE_IDX.get(item.get('angle'), 0)
+    cand = dict(ck='kw|' + item['kw'], ai=ai, si=item['si'], sid=item['sid'], ti=0, fi=item['fi'],
+                cat=item.get('cat', '技术文章'), kw=item['kw'])
+    if rng is None:
+        rng = random.Random(hkey(key, date_str, new_id, item['kw']))
+    art = make_article(key, cand, date_str, new_id, rng)
+    kw = item['kw']
+    art['title'] = keyword_expand.article_title(key, item)
+    b0 = art['body'][0]
+    if kw not in b0:
+        art['body'][0] = '%s：%s' % (kw, b0)
+    sm = art['body'][0]
+    if len(sm) > 118:
+        sm = sm[:sm.rfind('。', 0, 118) + 1] or sm[:116] + '…'
+    art['summary'] = sm
+    art['kw'] = kw
+    return art
+
+
 def names_two(specs):
     sp = list(specs[:2])
     while len(sp) < 2:
@@ -706,22 +727,7 @@ def generate(key, date_str, count, persist=True, verbose=True):
     used_marks = []
     for i, cand in enumerate(picked):
         new_id = 'n%02d' % (base_count + len(extras) + i + 1)
-        rng = random.Random(hkey(key, date_str, i, cand['ck']))
-        art = make_article(key, cand, date_str, new_id, rng)
-        # 关键词落位：标题用关键词模板，首段开头带出关键词（搜索摘要可见），摘要随之更新
-        kw = cand['kw']
-        title = keyword_expand.article_title(key, cand['_item'])
-        art['title'] = title
-        b0 = art['body'][0]
-        if kw not in b0:
-            art['body'][0] = '%s：%s' % (kw, b0)
-        sm = art['body'][0]
-        if len(sm) > 118:
-            sm = sm[:sm.rfind('。', 0, 118) + 1] or sm[:116] + '…'
-        art['summary'] = sm
-        art['kw'] = kw
-        if art['en_title'] and kw not in art['en_summary']:
-            pass
+        art = article_from_item(key, cand['_item'], date_str, new_id)
         new_items.append(art)
         it = cand['_item']
         it['used_date'] = date_str

@@ -144,6 +144,7 @@ class Site:
             if not n.get('en_title') and n['title'] in EN_NEWS:
                 n['en_title'], n['en_summary'] = EN_NEWS[n['title']]
         self.nmap = {n['id']: n for n in self.news}
+        self.nidx = {n['id']: i for i, n in enumerate(self.news)}
         self.solmap = {x['id']: x for x in self.solutions}
 
     def banner(self, name):
@@ -746,16 +747,45 @@ def solution_page(site, lang, x):
 
 
 # ---------------------------------------------------------------- news
-def news_index(site, lang):
-    p = Page(site, lang, 'news/index.html')
+NEWS_PER_PAGE = 48
+
+
+def news_index(site, lang, page=1):
+    total_pages = max(1, (len(site.news) + NEWS_PER_PAGE - 1) // NEWS_PER_PAGE)
+    page = max(1, min(int(page), total_pages))
+    path = 'news/index.html' if page == 1 else ('news/page-%d.html' % page)
+    p = Page(site, lang, path)
     t = p.t
     zh = lang == 'zh'
-    cats = []
-    for n in site.news:
-        if n['cat'] not in cats:
-            cats.append(n['cat'])
-    tabs = '<button class="on" data-ncat="all">%s</button>%s' % (t['allnews'], ''.join('<button data-ncat="%s">%s</button>' % (esc(c), esc(ncat(c, zh))) for c in cats))
-    rows = ''.join(news_row(p, n) for n in site.news)
+    chunk = site.news[(page - 1) * NEWS_PER_PAGE: page * NEWS_PER_PAGE]
+    if page == 1:
+        cats = []
+        for n in site.news[:400]:
+            if n['cat'] not in cats:
+                cats.append(n['cat'])
+        tabs = '<button class="on" data-ncat="all">%s</button>%s' % (t['allnews'], ''.join('<button data-ncat="%s">%s</button>' % (esc(c), esc(ncat(c, zh))) for c in cats))
+        head_html = '<div class="news-head"><div class="news-tabs">%s</div></div>' % tabs
+    else:
+        head_html = '<div class="news-head"><div class="news-tabs"><span style="font-size:13px;color:#888">%s %d / %d</span></div></div>' % ('第' if zh else 'Page', page, total_pages)
+    rows = ''.join(news_row(p, n) for n in chunk)
+    # pagination
+    if total_pages > 1:
+        parts = []
+        if page > 1:
+            prev = 'news/index.html' if page == 2 else ('news/page-%d.html' % (page - 1))
+            parts.append('<a href="%s">← %s</a>' % (p.href(prev), '上一页' if zh else 'Prev'))
+        lo, hi = max(1, page - 4), min(total_pages, page + 4)
+        for k in range(lo, hi + 1):
+            href = 'news/index.html' if k == 1 else ('news/page-%d.html' % k)
+            if k == page:
+                parts.append('<span class="cur">%d</span>' % k)
+            else:
+                parts.append('<a href="%s">%d</a>' % (p.href(href), k))
+        if page < total_pages:
+            parts.append('<a href="%s">%s →</a>' % (p.href('news/page-%d.html' % (page + 1)), '下一页' if zh else 'Next'))
+        pager = '<div class="news-pager">%s</div>' % ''.join(parts)
+    else:
+        pager = ''
     fqa = site.faqs[:4] if zh else EN_FAQS[:4]
     sers = site.series[:4]
     side = ('<aside><div class="side-box"><h4>%s</h4><ul>%s</ul></div>'
@@ -764,9 +794,11 @@ def news_index(site, lang):
                 p.asset('wechat-qr.png'), t['mobile_label'], COMPANY['mobile']))
     body = inner_banner(p, site.banner('news'), t['news'], '%s · %s' % (site.site_name(lang), company_short(zh))) + \
         crumb(p, [(t['news'], None)]) + \
-        ('<section class="section" style="padding-top:30px"><div class="wrap"><div class="news-head"><div class="news-tabs">%s</div></div>'
-         '<div class="two-col"><div><ul class="nlist">%s</ul></div>%s</div></div></section>' % (tabs, rows, side)) + cta_band(p)
+        ('<section class="section" style="padding-top:30px"><div class="wrap">%s'
+         '<div class="two-col"><div><ul class="nlist">%s</ul>%s</div>%s</div></div></section>' % (head_html, rows, pager, side)) + cta_band(p)
     title = ('%s_脉冲电源技术文章与行业资讯 - %s' % (t['news'], COMPANY['short'])) if zh else ('News | %s' % COMPANY['en_short'])
+    if page > 1:
+        title = ('%s 第%d页 - %s' % (t['news'], page, COMPANY['short'])) if zh else ('News page %d | %s' % (page, COMPANY['en_short']))
     return doc(p, title, site.S['desc'] if zh else site.S['en_desc'], site.S['keywords'] if zh else site.S['en_keywords'], body, org_jsonld(site), active='news')
 
 
@@ -782,14 +814,14 @@ def news_detail(site, lang, n):
         enb = n.get('en_body') or ([summary] if summary else [])
         paras = ''.join('<p>%s</p>' % esc(x) for x in enb)
     sers = site.series[:4]
-    others = [x for x in site.news if x['id'] != n['id']][:5]
+    others = [x for x in site.news[:6] if x['id'] != n['id']][:5]
     side = ('<aside><div class="side-box"><h4>%s</h4><ul>%s</ul></div>'
             '<div class="side-box"><h4>%s</h4><ul>%s</ul></div>'
             '<div class="side-qr"><img src="%s" alt="WeChat QR"><p>%s<br><b style="color:#d7131d">%s</b></p></div></aside>' % (
                 t['art_rec'], ''.join('<li><a href="%s">%s</a></li>' % (p.href('news/%s.html' % x['id']), esc(x['title'] if zh else x.get('en_title') or x['title'])) for x in others),
                 t['rel'], ''.join('<li><a href="%s">%s</a></li>' % (p.href('products/%s.html' % s['id']), esc(s['name'] if zh else s['en_name'])) for s in sers),
                 p.asset('wechat-qr.png'), t['mobile_label'], COMPANY['mobile']))
-    idx = [x['id'] for x in site.news].index(n['id'])
+    idx = site.nidx[n['id']]
     pv = site.news[(idx - 1) % len(site.news)]; nx = site.news[(idx + 1) % len(site.news)]
     pager = '<div class="pager-news"><a href="%s">← %s</a><a href="%s">%s →</a></div>' % (
         p.href('news/%s.html' % pv['id']), esc(pv['title'] if zh else pv.get('en_title') or pv['title']),
@@ -956,6 +988,9 @@ def all_pages(site):
     for x in site.solutions:
         items.append(('solutions/%s.html' % x['id'], 'monthly', '0.7'))
     items.append(('news/index.html', 'daily', '0.8'))
+    _npp = max(1, (len(site.news) + NEWS_PER_PAGE - 1) // NEWS_PER_PAGE)
+    for _k in range(2, _npp + 1):
+        items.append(('news/page-%d.html' % _k, 'weekly', '0.4'))
     for n in site.news:
         items.append(('news/%s.html' % n['id'], 'monthly', '0.6'))
     items.append(('faq.html', 'monthly', '0.6'))
@@ -968,20 +1003,41 @@ def build_meta(site, out):
     dom = site.S['domain']
     pages = all_pages(site)
     today = datetime.date.today().isoformat()
-    # sitemap.xml
-    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    # sitemap.xml（超过 SITEMAP_SHARD 条自动分片为 sitemap-index + sitemap-N.xml，每片 5000 条）
+    url_entries = []
     for path, freq, pri in pages:
         zh = 'https://%s/%s' % (dom, path)
         en = 'https://%s/en/%s' % (dom, path)
         for u, lang in ((zh, 'zh-CN'), (en, 'en')):
-            sm.append('<url><loc>%s</loc><lastmod>%s</lastmod><changefreq>%s</changefreq><priority>%s</priority>'
-                      '<xhtml:link rel="alternate" hreflang="zh-CN" href="%s"/><xhtml:link rel="alternate" hreflang="en" href="%s"/></url>' % (u, today, freq, pri, zh, en))
-    sm.append('</urlset>')
-    open(os.path.join(out, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(sm))
+            url_entries.append('<url><loc>%s</loc><lastmod>%s</lastmod><changefreq>%s</changefreq><priority>%s</priority>'
+                               '<xhtml:link rel="alternate" hreflang="zh-CN" href="%s"/><xhtml:link rel="alternate" hreflang="en" href="%s"/></url>' % (u, today, freq, pri, zh, en))
+    for fn in os.listdir(out):
+        if fn.startswith('sitemap-') and fn.endswith('.xml'):
+            os.remove(os.path.join(out, fn))
+    head_xml = '<?xml version="1.0" encoding="UTF-8"?>'
+    ns = 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml"'
+    if len(url_entries) <= SITEMAP_SHARD:
+        sm = [head_xml, '<urlset %s>' % ns] + url_entries + ['</urlset>']
+        open(os.path.join(out, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(sm))
+    else:
+        si = [head_xml, '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+        n_shard = 0
+        for i in range(0, len(url_entries), SITEMAP_SHARD):
+            n_shard += 1
+            fn = 'sitemap-%d.xml' % n_shard
+            sm = [head_xml, '<urlset %s>' % ns] + url_entries[i:i + SITEMAP_SHARD] + ['</urlset>']
+            open(os.path.join(out, fn), 'w', encoding='utf-8').write('\n'.join(sm))
+            si.append('<sitemap><loc>https://%s/%s</loc><lastmod>%s</lastmod></sitemap>' % (dom, fn, today))
+        si.append('</sitemapindex>')
+        open(os.path.join(out, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(si))
     # sitemap.html (zh + en)
     for lg in ('zh', 'en'):
         p = Page(site, lg, 'sitemap.html')
-        links = ''.join('<li><a href="%s">%s</a></li>' % (p.href(path), path) for path, _, _ in pages if path != 'sitemap.html')
+        _view = [x for x in pages if x[0] != 'sitemap.html' and not (x[0].startswith('news/n') and not x[0].startswith('news/page-'))]
+        _nmore = len([x for x in pages if x[0].startswith('news/n')])
+        links = ''.join('<li><a href="%s">%s</a></li>' % (p.href(path), path) for path, _, _ in _view)
+        links += ('<li>' + ('全部 %d 篇文章见 ' % _nmore if lg == 'zh' else 'All %d articles: ' % _nmore) + '<a href="%s">news/index.html</a></li>' % p.href('news/index.html'))
+
         if lg == 'zh':
             body = ('<section class="section"><div class="wrap"><div class="sec-head left"><h2><em>网站</em>地图</h2><p>SITEMAP</p></div>'
                     '<ul style="columns:3;font-size:14px;line-height:2.2">%s</ul></div></section>' % links)
@@ -1003,16 +1059,17 @@ def build_meta(site, out):
     lines += ['', '## Solutions', '']
     for x in site.solutions:
         lines.append('- [%s](https://%s/solutions/%s.html): %s' % (x['name'], dom, x['id'], x['short']))
-    lines += ['', '## News', '']
-    for n in site.news:
+    lines += ['', '## News (latest %d of %d)' % (min(len(site.news), 150), len(site.news)), '']
+    for n in site.news[:150]:
         lines.append('- [%s](https://%s/news/%s.html) (%s)' % (n['title'], dom, n['id'], n['date']))
+    lines.append('- 全部文章 / All articles: https://%s/news/index.html' % dom)
     lines += ['', '## Contact', '', 'Tel: %s | Mobile/WeChat: %s | Email: %s' % (COMPANY['tel'], COMPANY['mobile'], COMPANY['email']),
               'Address: %s' % COMPANY['addr'], '', 'Full index: https://%s/ai/index.json' % dom]
     open(os.path.join(out, 'llms.txt'), 'w', encoding='utf-8').write('\n'.join(lines))
     # rss.xml
     rss = ['<?xml version="1.0" encoding="UTF-8"?>', '<rss version="2.0"><channel>',
            '<title>%s</title><link>https://%s/</link><description>%s</description><language>zh-CN</language>' % (esc(site.S['title']), dom, esc(site.S['desc']))]
-    for n in site.news:
+    for n in site.news[:100]:
         rss.append('<item><title>%s</title><link>https://%s/news/%s.html</link><pubDate>%s</pubDate><description>%s</description></item>' % (
             esc(n['title']), dom, n['id'], n['date'], esc(n['summary'])))
     rss.append('</channel></rss>')
@@ -1032,6 +1089,7 @@ def build_meta(site, out):
 
 
 # ---------------------------------------------------------------- build one site
+SITEMAP_SHARD = 5000
 INDEXNOW_KEY = '5adbe6984ff14f890d306a910093b863f4a22c9450a6ce3f8d325b631643bdcc'
 BING_AUTH_XML = '<?xml version="1.0"?>\n<users>\n\t<user>5DA1AF5C8B8A709EBDC27DA0A48F680B</user>\n</users>\n'
 
@@ -1108,7 +1166,10 @@ def build_site(site):
         write(pre + 'solutions/index.html', solutions_index(site, lang))
         for x in site.solutions:
             write(pre + 'solutions/%s.html' % x['id'], solution_page(site, lang, x))
-        write(pre + 'news/index.html', news_index(site, lang))
+        _npg = max(1, (len(site.news) + NEWS_PER_PAGE - 1) // NEWS_PER_PAGE)
+        write(pre + 'news/index.html', news_index(site, lang, 1))
+        for _k in range(2, _npg + 1):
+            write(pre + ('news/page-%d.html' % _k), news_index(site, lang, _k))
         for n in site.news:
             write(pre + 'news/%s.html' % n['id'], news_detail(site, lang, n))
         write(pre + 'faq.html', faq_page(site, lang))
