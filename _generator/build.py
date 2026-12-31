@@ -183,6 +183,8 @@ class Page:
             alt = os.path.splitext(p)[0] + '.webp'
             if os.path.exists(os.path.join(ASSETS, alt)):
                 p = alt
+        if not os.path.exists(os.path.join(ASSETS, p)) and p.startswith('img/p/'):
+            p = 'img/p/p7.webp'
         return posixpath.relpath('assets/' + p, self.dir)
 
     def root(self, rel):
@@ -224,6 +226,36 @@ def fit_desc(desc, max_px=900):
             break
         out += ch
     return out.rstrip('，、,;； ').replace('–', '-') + '…'
+
+
+def _title_px(s):
+    return sum(19.2 if ord(ch) > 0x2E7F else 9.6 for ch in s)
+
+
+def fit_title(title, max_px=580):
+    """把 <title> 收敛到 SERP 约 580px 内：先去掉品牌后缀，再按标点/长度截断，保留前置关键词。"""
+    title = re.sub(r'\s+', ' ', title or '').strip()
+    if _title_px(title) <= max_px:
+        return title
+    for suf in (' - 能华机电', ' | NENHUA', ' - 济南能华机电设备有限公司', ' - 济南能华机电'):
+        if title.endswith(suf) and _title_px(title[:-len(suf)]) <= max_px:
+            return title[:-len(suf)]
+    core = title
+    for suf in (' - 能华机电', ' | NENHUA'):
+        if core.endswith(suf):
+            core = core[:-len(suf)]
+    if _title_px(core) <= max_px:
+        return core
+    out = ''
+    for ch in core:
+        if _title_px(out + ch) > max_px - 10:
+            break
+        out += ch
+    # 优先在靠后的标点处断开，避免把词切碎
+    cut = max(out.rfind(x) for x in '：:，,、｜|；;—-（(')
+    if cut >= len(out) * 0.45:
+        return out[:cut].rstrip('：:，,、-—（( ')
+    return out.rstrip('：:，,、-—（( ') + '…'
 
 
 def abs_asset(site, rel):
@@ -296,6 +328,7 @@ def head(p, title, desc, keywords, canonical, jsonld=None, extra_alt=None):
     alt_zh = 'https://%s/%s' % (dom, p.path)
     alt_en = 'https://%s/en/%s' % (dom, p.path)
     desc = fit_desc(desc)
+    title = fit_title(title)
     og_img_rel = 'img/' + site.S['hero'][0]['img']
     og_img = abs_asset(site, og_img_rel)
     dims = _img_dims(og_img_rel.replace('.jpg', '.webp') if os.path.exists(os.path.join(ASSETS, os.path.splitext(og_img_rel)[0] + '.webp')) else og_img_rel)
@@ -486,9 +519,12 @@ def sol_card(p, x):
     zh = p.lang == 'zh'
     name = x['name'] if zh else x['en']
     short = x['short'] if zh else x['en_short']
+    simg = 'img/p/%s.webp' % x['img'] if x['img'].startswith('p') else 'img/p/p7.webp'
+    if not os.path.exists(os.path.join(ASSETS, simg)):
+        simg = 'img/p/p7.webp'
     return ''.join([
         '<div class="sol-card" data-sols="%s"><div class="im"><img src="%s" alt="%s" loading="lazy"></div>' % (
-            esc(x['id']), p.asset('img/p/%s.webp' % x['img'] if x['img'].startswith('p') else 'img/p/p7.webp'), esc(name)),
+            esc(x['id']), p.asset(simg), esc(name)),
         '<div class="tx"><h3>%s</h3><p>%s</p><a class="btn-line" href="%s">%s</a></div></div>' % (
             esc(name), esc(short), p.href('solutions/%s.html' % x['id']), p.t['more']),
     ])
