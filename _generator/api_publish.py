@@ -17,7 +17,10 @@ import time
 import requests
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-STATE_PATH = os.path.join(BASE, 'data', 'api_publish_state.json')
+STATE_DIR = os.path.join(BASE, 'data')
+
+def state_path(platform):
+    return os.path.join(STATE_DIR, 'api_publish_state_%s.json' % platform)
 
 SITES = {
     'maichongdianyuan': {'key': 'mc', 'domain': 'https://maichongdianyuan.nhpwr.com'},
@@ -40,20 +43,22 @@ def log(*a):
     print('[api]', *a, flush=True)
 
 
-def load_state():
-    if os.path.exists(STATE_PATH):
+def load_state(platform):
+    p = state_path(platform)
+    if os.path.exists(p):
         try:
-            return json.load(open(STATE_PATH, encoding='utf-8'))
+            return json.load(open(p, encoding='utf-8'))
         except Exception:
             pass
     return {'tokens': {}, 'items': [], 'updated': ''}
 
 
-def save_state(st):
+def save_state(st, platform):
     st['updated'] = time.strftime('%Y-%m-%d %H:%M:%S')
-    tmp = STATE_PATH + '.tmp'
+    target = state_path(platform)
+    tmp = target + '.tmp'
     json.dump(st, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False)
-    os.replace(tmp, STATE_PATH)
+    os.replace(tmp, target)
 
 
 def load_articles(key):
@@ -219,10 +224,10 @@ def main():
     by_id = {a['id']: a for a in arts}
     ids = [a['id'] for a in arts]
     pos = {aid: i for i, aid in enumerate(ids)}
-    st = load_state()
     sess = requests.Session()
     sess.headers.update({'User-Agent': UA})
     for platform in plats:
+        st = load_state(platform)
         used = set(it['a'] for it in st.get('items', []) if it.get('t') == platform)
         todo = [i for i in ids if i not in used]
         log(args.site, platform, 'total', len(ids), 'used', len(used), 'todo', len(todo))
@@ -252,13 +257,13 @@ def main():
                 st.setdefault('items', []).append({'t': platform, 'a': aid, 'u': url, 'd': time.strftime('%Y-%m-%d')})
                 n += 1
                 if n % 10 == 0:
-                    save_state(st)
+                    save_state(st, platform)
                     log('progress', platform, n, url)
                 time.sleep(max(args.sleep, SLEEP_MIN.get(platform, 0)))
             elif 'FLOOD_WAIT' in status:
                 log('FLOOD_WAIT', platform, status, 'stop this platform for this run')
                 st.setdefault('flood', {})[platform] = int(time.time()) + int(''.join(ch for ch in status if ch.isdigit()) or 3600)
-                save_state(st)
+                save_state(st, platform)
                 break
             else:
                 log('ERR', platform, aid, status)
@@ -266,7 +271,7 @@ def main():
                     log('rate-limited, stop this platform for this run')
                     break
                 time.sleep(3)
-        save_state(st)
+        save_state(st, platform)
         log('done', platform, 'published_this_run', n)
 
 
