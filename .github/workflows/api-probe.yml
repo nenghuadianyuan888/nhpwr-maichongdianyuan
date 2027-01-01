@@ -1,0 +1,29 @@
+name: api-probe
+on:
+  workflow_dispatch: {}
+  push:
+    paths:
+      - "_generator/api_probe.py"
+      - ".github/workflows/api-probe.yml"
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install requests
+      - run: python3 _generator/api_probe.py
+      - name: commit results
+        if: always()
+        run: |
+          git config user.name nhpwr-bot; git config user.email 18766446695@163.com
+          git add api_probe_results.json _generator/api_probe.py .github/workflows/api-probe.yml 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -qm "api-probe: 探测 API 发布平台结果"
+          git pull --rebase origin main || true
+          git push origin HEAD:main || true
