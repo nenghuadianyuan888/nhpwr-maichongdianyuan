@@ -112518,5 +112518,113 @@
   "sid": "up",
   "scene": "电解抛光",
   "kw": "5kW高频脉冲电源"
+ },
+ {
+  "id": "n4031",
+  "date": "2027-01-01",
+  "cat": "选型指南",
+  "img": "p18",
+  "title": "双极性脉冲直流电源参数：从脉冲充磁工况表到输出波形的选型清单",
+  "summary": "双极性脉冲直流电源参数：签合同前把可编程脉冲电源的关键参数、接口和保护要求落到纸面上，是脉冲充磁项目顺利交付的前提。",
+  "body": [
+   "双极性脉冲直流电源参数：签合同前把可编程脉冲电源的关键参数、接口和保护要求落到纸面上，是脉冲充磁项目顺利交付的前提。",
+   "脉冲充磁的典型难点在于充磁能量与充磁夹具匹配。如果处理不好，通常会表现为充磁不饱和、线圈发热、放电不稳。",
+   "NH-PG系列的定位可以概括为：NH-PG 系列可编程脉冲电源支持多段波形与时序编辑、配方存储与通讯组网，输出电压、电流、频率、脉宽与占空比可数字设定，适用于电镀、硬质阳极氧化、电池化成、锂电池测试、静电纺丝与实验室研究等需要程序化脉冲波形的场景。选型时重点核对通讯组网与配方管理，并对照「保护功能：过压 / 过流 / 过温 / 短路」「通讯接口：RS485/Modbus RTU，可选以太网」等指标。",
+   "按单次脉冲能量 E = ½·C·U² 核算：电容 5000 μF 充到 1500 V 时能量约 5.6 kJ；若每分钟放电 6 次，平均功率约 0.6 kW。峰值电流由回路阻抗与电压决定，母排、线缆与接触电阻都会直接影响波形与能量利用率。按上述核算，可在 NH-PG 系列中选择 5 kW 档位；考虑 20% 左右余量时，建议结合扩产计划确认是否再上调一档。",
+   "验收时容易被忽略的是保护动作与恢复：建议在停电、缺水（水冷机型）或模拟打火时观察保护是否及时动作、恢复是否正常。按磁体体积与所需磁动势估算能量，选足够余量的电容与母排；同时确认资料齐全，包括说明书、合格证与接线图。",
+   "以上方法可按现场条件调整，具体参数以试片或试产结果为准。济南能华机电（NH POWER）可结合脉冲充磁工况提供选型核算与技术协议支持。"
+  ],
+  "en_title": "Specifying a Programmable Pulse Power Supply for Pulse magnetization: contract and acceptance checklist",
+  "en_summary": "Pulse magnetization is a typical application for the Programmable Pulse Power Supply. The main requirement is output waveform, while common field issues include reproducibility problems when parameters are copied from another line.",
+  "en_body": [
+   "Pulse magnetization is a typical application for the Programmable Pulse Power Supply. The main requirement is output waveform, while common field issues include reproducibility problems when parameters are copied from another line.",
+   "The NH-PG programmable series supports multi-step waveform and sequence editing, recipe storage and networked communication. Digital setting of voltage, current, frequency, pulse width and duty for plating, anodizing, battery formation, lab research and more.",
+   "Using E = ½·C·U², a 5000 µF bank charged to 1500 V stores about 5.6 kJ; at 6 discharges per minute the average power is about 0.6 kW. Peak current depends on loop impedance, so busbars and contact resistance matter. Practical tip: run a coupon test before fixing the production recipe. Jinan Nenghua Mechanical & Electrical (NH POWER) provides selection support and technical agreements based on actual load data."
+  ],
+  "ck": "kw|双极性脉冲直流电源参数",
+  "sid": "pg",
+  "scene": "脉冲充磁",
+  "kw": "双极性脉冲直流电源参数"
+ },
+ {
+  "id": "n4032",
+  "date": "2027-01-01",
+  "cat": "选型指南",
+  "img": "p16",
+  "title": "山东可编程脉冲电源品牌：微弧氧化工况下的占空比核算与NH-HP系列选型要点",
+  "summary": "山东可编程脉冲电源品牌：大功率脉冲电源到厂后怎么验收？结合微弧氧化的实际工况，建议从空载、带载到连续运行分三步确认。",
+  "body": [
+   "山东可编程脉冲电源品牌：大功率脉冲电源到厂后怎么验收？结合微弧氧化的实际工况，建议从空载、带载到连续运行分三步确认。",
+   "做好微弧氧化的关键，是围绕成膜速率与陶瓷膜致密性把电源参数与负载特性、冷却及外部条件放在一起考虑，否则起弧不稳、膜层粗糙、局部烧蚀就会反复出现。",
+   "NH-HP系列的定位可以概括为：NH-HP 系列大功率脉冲电源面向微弧氧化、电絮凝、臭氧发生、等离子喷涂与脉冲充磁等大功率负载，功率覆盖 10 kW–500 kW，采用模块并联与均流设计，按连续率与现场条件选择风冷或水冷冷却，效率与功率因数按机型优化。选型时重点核对风冷 / 水冷可选与能量回馈可选，并对照「输出电流：按功率与电压折算，峰值按占空比」「额定功率：10 kW–500 kW（模块并联）」等指标。",
+   "以 60 kW 级负载、成膜电压 600 V 为例：平均电流约 100 A，占空比 70% 时峰值电流约 143 A；频率取 500 Hz 对应脉宽约 1400 μs。双极性或换向脉冲下，正脉冲负责成膜、负脉冲负责修复与降温，正负幅值与脉宽需由试片确定。按上述核算，可在 NH-HP 系列中选择 200 kW 档位；考虑 20% 左右余量时，建议结合扩产计划确认是否再上调一档。",
+   "到厂验收可按三步做：① 空载通电，检查面板、保护与通讯；② 带假负载或实际负载，核对占空比与波形；③ 连续运行数小时，记录温升与稳定性。采用双极性多段程序，由小电压起弧后分段升压并控制正负脉冲比，验收记录由双方签字确认。",
+   "如果项目正在选型或改造阶段，建议先把成膜速率与陶瓷膜致密性相关的工况数据整理成表，再与厂家逐项确认。济南能华机电脉冲电源团队可按实际负载给出配置建议。"
+  ],
+  "en_title": "Specifying a High Power Pulse Power Supply for Micro-arc oxidation: contract and acceptance checklist",
+  "en_summary": "Micro-arc oxidation is a typical application for the High Power Pulse Power Supply. The main requirement is duty cycle, while common field issues include uneven results between batches.",
+  "en_body": [
+   "Micro-arc oxidation is a typical application for the High Power Pulse Power Supply. The main requirement is duty cycle, while common field issues include uneven results between batches.",
+   "The NH-HP high power series covers 10 kW to 500 kW for micro-arc oxidation, electrocoagulation, ozone generation, plasma spraying and pulse magnetizing. Parallel power modules with current sharing, air or water cooling selected by duty cycle and site conditions.",
+   "For a 60 kW load at 600 V, the average current is about 100 A and the peak current about 143 A at 70% duty (500 Hz, 1400 µs). Under bipolar pulsing the positive pulse builds the film and the negative pulse repairs and cools it. Practical tip: keep at least 20% margin on current or voltage. Jinan Nenghua Mechanical & Electrical (NH POWER) provides selection support and technical agreements based on actual load data."
+  ],
+  "ck": "kw|山东可编程脉冲电源品牌",
+  "sid": "hp",
+  "scene": "微弧氧化",
+  "kw": "山东可编程脉冲电源品牌"
+ },
+ {
+  "id": "n4033",
+  "date": "2027-01-01",
+  "cat": "选型指南",
+  "img": "p18",
+  "title": "200V 50A 可编程脉冲电源：从臭氧发生工况表到功率余量的选型清单",
+  "summary": "200V 50A 可编程脉冲电源：臭氧发生用高频脉冲电源，最常见的分歧集中在放电效率与介质管寿命上。把这一步算清楚，选型和验收都会顺畅很多。",
+  "body": [
+   "200V 50A 可编程脉冲电源：臭氧发生用高频脉冲电源，最常见的分歧集中在放电效率与介质管寿命上。把这一步算清楚，选型和验收都会顺畅很多。",
+   "臭氧发生的典型难点在于放电效率与介质管寿命。如果处理不好，通常会表现为放电不均、臭氧浓度波动、管体温升。",
+   "以NH-HF系列高频脉冲电源为例：NH-HF 系列高频脉冲电源输出频率覆盖 10 kHz–300 kHz（可扩展至 1 MHz），采用 IGBT/SiC 高频拓扑与输出滤波设计，兼顾开关损耗、EMC 与波形保真，适用于电镀、臭氧发生、等离子清洗、等离子刻蚀与半导体等高频脉冲工艺。其特点包括EMC 设计、高频拓扑；参数方面，输出频率：10 kHz–300 kHz（可选至 1 MHz），保护功能：过压 / 过流 / 过温 / 负载打火。具体型号可按工况进一步确认。",
+   "以 1 kW 功率、800 V 工作电压为例：平均电流约 1 A；频率 10 kHz、占空比 40% 时脉宽约 40.0 μs，峰值电流约 2 A。等离子体负载属于动态阻抗，电源需要具备限流、打火检测与阻抗匹配能力。该系列提供 10 kHz–300 kHz 等多个规格，具体选型需把本工况的峰值需求与冷却条件一并提交厂家核算。",
+   "选型建议分四步走：① 列出工件面积、目标电流密度或目标功率，算出平均电流与峰值电流；② 按工艺确定功率余量的大致范围；③ 核对电压、冷却方式和保护功能；④ 把「采用高频双介质阻挡放电，控制单脉冲能量并监测回水温度」写进工艺方案再谈报价。",
+   "如果项目正在选型或改造阶段，建议先把放电效率与介质管寿命相关的工况数据整理成表，再与厂家逐项确认。济南能华机电脉冲电源团队可按实际负载给出配置建议。"
+  ],
+  "en_title": "Selecting a High Frequency Pulse Power Supply for Ozone generation: duty cycle, frequency and cooling",
+  "en_summary": "Ozone generation is a typical application for the High Frequency Pulse Power Supply. The main requirement is power margin, while common field issues include reproducibility problems when parameters are copied from another line.",
+  "en_body": [
+   "Ozone generation is a typical application for the High Frequency Pulse Power Supply. The main requirement is power margin, while common field issues include reproducibility problems when parameters are copied from another line.",
+   "The NH-HF series covers 10 kHz to 300 kHz (up to 1 MHz by model) with IGBT/SiC switching and output filtering for plating, ozone generation, plasma cleaning and etching and semiconductor processes.",
+   "For 1 kW at 800 V the average current is about 1 A; at 10 kHz and 40% duty the pulse width is about 40.0 µs and the peak current about 2 A. Plasma loads are dynamic, so current limiting, arc detection and impedance matching are required. Practical tip: keep at least 20% margin on current or voltage. Jinan Nenghua Mechanical & Electrical (NH POWER) provides selection support and technical agreements based on actual load data."
+  ],
+  "ck": "kw|200V 50A 可编程脉冲电源",
+  "sid": "hf",
+  "scene": "臭氧发生",
+  "kw": "200V 50A 可编程脉冲电源"
+ },
+ {
+  "id": "n4034",
+  "date": "2027-01-01",
+  "cat": "选型指南",
+  "img": "p13",
+  "title": "2kV 3000A 方波脉冲电源：从电火花加工工况表到峰值电流的选型清单",
+  "summary": "2kV 3000A 方波脉冲电源：不少用户给电火花加工配电源时先问价格，其实更应先确认放电能量控制与电极损耗。本文以纳秒脉冲电源为例，说明电火花加工的选型抓手。",
+  "body": [
+   "2kV 3000A 方波脉冲电源：不少用户给电火花加工配电源时先问价格，其实更应先确认放电能量控制与电极损耗。本文以纳秒脉冲电源为例，说明电火花加工的选型抓手。",
+   "电火花加工的典型难点在于放电能量控制与电极损耗。如果处理不好，通常会表现为放电不稳、表面烧伤、电极损耗大。",
+   "NH-NS系列的定位可以概括为：NH-NS 系列纳秒脉冲电源输出脉宽 10 ns–500 ns、上升沿小于 50 ns，采用固态 Marx 与同轴输出设计，适用于介质阻挡放电（DBD）等离子体、等离子刻蚀、电化学加工、电火花加工与加速器等对陡沿和短脉宽有要求的场合。选型时重点核对固态 Marx 拓扑与陡上升沿，并对照「重复频率：单次–2 kHz（按机型）」「输出电压：5–60 kV（按机型）」等指标。",
+   "以 2 kW 功率、400 V 工作电压为例：平均电流约 5 A；频率 100 kHz、占空比 40% 时脉宽约 4.0 μs，峰值电流约 12 A。等离子体负载属于动态阻抗，电源需要具备限流、打火检测与阻抗匹配能力。NH-NS 系列的产品谱系为 5 kV–60 kV，本工况的峰值与连续容量需按实际负载折算后再选定具体型号。",
+   "实际操作中，可按“算需求—定波形—核冷却—签协议”的顺序推进。需要提醒的是，采用纳秒或微秒级短脉宽电源，按峰值电流和脉宽设定单脉冲能量；同时给纳秒脉冲电源的峰值电流留出调整余量，避免量产时没有优化空间。",
+   "以上方法可按现场条件调整，具体参数以试片或试产结果为准。济南能华机电（NH POWER）可结合电火花加工工况提供选型核算与技术协议支持。"
+  ],
+  "en_title": "How to choose a Nanosecond Pulse Power Supply for Electrical discharge machining: peak current explained",
+  "en_summary": "Electrical discharge machining is a typical application for the Nanosecond Pulse Power Supply. The main requirement is peak current, while common field issues include reproducibility problems when parameters are copied from another line.",
+  "en_body": [
+   "Electrical discharge machining is a typical application for the Nanosecond Pulse Power Supply. The main requirement is peak current, while common field issues include reproducibility problems when parameters are copied from another line.",
+   "The NH-NS nanosecond series delivers 10–500 ns pulses with rise time below 50 ns using solid-state Marx topology and coaxial output, for DBD plasma, plasma etching, ECM, EDM and accelerator applications.",
+   "For 2 kW at 400 V the average current is about 5 A; at 100 kHz and 40% duty the pulse width is about 4.0 µs and the peak current about 12 A. Plasma loads are dynamic, so current limiting, arc detection and impedance matching are required. Practical tip: keep at least 20% margin on current or voltage. Jinan Nenghua Mechanical & Electrical (NH POWER) provides selection support and technical agreements based on actual load data."
+  ],
+  "ck": "kw|2kV 3000A 方波脉冲电源",
+  "sid": "ns",
+  "scene": "电火花加工",
+  "kw": "2kV 3000A 方波脉冲电源"
  }
 ]

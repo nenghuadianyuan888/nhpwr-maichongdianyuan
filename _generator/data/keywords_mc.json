@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "items": [
   {
    "kw": "脉冲电源选型",
@@ -6236,10 +6236,10 @@
    "si": 4,
    "sid": "hp",
    "fi": 3,
-   "status": "pending",
+   "status": "used",
    "created": "2026-12-31",
-   "used_date": "",
-   "id": ""
+   "used_date": "2027-01-01",
+   "id": "n4032"
   },
   {
    "kw": "可编程脉冲电源定制",
@@ -28292,10 +28292,10 @@
    "si": 7,
    "sid": "hf",
    "fi": 2,
-   "status": "pending",
+   "status": "used",
    "created": "2026-12-31",
-   "used_date": "",
-   "id": ""
+   "used_date": "2027-01-01",
+   "id": "n4033"
   },
   {
    "kw": "200V 50A 单脉冲电源",
@@ -35984,7 +35984,7 @@
    "si": 16,
    "sid": "up",
    "fi": 1,
-   "status": "pending",
+   "status": "skipped",
    "created": "2026-12-31",
    "used_date": "",
    "id": ""
@@ -36116,10 +36116,10 @@
    "si": 20,
    "sid": "ns",
    "fi": 0,
-   "status": "pending",
+   "status": "used",
    "created": "2026-12-31",
-   "used_date": "",
-   "id": ""
+   "used_date": "2027-01-01",
+   "id": "n4034"
   },
   {
    "kw": "2kV 3000A 脉冲电源柜",
@@ -61568,10 +61568,10 @@
    "si": 14,
    "sid": "pg",
    "fi": 1,
-   "status": "pending",
+   "status": "used",
    "created": "2026-12-31",
-   "used_date": "",
-   "id": ""
+   "used_date": "2027-01-01",
+   "id": "n4031"
   },
   {
    "kw": "双极性脉冲直流电源定制",

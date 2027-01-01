@@ -148,5 +148,48 @@
    "https://maichongdianyuan.nhpwr.com/en/news/index.html"
   ],
   "run_at": "2026-12-31 11:39:31 +0800"
+ },
+ {
+  "date": "2027-01-01",
+  "site": "mc",
+  "count": 4,
+  "ids": [
+   "n4031",
+   "n4032",
+   "n4033",
+   "n4034"
+  ],
+  "titles": [
+   "双极性脉冲直流电源参数：从脉冲充磁工况表到输出波形的选型清单",
+   "山东可编程脉冲电源品牌：微弧氧化工况下的占空比核算与NH-HP系列选型要点",
+   "200V 50A 可编程脉冲电源：从臭氧发生工况表到功率余量的选型清单",
+   "2kV 3000A 方波脉冲电源：从电火花加工工况表到峰值电流的选型清单"
+  ],
+  "keywords": [
+   "双极性脉冲直流电源参数",
+   "山东可编程脉冲电源品牌",
+   "200V 50A 可编程脉冲电源",
+   "2kV 3000A 方波脉冲电源"
+  ],
+  "urls": [
+   "https://maichongdianyuan.nhpwr.com/news/n4031.html",
+   "https://maichongdianyuan.nhpwr.com/en/news/n4031.html",
+   "https://maichongdianyuan.nhpwr.com/news/n4032.html",
+   "https://maichongdianyuan.nhpwr.com/en/news/n4032.html",
+   "https://maichongdianyuan.nhpwr.com/news/n4033.html",
+   "https://maichongdianyuan.nhpwr.com/en/news/n4033.html",
+   "https://maichongdianyuan.nhpwr.com/news/n4034.html",
+   "https://maichongdianyuan.nhpwr.com/en/news/n4034.html",
+   "https://maichongdianyuan.nhpwr.com/news/index.html",
+   "https://maichongdianyuan.nhpwr.com/en/news/index.html"
+  ],
+  "kw": {
+   "total": 5200,
+   "pending": 1195,
+   "used": 4004,
+   "skipped": 1,
+   "updated": "2027-01-01"
+  },
+  "run_at": "2027-01-01 11:55:28 +0800"
  }
 ]
