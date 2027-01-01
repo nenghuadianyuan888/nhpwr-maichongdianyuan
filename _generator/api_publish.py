@@ -28,12 +28,12 @@ TELEGRAPH = {
     'telegraph': {'api': 'https://api.telegra.ph', 'host': 'telegra.ph'},
     'graph': {'api': 'https://api.graph.org', 'host': 'graph.org'},
 }
-RAW_PLATFORMS = ('dpaste', 'glanote', 'envs')
+RAW_PLATFORMS = ('dpaste', 'glanote', 'envs', 'pasters')
 PLATFORMS = list(TELEGRAPH) + list(RAW_PLATFORMS)
 AUTHOR = 'NH POWER'
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0 Safari/537.36'
-DEFAULT_PLATFORMS = 'telegraph,graph,dpaste,glanote'
-SLEEP_MIN = {'dpaste': 6.0, 'glanote': 2.0, 'envs': 2.0}
+DEFAULT_PLATFORMS = 'telegraph,graph,dpaste,glanote,envs,pasters'
+SLEEP_MIN = {'dpaste': 6.0, 'glanote': 2.0, 'envs': 3.0, 'pasters': 1.5}
 
 
 def log(*a):
@@ -194,6 +194,12 @@ def create_raw(sess, platform, title, text, md):
             if r.status_code in (200, 201) and b.startswith('http'):
                 return 'OK', b
             return 'ERR envs http_%s %s' % (r.status_code, b[:80]), ''
+        if platform == 'pasters':
+            r = sess.post('https://paste.rs/', data=text.encode('utf-8'), headers={'Content-Type': 'text/plain; charset=utf-8'}, timeout=40)
+            b = r.text.strip()
+            if r.status_code in (200, 201) and b.startswith('http'):
+                return 'OK', b
+            return 'ERR pasters http_%s %s' % (r.status_code, b[:80]), ''
     except Exception as e:
         return 'ERR %s %s' % (type(e).__name__, str(e)[:100]), ''
     return 'ERR unknown platform', ''
