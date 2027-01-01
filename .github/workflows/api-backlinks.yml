@@ -10,11 +10,11 @@ on:
       per_run:
         description: "本次每平台发布篇数"
         required: false
-        default: "120"
+        default: "100"
       platforms:
         description: "平台，逗号分隔：telegraph / graph"
         required: false
-        default: "telegraph"
+        default: "telegraph,graph"
   push:
     paths:
       - ".github/workflows/api-backlinks.yml"
@@ -50,8 +50,8 @@ jobs:
 
       - name: Publish API backlinks
         env:
-          PER_RUN: ${{ github.event.inputs.per_run || '120' }}
-          PLATFORMS: ${{ github.event.inputs.platforms || 'telegraph' }}
+          PER_RUN: ${{ github.event.inputs.per_run || '100' }}
+          PLATFORMS: ${{ github.event.inputs.platforms || 'telegraph,graph' }}
         run: python3 _generator/api_publish.py --site maichongdianyuan --per-run "$PER_RUN" --platforms "$PLATFORMS" 2>&1 | tee /tmp/api_publish.log
 
       - name: Commit state

@@ -177,10 +177,10 @@ def main():
                     log('progress', platform, n, url)
                 time.sleep(args.sleep)
             elif 'FLOOD_WAIT' in status:
-                log('FLOOD_WAIT', platform, status, 'stop this run')
+                log('FLOOD_WAIT', platform, status, 'stop this platform for this run')
+                st.setdefault('flood', {})[platform] = int(time.time()) + int(''.join(ch for ch in status if ch.isdigit()) or 3600)
                 save_state(st)
-                print('SUMMARY published=%d flood=%s' % (n, status))
-                return 0
+                break
             else:
                 log('ERR', platform, aid, status)
                 time.sleep(3)
