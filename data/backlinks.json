@@ -7,7 +7,7 @@
     "public_page_verification_required": true,
     "credential_policy": "no private tokens or cookies stored; public URLs only"
   },
-  "updated_at": "2026-12-31T22:21:54+08:00",
+  "updated_at": "2027-01-01T16:53:56+08:00",
   "entries": [
     {
       "date": "2026-12-27",
@@ -1733,13 +1733,55 @@
       "verified_at": "2026-12-31T22:21:54+08:00",
       "error": "",
       "kind": "content_burst"
+    },
+    {
+      "date": "2027-01-01",
+      "platform": "yeet.md",
+      "topic_title": "2kV 3000A 方波脉冲电源：从电火花加工工况表到峰值电流的选型清单",
+      "article_url": "https://maichongdianyuan.nhpwr.com/news/n4034.html",
+      "target_url": "https://maichongdianyuan.nhpwr.com/",
+      "public_url": "",
+      "status": "failed",
+      "link_verified": false,
+      "rel": "",
+      "http_status": null,
+      "verified_at": "",
+      "error": "RuntimeError: yeet.md HTTP 422: {\"error\":\"Too many recent snapshots link to nhpwr.com. Remove that link, or sign in with GitHub at yeet.md and publish from there.\",\"code\":\"repeated-site\",\"site"
+    },
+    {
+      "date": "2027-01-01",
+      "platform": "rentry.org",
+      "topic_title": "2kV 3000A 方波脉冲电源：从电火花加工工况表到峰值电流的选型清单",
+      "article_url": "https://maichongdianyuan.nhpwr.com/news/n4034.html",
+      "target_url": "https://maichongdianyuan.nhpwr.com/",
+      "public_url": "https://rentry.org/diy8iwx9",
+      "status": "published",
+      "link_verified": true,
+      "rel": "",
+      "http_status": 200,
+      "verified_at": "2027-01-01T16:53:53+08:00",
+      "error": ""
+    },
+    {
+      "date": "2027-01-01",
+      "platform": "markdown.page",
+      "topic_title": "2kV 3000A 方波脉冲电源：从电火花加工工况表到峰值电流的选型清单",
+      "article_url": "https://maichongdianyuan.nhpwr.com/news/n4034.html",
+      "target_url": "https://maichongdianyuan.nhpwr.com/",
+      "public_url": "https://markdown.page/Km1hd3xu",
+      "status": "published",
+      "link_verified": true,
+      "rel": "nofollow noopener ugc",
+      "http_status": 200,
+      "verified_at": "2027-01-01T16:53:56+08:00",
+      "error": ""
     }
   ],
   "summary": {
-    "total": 116,
-    "published": 95,
+    "total": 119,
+    "published": 97,
     "submitted_unverified": 5,
-    "failed": 15,
+    "failed": 16,
     "platforms": [
       "activesearchresults",
       "chipjourney",
