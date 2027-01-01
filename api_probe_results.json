@@ -1,0 +1,118 @@
+[
+ {
+  "name": "telegra.ph",
+  "kind": "telegraph",
+  "url": "https://telegra.ph/NH-POWER-test-1798770578-01-01",
+  "http": 200,
+  "nofollow": true,
+  "noindex": false,
+  "has_link": true,
+  "len": 7455,
+  "ct": "text/html; charset=utf-8"
+ },
+ {
+  "name": "graph.org",
+  "kind": "telegraph",
+  "url": "https://graph.org/NH-POWER-test-1798770579-01-01",
+  "http": 200,
+  "nofollow": true,
+  "noindex": false,
+  "has_link": true,
+  "len": 7454,
+  "ct": "text/html; charset=utf-8"
+ },
+ {
+  "name": "glanote.com",
+  "kind": "glanote",
+  "http_post": 201,
+  "raw": "{\"id\":\"62453867973146b8\",\"slug\":\"12cda2\",\"url\":\"https://glanote.com/12cda2\",\"short_url\":\"https://glanote.com/12cda2\",\"md_url\":\"https://glanote.com/12cda2.md\",\"edit_url\":\"https://glanote.com/12cda2/edit\",\"edit_key\":\"EfrZRajobKUtCWtUqzMeumAK\",\"has_view_password\":false}",
+  "url": "https://glanote.com/12cda2",
+  "http": 200,
+  "nofollow": true,
+  "noindex": false,
+  "has_link": true,
+  "len": 12985,
+  "ct": "text/html; charset=utf-8"
+ },
+ {
+  "name": "rentry.co",
+  "kind": "rentry",
+  "http_post": 200,
+  "url": ""
+ },
+ {
+  "name": "dpaste.com",
+  "kind": "rawpost",
+  "http_post": 201,
+  "raw": "https://dpaste.com/DGMQJVR7X",
+  "url": "https://dpaste.com/DGMQJVR7X",
+  "http": 200,
+  "nofollow": false,
+  "noindex": false,
+  "has_link": true,
+  "len": 12426,
+  "ct": "text/html; charset=UTF-8"
+ },
+ {
+  "name": "dpaste.org",
+  "kind": "rawpost",
+  "http_post": 403,
+  "raw": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Security Check</title>\n  <meta name=\"theme-color\" content=\"#0d1117\">\n  <style>/* latin */\n@font-face {\n  font-family: 'Figtree';\n  font-style: normal;\n  fo"
+ },
+ {
+  "name": "paste.rs",
+  "kind": "rawpost",
+  "http_post": 201,
+  "raw": "https://paste.rs/Riq97",
+  "url": "https://paste.rs/Riq97",
+  "http": 200,
+  "nofollow": false,
+  "noindex": false,
+  "has_link": true,
+  "len": 150,
+  "ct": "text/plain; charset=utf-8"
+ },
+ {
+  "name": "envs.sh",
+  "kind": "envs",
+  "http_post": 200,
+  "raw": "https://envs.sh/JL19qRFD.txt",
+  "url": "https://envs.sh/JL19qRFD.txt",
+  "http": 200,
+  "nofollow": false,
+  "noindex": false,
+  "has_link": true,
+  "len": 89,
+  "ct": "text/plain; charset=utf-8"
+ },
+ {
+  "name": "0x0.st",
+  "kind": "0x0",
+  "http_post": 503,
+  "raw": "uploads disabled because it’s been almost nothing but AI botnet spam for the past few months. will be back with a few changes at some point. no ETA."
+ },
+ {
+  "name": "ttm.sh",
+  "kind": "ttm",
+  "err": "ConnectionError: HTTPSConnectionPool(host='ttm.sh', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConne"
+ },
+ {
+  "name": "write.as",
+  "kind": "writeas",
+  "http_post": 201,
+  "raw": "{\"code\":201,\"data\":{\"id\":\"contentisblocked\",\"slug\":null,\"appearance\":\"sans\",\"language\":\"\",\"rtl\":false,\"type\":null,\"created\":\"0001-01-01T00:00:00Z\",\"updated\":\"0001-01-01T00:00:00Z\",\"likes\":0,\"title\":\"\",\"body\":\"NH POWER pulse power supplies https://maichongdianyuan.nhpwr.com/\",\"tags\":null,\"paid\":false"
+ },
+ {
+  "name": "txt.fyi",
+  "kind": "txtfyi",
+  "http_post": 200,
+  "loc": "",
+  "raw": "<!doctype html>\n<html>\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width\">\n\n<title>txt.fyi</title>\n\n<style>\nbody {\n\ttext-align: center;\n\tmargin: 1rem;\n\tfont-family:monosp"
+ },
+ {
+  "name": "pastebin.com",
+  "kind": "pastebincom",
+  "http_post": 422,
+  "raw": "Bad API request, invalid api_dev_key"
+ }
+]
