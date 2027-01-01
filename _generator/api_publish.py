@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""API 外链发布：把站内文章逐篇镜像发布到 telegra.ph / graph.org（公开内容 API，无需账号密码）。
-每页 1 篇文章 + 3 条回链（原文文章页、对应产品系列页、官网首页）。状态落盘 data/api_publish_state.json。
-用法：python3 _generator/api_publish.py --site maichongdianyuan --per-run 120 [--platforms telegraph,graph] [--dry]
+"""API 外链发布：把站内文章逐篇镜像发布到多个公开 API 平台（无需账号密码）：
+  telegraph / graph  —— 富文本 HTML 页（链接 nofollow，页面可收录）
+  dpaste      —— 纯文本页，实测 dofollow（https://dpaste.com）
+  glanote     —— Markdown 文章页（noindex=false，链接 nofollow）
+  envs        —— 纯文本页，dofollow（https://envs.sh）
+每页 1 篇文章 + 回链（原文文章页、产品系列页、产品中心、官网首页、延伸阅读）。状态落盘 data/api_publish_state.json。
+用法：python3 _generator/api_publish.py --site maichongdianyuan --per-run 100 [--platforms telegraph,graph,dpaste,glanote] [--dry]
 """
 import argparse
-import html
 import json
 import os
 import sys
@@ -21,12 +24,16 @@ SITES = {
     'gaoyamaichong': {'key': 'gy', 'domain': 'https://gaoyamaichong.nhpwr.com'},
     'maichongdiandu': {'key': 'dd', 'domain': 'https://maichongdiandu.nhpwr.com'},
 }
-PLATFORMS = {
+TELEGRAPH = {
     'telegraph': {'api': 'https://api.telegra.ph', 'host': 'telegra.ph'},
     'graph': {'api': 'https://api.graph.org', 'host': 'graph.org'},
 }
+RAW_PLATFORMS = ('dpaste', 'glanote', 'envs')
+PLATFORMS = list(TELEGRAPH) + list(RAW_PLATFORMS)
 AUTHOR = 'NH POWER'
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0 Safari/537.36'
+DEFAULT_PLATFORMS = 'telegraph,graph,dpaste,glanote'
+SLEEP_MIN = {'dpaste': 6.0, 'glanote': 2.0, 'envs': 2.0}
 
 
 def log(*a):
@@ -62,12 +69,21 @@ def node(tag, children):
     return {'tag': tag, 'children': children}
 
 
-def build_content(site, a, nxt):
+def urls_of(site, a, nxt):
     domain = site['domain']
-    art_url = '%s/news/%s.html' % (domain, a['id'])
     sid = a.get('sid') or ''
-    prod_url = '%s/products/%s.html' % (domain, sid) if sid else '%s/products/index.html' % domain
-    home = domain + '/'
+    return {
+        'domain': domain,
+        'art': '%s/news/%s.html' % (domain, a['id']),
+        'prod': ('%s/products/%s.html' % (domain, sid)) if sid else ('%s/products/index.html' % domain),
+        'plist': '%s/products/index.html' % domain,
+        'home': domain + '/',
+        'nxt': ('%s/news/%s.html' % (domain, nxt['id']), nxt['title']) if nxt else None,
+    }
+
+
+def build_content(site, a, nxt):
+    u = urls_of(site, a, nxt)
     title = a['title']
     summary = a.get('summary') or ''
     body = [b for b in (a.get('body') or []) if b]
@@ -80,24 +96,45 @@ def build_content(site, a, nxt):
         nodes.append(node('h3', ['工程要点']))
         nodes.append(node('ul', [node('li', [b[:180]]) for b in body[1:4]]))
     nodes.append(node('h3', ['相关资料']))
-    lis = [node('li', [link(art_url, title)])]
-    if sid:
-        lis.append(node('li', [link(prod_url, '对应产品系列')]))
-    lis.append(node('li', [link('%s/products/index.html' % domain, '脉冲电源产品中心')]))
-    lis.append(node('li', [link(home, '济南能华机电 NH POWER 官网')]))
+    lis = [node('li', [link(u['art'], title)])]
+    if a.get('sid'):
+        lis.append(node('li', [link(u['prod'], '对应产品系列')]))
+    lis.append(node('li', [link(u['plist'], '脉冲电源产品中心')]))
+    lis.append(node('li', [link(u['home'], '济南能华机电 NH POWER 官网')]))
     nodes.append(node('ul', lis))
-    if nxt:
-        nodes.append(node('p', ['延伸阅读：', link('%s/news/%s.html' % (domain, nxt['id']), nxt['title'])]))
+    if u['nxt']:
+        nodes.append(node('p', ['延伸阅读：', link(u['nxt'][0], u['nxt'][1])]))
     if len(body) > 4:
         nodes.append(node('p', [body[4][:300]]))
-    return nodes, art_url
+    return nodes, u['art']
+
+
+def build_markdown(site, a, nxt):
+    u = urls_of(site, a, nxt)
+    title = a['title']
+    summary = a.get('summary') or ''
+    body = [b for b in (a.get('body') or []) if b][:5]
+    out = ['# ' + title, '']
+    if summary:
+        out += [summary, '']
+    for b in body:
+        out += [b[:400], '']
+    out += ['## 相关资料', '']
+    out.append('- [%s](%s)' % (title, u['art']))
+    if a.get('sid'):
+        out.append('- [对应产品系列](%s)' % u['prod'])
+    out.append('- [脉冲电源产品中心](%s)' % u['plist'])
+    out.append('- [济南能华机电 NH POWER 官网](%s)' % u['home'])
+    if u['nxt']:
+        out += ['', '延伸阅读：[%s](%s)' % (u['nxt'][1], u['nxt'][0])]
+    return '\n'.join(out), u['art']
 
 
 def ensure_token(sess, st, platform):
     tok = (st.get('tokens') or {}).get(platform)
     if tok:
         return tok
-    api = PLATFORMS[platform]['api']
+    api = TELEGRAPH[platform]['api']
     r = sess.get(api + '/createAccount', params={'short_name': 'nhpwr', 'author_name': AUTHOR}, timeout=30)
     j = r.json()
     if not j.get('ok'):
@@ -109,7 +146,7 @@ def ensure_token(sess, st, platform):
 
 
 def create_page(sess, st, platform, title, nodes):
-    api = PLATFORMS[platform]['api']
+    api = TELEGRAPH[platform]['api']
     for attempt in (1, 2):
         tok = ensure_token(sess, st, platform)
         data = {
@@ -126,7 +163,7 @@ def create_page(sess, st, platform, title, nodes):
             return 'ERR http_%s' % r.status_code, ''
         if j.get('ok'):
             res = j['result']
-            url = res.get('url') or ('https://%s/%s' % (PLATFORMS[platform]['host'], res.get('path', '')))
+            url = res.get('url') or ('https://%s/%s' % (TELEGRAPH[platform]['host'], res.get('path', '')))
             return 'OK', url
         err = str(j.get('error') or '')
         if 'ACCESS_TOKEN' in err and attempt == 1:
@@ -136,11 +173,37 @@ def create_page(sess, st, platform, title, nodes):
     return 'ERR', ''
 
 
+def create_raw(sess, platform, title, text, md):
+    """纯文本 / Markdown 类平台。返回 (status, url)，status 为 OK 或 ERR 描述。"""
+    try:
+        if platform == 'dpaste':
+            r = sess.post('https://dpaste.com/api/v2/', data={'content': text, 'title': title[:100], 'expiry_days': '365'}, timeout=40)
+            if r.status_code in (200, 201) and r.text.strip().startswith('http'):
+                return 'OK', r.text.strip()
+            return 'ERR dpaste http_%s %s' % (r.status_code, r.text[:80]), ''
+        if platform == 'glanote':
+            r = sess.post('https://glanote.com/api/articles', json={'title': title[:120], 'content': md}, timeout=40)
+            if r.status_code in (200, 201):
+                j = r.json()
+                if j.get('url'):
+                    return 'OK', j['url']
+            return 'ERR glanote http_%s %s' % (r.status_code, r.text[:80]), ''
+        if platform == 'envs':
+            r = sess.post('https://envs.sh', files={'file': ('article.txt', text.encode('utf-8'))}, timeout=40)
+            b = r.text.strip()
+            if r.status_code in (200, 201) and b.startswith('http'):
+                return 'OK', b
+            return 'ERR envs http_%s %s' % (r.status_code, b[:80]), ''
+    except Exception as e:
+        return 'ERR %s %s' % (type(e).__name__, str(e)[:100]), ''
+    return 'ERR unknown platform', ''
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--site', required=True, choices=list(SITES))
-    ap.add_argument('--per-run', type=int, default=120)
-    ap.add_argument('--platforms', default='telegraph')
+    ap.add_argument('--per-run', type=int, default=100)
+    ap.add_argument('--platforms', default=DEFAULT_PLATFORMS)
     ap.add_argument('--sleep', type=float, default=1.1)
     ap.add_argument('--dry', action='store_true')
     args = ap.parse_args()
@@ -149,6 +212,7 @@ def main():
     arts = load_articles(site['key'])
     by_id = {a['id']: a for a in arts}
     ids = [a['id'] for a in arts]
+    pos = {aid: i for i, aid in enumerate(ids)}
     st = load_state()
     sess = requests.Session()
     sess.headers.update({'User-Agent': UA})
@@ -161,21 +225,30 @@ def main():
             if n >= args.per_run:
                 break
             a = by_id[aid]
-            idx = ids.index(aid)
+            idx = pos[aid]
             nxt = by_id[ids[idx + 1]] if idx + 1 < len(ids) else None
-            nodes, art_url = build_content(site, a, nxt)
             if args.dry:
-                print(json.dumps({'title': a['title'], 'nodes': len(nodes)}, ensure_ascii=False))
+                if platform in TELEGRAPH:
+                    nodes, _ = build_content(site, a, nxt)
+                    print(json.dumps({'p': platform, 'title': a['title'], 'nodes': len(nodes)}, ensure_ascii=False))
+                else:
+                    t, _ = build_markdown(site, a, nxt)
+                    print(json.dumps({'p': platform, 'title': a['title'], 'len': len(t)}, ensure_ascii=False))
                 n += 1
                 continue
-            status, url = create_page(sess, st, platform, a['title'], nodes)
+            if platform in TELEGRAPH:
+                nodes, _ = build_content(site, a, nxt)
+                status, url = create_page(sess, st, platform, a['title'], nodes)
+            else:
+                md, _ = build_markdown(site, a, nxt)
+                status, url = create_raw(sess, platform, a['title'], md, md)
             if status == 'OK':
                 st.setdefault('items', []).append({'t': platform, 'a': aid, 'u': url, 'd': time.strftime('%Y-%m-%d')})
                 n += 1
                 if n % 10 == 0:
                     save_state(st)
                     log('progress', platform, n, url)
-                time.sleep(args.sleep)
+                time.sleep(max(args.sleep, SLEEP_MIN.get(platform, 0)))
             elif 'FLOOD_WAIT' in status:
                 log('FLOOD_WAIT', platform, status, 'stop this platform for this run')
                 st.setdefault('flood', {})[platform] = int(time.time()) + int(''.join(ch for ch in status if ch.isdigit()) or 3600)
@@ -183,6 +256,9 @@ def main():
                 break
             else:
                 log('ERR', platform, aid, status)
+                if '429' in status or 'http_5' in status:
+                    log('rate-limited, stop this platform for this run')
+                    break
                 time.sleep(3)
         save_state(st)
         log('done', platform, 'published_this_run', n)

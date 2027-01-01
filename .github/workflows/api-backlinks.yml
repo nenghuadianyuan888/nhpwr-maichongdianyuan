@@ -12,7 +12,7 @@ on:
         required: false
         default: "100"
       platforms:
-        description: "平台，逗号分隔：telegraph / graph"
+        description: "平台，逗号分隔：telegraph / graph / dpaste / glanote / envs"
         required: false
         default: "telegraph,graph"
   push:
@@ -51,7 +51,7 @@ jobs:
       - name: Publish API backlinks
         env:
           PER_RUN: ${{ github.event.inputs.per_run || '100' }}
-          PLATFORMS: ${{ github.event.inputs.platforms || 'telegraph,graph' }}
+          PLATFORMS: ${{ github.event.inputs.platforms || 'telegraph,graph,dpaste,glanote' }}
         run: python3 _generator/api_publish.py --site maichongdianyuan --per-run "$PER_RUN" --platforms "$PLATFORMS" 2>&1 | tee /tmp/api_publish.log
 
       - name: Commit state
