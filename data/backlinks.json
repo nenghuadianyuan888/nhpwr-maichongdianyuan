@@ -7,7 +7,7 @@
     "public_page_verification_required": true,
     "credential_policy": "no private tokens or cookies stored; public URLs only"
   },
-  "updated_at": "2027-01-01T16:53:56+08:00",
+  "updated_at": "2027-01-02T16:28:25+08:00",
   "entries": [
     {
       "date": "2026-12-27",
@@ -1775,13 +1775,55 @@
       "http_status": 200,
       "verified_at": "2027-01-01T16:53:56+08:00",
       "error": ""
+    },
+    {
+      "date": "2027-01-02",
+      "platform": "yeet.md",
+      "topic_title": "20kW正负脉冲单脉冲电源选型要点：五金电镀项目的功率余量与NH-UP系列对照",
+      "article_url": "https://maichongdianyuan.nhpwr.com/news/n4038.html",
+      "target_url": "https://maichongdianyuan.nhpwr.com/",
+      "public_url": "",
+      "status": "failed",
+      "link_verified": false,
+      "rel": "",
+      "http_status": null,
+      "verified_at": "",
+      "error": "RuntimeError: yeet.md HTTP 422: {\"error\":\"Too many recent snapshots link to nhpwr.com. Remove that link, or sign in with GitHub at yeet.md and publish from there.\",\"code\":\"repeated-site\",\"site"
+    },
+    {
+      "date": "2027-01-02",
+      "platform": "rentry.org",
+      "topic_title": "20kW正负脉冲单脉冲电源选型要点：五金电镀项目的功率余量与NH-UP系列对照",
+      "article_url": "https://maichongdianyuan.nhpwr.com/news/n4038.html",
+      "target_url": "https://maichongdianyuan.nhpwr.com/",
+      "public_url": "https://rentry.org/vbhh2f4s",
+      "status": "published",
+      "link_verified": true,
+      "rel": "",
+      "http_status": 200,
+      "verified_at": "2027-01-02T16:28:22+08:00",
+      "error": ""
+    },
+    {
+      "date": "2027-01-02",
+      "platform": "markdown.page",
+      "topic_title": "20kW正负脉冲单脉冲电源选型要点：五金电镀项目的功率余量与NH-UP系列对照",
+      "article_url": "https://maichongdianyuan.nhpwr.com/news/n4038.html",
+      "target_url": "https://maichongdianyuan.nhpwr.com/",
+      "public_url": "https://markdown.page/8q57PdjT",
+      "status": "published",
+      "link_verified": true,
+      "rel": "nofollow noopener ugc",
+      "http_status": 200,
+      "verified_at": "2027-01-02T16:28:25+08:00",
+      "error": ""
     }
   ],
   "summary": {
-    "total": 119,
-    "published": 97,
+    "total": 122,
+    "published": 99,
     "submitted_unverified": 5,
-    "failed": 16,
+    "failed": 17,
     "platforms": [
       "activesearchresults",
       "chipjourney",
