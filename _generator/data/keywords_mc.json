@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "items": [
   {
    "kw": "脉冲电源选型",
@@ -35348,10 +35348,10 @@
    "si": 5,
    "sid": "pg",
    "fi": 3,
-   "status": "pending",
+   "status": "used",
    "created": "2026-12-31",
-   "used_date": "",
-   "id": ""
+   "used_date": "2027-01-02",
+   "id": "n4036"
   },
   {
    "kw": "2kV 200A 单脉冲电源",
@@ -43100,10 +43100,10 @@
    "si": 13,
    "sid": "hv",
    "fi": 2,
-   "status": "pending",
+   "status": "used",
    "created": "2026-12-31",
-   "used_date": "",
-   "id": ""
+   "used_date": "2027-01-02",
+   "id": "n4035"
   },
   {
    "kw": "20kW矩形波脉冲稳压电源",
@@ -43592,10 +43592,10 @@
    "si": 0,
    "sid": "up",
    "fi": 2,
-   "status": "pending",
+   "status": "used",
    "created": "2026-12-31",
-   "used_date": "",
-   "id": ""
+   "used_date": "2027-01-02",
+   "id": "n4038"
   },
   {
    "kw": "20kW正负脉冲脉冲直流电源",
@@ -45584,10 +45584,10 @@
    "si": 3,
    "sid": "pg",
    "fi": 1,
-   "status": "pending",
+   "status": "used",
    "created": "2026-12-31",
-   "used_date": "",
-   "id": ""
+   "used_date": "2027-01-02",
+   "id": "n4037"
   },
   {
    "kw": "100kW方波可编程脉冲电源",

@@ -191,5 +191,48 @@
    "updated": "2027-01-01"
   },
   "run_at": "2027-01-01 11:55:28 +0800"
+ },
+ {
+  "date": "2027-01-02",
+  "site": "mc",
+  "count": 4,
+  "ids": [
+   "n4035",
+   "n4036",
+   "n4037",
+   "n4038"
+  ],
+  "titles": [
+   "20kW矩形波脉冲直流电源：从静电除尘工况表到功率余量的选型清单",
+   "2kV 200A 可编程脉冲电源：电解抛光工况下的平均电流核算与NH-PG系列选型要点",
+   "100kW方波双极性脉冲电源：从硬质阳极氧化工况表到占空比的选型清单",
+   "20kW正负脉冲单脉冲电源选型要点：五金电镀项目的功率余量与NH-UP系列对照"
+  ],
+  "keywords": [
+   "20kW矩形波脉冲直流电源",
+   "2kV 200A 可编程脉冲电源",
+   "100kW方波双极性脉冲电源",
+   "20kW正负脉冲单脉冲电源"
+  ],
+  "urls": [
+   "https://maichongdianyuan.nhpwr.com/news/n4035.html",
+   "https://maichongdianyuan.nhpwr.com/en/news/n4035.html",
+   "https://maichongdianyuan.nhpwr.com/news/n4036.html",
+   "https://maichongdianyuan.nhpwr.com/en/news/n4036.html",
+   "https://maichongdianyuan.nhpwr.com/news/n4037.html",
+   "https://maichongdianyuan.nhpwr.com/en/news/n4037.html",
+   "https://maichongdianyuan.nhpwr.com/news/n4038.html",
+   "https://maichongdianyuan.nhpwr.com/en/news/n4038.html",
+   "https://maichongdianyuan.nhpwr.com/news/index.html",
+   "https://maichongdianyuan.nhpwr.com/en/news/index.html"
+  ],
+  "kw": {
+   "total": 5200,
+   "pending": 1191,
+   "used": 4008,
+   "skipped": 1,
+   "updated": "2027-01-02"
+  },
+  "run_at": "2027-01-02 11:27:40 +0800"
  }
 ]

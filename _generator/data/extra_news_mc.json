@@ -112626,5 +112626,113 @@
   "sid": "ns",
   "scene": "电火花加工",
   "kw": "2kV 3000A 方波脉冲电源"
+ },
+ {
+  "id": "n4035",
+  "date": "2027-01-02",
+  "cat": "选型指南",
+  "img": "p19",
+  "title": "20kW矩形波脉冲直流电源：从静电除尘工况表到功率余量的选型清单",
+  "summary": "20kW矩形波脉冲直流电源：在静电除尘项目里，高压脉冲电源的选型往往决定了后期工艺窗口能不能调得开。围绕粉尘比电阻适应性与能耗，下面把工况核算、参数确认和型号选择串成一条线。",
+  "body": [
+   "20kW矩形波脉冲直流电源：在静电除尘项目里，高压脉冲电源的选型往往决定了后期工艺窗口能不能调得开。围绕粉尘比电阻适应性与能耗，下面把工况核算、参数确认和型号选择串成一条线。",
+   "静电除尘对电源的核心要求是粉尘比电阻适应性与能耗，现场常见的问题是电场闪络、除尘效率下降、能耗高。",
+   "NH-HV系列的定位可以概括为：NH-HV 系列高压脉冲电源覆盖 1 kV–150 kV 电压档位，由高压脉冲变压器升压与固态开关组合而成，支持单极性与双极性输出，内置打火检测与微秒级快速关断保护，适用于等离子体放电、静电除尘、加速器、离子注入与激光泵浦等高压脉冲负载。选型时重点核对高压绝缘结构与档位化输出，并对照「脉冲频率：1 Hz–100 kHz（按机型）」「控制与通讯：触摸屏 + RS485/Modbus + 外部触发接口」等指标。",
+   "以输出 50 kV、重复频率 20 Hz、脉宽 10 μs 为例：占空比约 0.02%，若峰值电流 10 A，则平均功率约 0.1 kW、单脉冲能量约 5.0 J。选型时额定电压留 10%–20% 绝缘余量，并确认打火保护的检测阈值、关断速度与自动重投间隔。按上述核算，可在 NH-HV 系列中选择 50 kV 档位；考虑 20% 左右余量时，建议结合扩产计划确认是否再上调一档。",
+   "落到高压脉冲电源的选择上，先看容量再看波形：容量按粉尘比电阻适应性与能耗的核算值取，波形按工艺要求选单极性、双极性或可编程多段。采用高脉冲重复频率配合基础直流偏置，按烟道工况整定电压与脉宽，这一步最好由工艺与设备人员共同确认。",
+   "以上方法可按现场条件调整，具体参数以试片或试产结果为准。济南能华机电（NH POWER）可结合静电除尘工况提供选型核算与技术协议支持。"
+  ],
+  "en_title": "Selecting a High Voltage Pulse Power Supply for Electrostatic precipitation: duty cycle, frequency and cooling",
+  "en_summary": "Electrostatic precipitation is a typical application for the High Voltage Pulse Power Supply. The main requirement is power margin, while common field issues include reproducibility problems when parameters are copied from another line.",
+  "en_body": [
+   "Electrostatic precipitation is a typical application for the High Voltage Pulse Power Supply. The main requirement is power margin, while common field issues include reproducibility problems when parameters are copied from another line.",
+   "The NH-HV series covers 1 kV to 150 kV with a high-voltage pulse transformer and solid-state switches. Single-polarity and bipolar outputs, arc detection and fast shutdown protection suit plasma discharge, electrostatic precipitators, accelerators, ion implantation and laser pumping.",
+   "With a 50 kV output at 20 Hz and 10 µs pulses (0.02% duty), a 10 A peak gives about 0.1 kW average and 5.0 J per pulse. Keep 10–20% voltage insulation margin and define arc detection, shutdown speed and retry settings. Practical tip: run a coupon test before fixing the production recipe. Jinan Nenghua Mechanical & Electrical (NH POWER) provides selection support and technical agreements based on actual load data."
+  ],
+  "ck": "kw|20kW矩形波脉冲直流电源",
+  "sid": "hv",
+  "scene": "静电除尘",
+  "kw": "20kW矩形波脉冲直流电源"
+ },
+ {
+  "id": "n4036",
+  "date": "2027-01-02",
+  "cat": "选型指南",
+  "img": "p20",
+  "title": "2kV 200A 可编程脉冲电源：电解抛光工况下的平均电流核算与NH-PG系列选型要点",
+  "summary": "2kV 200A 可编程脉冲电源：在电解抛光项目里，可编程脉冲电源的选型往往决定了后期工艺窗口能不能调得开。围绕表面光洁度与整平速率，下面把工况核算、参数确认和型号选择串成一条线。",
+  "body": [
+   "2kV 200A 可编程脉冲电源：在电解抛光项目里，可编程脉冲电源的选型往往决定了后期工艺窗口能不能调得开。围绕表面光洁度与整平速率，下面把工况核算、参数确认和型号选择串成一条线。",
+   "做好电解抛光的关键，是围绕表面光洁度与整平速率把电源参数与负载特性、冷却及外部条件放在一起考虑，否则工件棱角过腐蚀、表面挂灰、光洁度不足就会反复出现。",
+   "NH-PG系列的定位可以概括为：NH-PG 系列可编程脉冲电源支持多段波形与时序编辑、配方存储与通讯组网，输出电压、电流、频率、脉宽与占空比可数字设定，适用于电镀、硬质阳极氧化、电池化成、锂电池测试、静电纺丝与实验室研究等需要程序化脉冲波形的场景。选型时重点核对通讯组网与多段波形编辑，并对照「脉冲频率：1 Hz–100 kHz」「输出电压：0–800 V（按机型）」等指标。",
+   "按本工况核算：有效面积 402 dm²、电流密度 5.2 A/dm² 时，平均电流约 2090 A；占空比 40% 对应的峰值电流约 5225 A，脉冲频率 500 Hz 时脉宽约 800 μs（脉宽 = 占空比 ÷ 频率）。按槽压 15 V 估算平均功率约 31.4 kW；选型时用峰值电流校核输出能力、用平均电流核算发热与线缆，并预留 20% 左右余量。NH-PG 系列的产品谱系为 5 kW–100 kW，本工况的峰值与连续容量需按实际负载折算后再选定具体型号。",
+   "实际操作中，可按“算需求—定波形—核冷却—签协议”的顺序推进。需要提醒的是，按电流密度上限设定平均电流，以较低占空比和较高频率控制热量；同时给可编程脉冲电源的平均电流留出调整余量，避免量产时没有优化空间。",
+   "以上方法可按现场条件调整，具体参数以试片或试产结果为准。济南能华机电（NH POWER）可结合电解抛光工况提供选型核算与技术协议支持。"
+  ],
+  "en_title": "Selecting a Programmable Pulse Power Supply for Electropolishing: duty cycle, frequency and cooling",
+  "en_summary": "Electropolishing is a typical application for the Programmable Pulse Power Supply. The main requirement is average current, while common field issues include uneven results between batches.",
+  "en_body": [
+   "Electropolishing is a typical application for the Programmable Pulse Power Supply. The main requirement is average current, while common field issues include uneven results between batches.",
+   "The NH-PG programmable series supports multi-step waveform and sequence editing, recipe storage and networked communication. Digital setting of voltage, current, frequency, pulse width and duty for plating, anodizing, battery formation, lab research and more.",
+   "As a worked example, a 402 dm² load at 5.2 A/dm² draws about 2090 A average; at 40% duty the peak current is about 5225 A at 500 Hz (800 µs pulse width), roughly 31.4 kW average at 15 V. Practical tip: run a coupon test before fixing the production recipe. Jinan Nenghua Mechanical & Electrical (NH POWER) provides selection support and technical agreements based on actual load data."
+  ],
+  "ck": "kw|2kV 200A 可编程脉冲电源",
+  "sid": "pg",
+  "scene": "电解抛光",
+  "kw": "2kV 200A 可编程脉冲电源"
+ },
+ {
+  "id": "n4037",
+  "date": "2027-01-02",
+  "cat": "选型指南",
+  "img": "p13",
+  "title": "100kW方波双极性脉冲电源：从硬质阳极氧化工况表到占空比的选型清单",
+  "summary": "100kW方波双极性脉冲电源：硬质阳极氧化用可编程脉冲电源，最常见的分歧集中在膜厚均匀性与槽液温升上。把这一步算清楚，选型和验收都会顺畅很多。",
+  "body": [
+   "100kW方波双极性脉冲电源：硬质阳极氧化用可编程脉冲电源，最常见的分歧集中在膜厚均匀性与槽液温升上。把这一步算清楚，选型和验收都会顺畅很多。",
+   "做好硬质阳极氧化的关键，是围绕膜厚均匀性与槽液温升把电源参数与负载特性、冷却及外部条件放在一起考虑，否则膜层硬度不均、尖角烧蚀、氧化时间长就会反复出现。",
+   "针对这类需求，可参考NH-PG系列：NH-PG 系列可编程脉冲电源支持多段波形与时序编辑、配方存储与通讯组网，输出电压、电流、频率、脉宽与占空比可数字设定，适用于电镀、硬质阳极氧化、电池化成、锂电池测试、静电纺丝与实验室研究等需要程序化脉冲波形的场景。该系列在结构上强调多段波形编辑与数据记录，典型参数如「脉冲宽度：1 μs–100 ms」「输出电流：按功率与电压折算」。",
+   "以 45 kW 级负载、成膜电压 700 V 为例：平均电流约 64 A，占空比 80% 时峰值电流约 80 A；频率取 800 Hz 对应脉宽约 1000 μs。双极性或换向脉冲下，正脉冲负责成膜、负脉冲负责修复与降温，正负幅值与脉宽需由试片确定。按上述核算，可在 NH-PG 系列中选择 50 kW 档位；考虑 20% 左右余量时，建议结合扩产计划确认是否再上调一档。",
+   "选型建议分四步走：① 列出工件面积、目标电流密度或目标功率，算出平均电流与峰值电流；② 按工艺确定占空比的大致范围；③ 核对电压、冷却方式和保护功能；④ 把「正负脉冲交替进行，负脉冲比例由试片确定，同时加强槽液冷却」写进工艺方案再谈报价。",
+   "文中给出的区间为工程经验参考，最终参数以双方确认的技术协议为准。需要进一步核算时，可提供工件面积、电压、电流与节拍等条件，由济南能华机电工程师协助确认。"
+  ],
+  "en_title": "Selecting a Programmable Pulse Power Supply for Hard anodizing: duty cycle, frequency and cooling",
+  "en_summary": "Hard anodizing is a typical application for the Programmable Pulse Power Supply. The main requirement is duty cycle, while common field issues include process drift and extra heat in the tank.",
+  "en_body": [
+   "Hard anodizing is a typical application for the Programmable Pulse Power Supply. The main requirement is duty cycle, while common field issues include process drift and extra heat in the tank.",
+   "The NH-PG programmable series supports multi-step waveform and sequence editing, recipe storage and networked communication. Digital setting of voltage, current, frequency, pulse width and duty for plating, anodizing, battery formation, lab research and more.",
+   "For a 45 kW load at 700 V, the average current is about 64 A and the peak current about 80 A at 80% duty (800 Hz, 1000 µs). Under bipolar pulsing the positive pulse builds the film and the negative pulse repairs and cools it. Practical tip: change one parameter at a time and record the result. Jinan Nenghua Mechanical & Electrical (NH POWER) provides selection support and technical agreements based on actual load data."
+  ],
+  "ck": "kw|100kW方波双极性脉冲电源",
+  "sid": "pg",
+  "scene": "硬质阳极氧化",
+  "kw": "100kW方波双极性脉冲电源"
+ },
+ {
+  "id": "n4038",
+  "date": "2027-01-02",
+  "cat": "选型指南",
+  "img": "p6",
+  "title": "20kW正负脉冲单脉冲电源选型要点：五金电镀项目的功率余量与NH-UP系列对照",
+  "summary": "20kW正负脉冲单脉冲电源：不少用户给五金电镀配电源时先问价格，其实更应先确认镀层致密性与深孔覆盖。本文以单极性脉冲电源为例，说明五金电镀的选型抓手。",
+  "body": [
+   "20kW正负脉冲单脉冲电源：不少用户给五金电镀配电源时先问价格，其实更应先确认镀层致密性与深孔覆盖。本文以单极性脉冲电源为例，说明五金电镀的选型抓手。",
+   "做好五金电镀的关键，是围绕镀层致密性与深孔覆盖把电源参数与负载特性、冷却及外部条件放在一起考虑，否则镀层发暗、深孔偏薄、槽液温升快就会反复出现。",
+   "针对这类需求，可参考NH-UP系列：NH-UP 系列单极性脉冲电源输出单向方波或矩形波脉冲，结构简洁、可靠性高，适用于电镀、阳极氧化、电解抛光与电絮凝等单向脉冲工艺，是替代传统直流电源、提升镀层质量与能耗表现的直接选择。该系列在结构上强调效率优化与数字设定，典型参数如「保护功能：过压 / 过流 / 过温 / 短路」「脉冲宽度：50 μs–100 ms」。",
+   "按本工况核算：有效面积 250 dm²、电流密度 1.5 A/dm² 时，平均电流约 375 A；占空比 80% 对应的峰值电流约 469 A，脉冲频率 1500 Hz 时脉宽约 533 μs（脉宽 = 占空比 ÷ 频率）。按槽压 15 V 估算平均功率约 5.6 kW；选型时用峰值电流校核输出能力、用平均电流核算发热与线缆，并预留 20% 左右余量。该系列按额定功率等参数分档（10 kW–50 kW），具体档位需结合峰值电流、槽压与负载性质向厂家确认。",
+   "落到单极性脉冲电源的选择上，先看容量再看波形：容量按镀层致密性与深孔覆盖的核算值取，波形按工艺要求选单极性、双极性或可编程多段。先做霍尔槽试验定电流密度，再用小占空比起镀、分段提到目标值，这一步最好由工艺与设备人员共同确认。",
+   "如果项目正在选型或改造阶段，建议先把镀层致密性与深孔覆盖相关的工况数据整理成表，再与厂家逐项确认。济南能华机电脉冲电源团队可按实际负载给出配置建议。"
+  ],
+  "en_title": "How to choose a Unipolar Pulse Power Supply for Hardware electroplating: power margin explained",
+  "en_summary": "Hardware electroplating is a typical application for the Unipolar Pulse Power Supply. The main requirement is power margin, while common field issues include process drift and extra heat in the tank.",
+  "en_body": [
+   "Hardware electroplating is a typical application for the Unipolar Pulse Power Supply. The main requirement is power margin, while common field issues include process drift and extra heat in the tank.",
+   "The NH-UP unipolar series outputs unidirectional square or rectangular pulses. A compact, reliable design for plating, anodizing, electropolishing and electrocoagulation as a direct upgrade from DC supplies.",
+   "As a worked example, a 250 dm² load at 1.5 A/dm² draws about 375 A average; at 80% duty the peak current is about 469 A at 1500 Hz (533 µs pulse width), roughly 5.6 kW average at 15 V. Practical tip: run a coupon test before fixing the production recipe. Jinan Nenghua Mechanical & Electrical (NH POWER) provides selection support and technical agreements based on actual load data."
+  ],
+  "ck": "kw|20kW正负脉冲单脉冲电源",
+  "sid": "up",
+  "scene": "五金电镀",
+  "kw": "20kW正负脉冲单脉冲电源"
  }
 ]
