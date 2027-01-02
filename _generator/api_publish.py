@@ -114,11 +114,15 @@ def build_content(site, a, nxt):
     return nodes, u['art']
 
 
-def build_markdown(site, a, nxt):
+def build_markdown(site, a, nxt, variant=False):
     u = urls_of(site, a, nxt)
-    title = a['title']
+    title = a['title'] if not variant else ('选型参考｜' + a['title'])
     summary = a.get('summary') or ''
-    body = [b for b in (a.get('body') or []) if b][:5]
+    body = [b for b in (a.get('body') or []) if b]
+    if variant:
+        body = (body[2:] + body[:2])[:5]
+        summary = '（选型参考版）' + summary + ' 本文侧重工况匹配、参数核算与现场调试要点。'
+    body = body[:5]
     out = ['# ' + title, '']
     if summary:
         out += [summary, '']
@@ -215,6 +219,7 @@ def main():
     ap.add_argument('--site', required=True, choices=list(SITES))
     ap.add_argument('--per-run', type=int, default=100)
     ap.add_argument('--platforms', default=DEFAULT_PLATFORMS)
+    ap.add_argument('--rounds', type=int, default=1)
     ap.add_argument('--sleep', type=float, default=1.1)
     ap.add_argument('--dry', action='store_true')
     args = ap.parse_args()
@@ -228,33 +233,35 @@ def main():
     sess.headers.update({'User-Agent': UA})
     for platform in plats:
         st = load_state(platform)
-        used = set(it['a'] for it in st.get('items', []) if it.get('t') == platform)
-        todo = [i for i in ids if i not in used]
-        log(args.site, platform, 'total', len(ids), 'used', len(used), 'todo', len(todo))
+        used = set((it['a'], it.get('r', 1)) for it in st.get('items', []) if it.get('t') == platform)
+        plan = [(aid, r) for r in range(1, args.rounds + 1) for aid in ids]
+        todo = [(aid, r) for (aid, r) in plan if (aid, r) not in used]
+        log(args.site, platform, 'total', len(ids), 'rounds', args.rounds, 'used', len(used), 'todo', len(todo))
         n = 0
-        for aid in todo:
+        for aid, rnd in todo:
             if n >= args.per_run:
                 break
             a = by_id[aid]
             idx = pos[aid]
             nxt = by_id[ids[idx + 1]] if idx + 1 < len(ids) else None
+            ttl = a['title'] if rnd == 1 else ('选型参考｜' + a['title'])
             if args.dry:
                 if platform in TELEGRAPH:
                     nodes, _ = build_content(site, a, nxt)
-                    print(json.dumps({'p': platform, 'title': a['title'], 'nodes': len(nodes)}, ensure_ascii=False))
+                    print(json.dumps({'p': platform, 'title': ttl, 'r': rnd, 'nodes': len(nodes)}, ensure_ascii=False))
                 else:
-                    t, _ = build_markdown(site, a, nxt)
-                    print(json.dumps({'p': platform, 'title': a['title'], 'len': len(t)}, ensure_ascii=False))
+                    t, _ = build_markdown(site, a, nxt, variant=(rnd > 1))
+                    print(json.dumps({'p': platform, 'title': ttl, 'r': rnd, 'len': len(t)}, ensure_ascii=False))
                 n += 1
                 continue
             if platform in TELEGRAPH:
                 nodes, _ = build_content(site, a, nxt)
-                status, url = create_page(sess, st, platform, a['title'], nodes)
+                status, url = create_page(sess, st, platform, ttl, nodes)
             else:
-                md, _ = build_markdown(site, a, nxt)
-                status, url = create_raw(sess, platform, a['title'], md, md)
+                md, _ = build_markdown(site, a, nxt, variant=(rnd > 1))
+                status, url = create_raw(sess, platform, ttl, md, md)
             if status == 'OK':
-                st.setdefault('items', []).append({'t': platform, 'a': aid, 'u': url, 'd': time.strftime('%Y-%m-%d')})
+                st.setdefault('items', []).append({'t': platform, 'a': aid, 'r': rnd, 'u': url, 'd': time.strftime('%Y-%m-%d')})
                 n += 1
                 if n % 10 == 0:
                     save_state(st, platform)

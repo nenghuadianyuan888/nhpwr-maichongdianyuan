@@ -36,16 +36,22 @@ jobs:
         include:
           - platform: telegraph
             per_run: "100"
+            rounds: "1"
           - platform: graph
             per_run: "100"
+            rounds: "1"
           - platform: dpaste
             per_run: "100"
+            rounds: "2"
           - platform: glanote
             per_run: "30"
+            rounds: "1"
           - platform: envs
             per_run: "100"
+            rounds: "2"
           - platform: pasters
             per_run: "30"
+            rounds: "1"
     concurrency:
       group: maichongdianyuan-api-${{ matrix.platform }}
       cancel-in-progress: false
@@ -84,7 +90,7 @@ jobs:
           PLAT: ${{ matrix.platform }}
         run: |
           PR="$PER_RUN"; if [ -z "$PR" ] || [ "$PR" = "0" ]; then PR="$DEF_RUN"; fi
-          python3 _generator/api_publish.py --site maichongdianyuan --per-run "$PR" --platforms "$PLAT" 2>&1 | tee /tmp/api_publish.log
+          python3 _generator/api_publish.py --site maichongdianyuan --per-run "$PR" --platforms "$PLAT" --rounds "${{ matrix.rounds }}" 2>&1 | tee /tmp/api_publish.log
 
       - name: Commit state
         if: always() && steps.f.outputs.go == '1'
